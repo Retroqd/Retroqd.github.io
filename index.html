@@ -561,17 +561,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
         <tr><th scope="row">Seated total, 55 kg person (540 N)</th><td data-l="Before">811⁠–⁠1,220 N, 1.5⁠–⁠2× body weight</td><td class="af" data-l="After">about 360⁠–⁠450 N</td></tr>
         <tr><th scope="row">Body shape in the 6×6 map</th><td data-l="Before">rough, not consistent</td><td class="af" data-l="After">clear U in 5 of 5 sits, 0.96 match between frames</td></tr>
         <tr><th scope="row">SR-GAN 32×32 image</th><td data-l="Before">a blob from one hotspot</td><td class="af" data-l="After">clear U on every sit tested</td></tr>
-        <tr><th scope="row">Empty pad after re-zero</th><td data-l="Before">cells stuck at the 50 N cap</td><td class="af" data-l="After">about 14 N total, most cells under 2 N</td></tr>
-        <tr><th scope="row">Wiring faults before shipping</th><td data-l="Before">not checked live</td><td class="af" data-l="After">1 open circuit and 1 short caught as they happened</td></tr>
+        <tr><th scope="row">Empty pad after re‑zero</th><td data-l="Before">cells stuck at the 50 N cap</td><td class="af" data-l="After">about 14 N total, most cells under 2 N</td></tr>
       </tbody>
     </table>
     <p class="lim">With feet on the floor, the seat carries about 400 N of a 540 N person, so 360⁠–⁠450 N is realistic.</p>
-    <h4 class="sub">What I'd do next</h4>
-    <ul class="pts">
-      <li>Retrain the SR-GAN on data from this mat. It learned from a commercial mat, so its image is less sharp.</li>
-      <li>Calibrate at several loads, since the sensors don't respond in a straight line.</li>
-      <li>Test more people and postures. Most tests used one 55 kg person.</li>
-    </ul>
   </div>
   <footer class="pn">16<span> / 60</span></footer>
 </section>
@@ -1371,6 +1364,11 @@ html.ready.spread #lb.full #lbImg{width:min(calc(100vw - 136px),var(--nw,2400px)
 /* pressure mat pages on the laptop */
 html.ready.spread .flow.six li:nth-child(3n)::after{display:none}
 html.ready.spread .batab th:first-child{width:34%}
+/* page 16 has room now: a larger, airier results table on the laptop */
+html.ready.spread .batab{font-size:15.5px;line-height:1.45;margin-top:20px}
+html.ready.spread .batab thead th{font-size:13.5px;padding-bottom:10px}
+html.ready.spread .batab tbody th,html.ready.spread .batab tbody td{padding:16px 14px 16px 0}
+html.ready.spread .batab+.lim{margin-top:18px;font-size:14.5px}
 </style>
 
 <style id="phone-ui">
