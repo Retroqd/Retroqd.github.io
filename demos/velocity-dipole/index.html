@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velocity dipole field: interactive demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --canvas: #f5f7f9;
+  --grid: #e1e6ea;
+  --grid-strong: #cdd5db;
+  --panel: #ffffff;
+  --ink: #15212b;
+  --muted: #5b6b78;
+  --line: #d9dfe4;
+  --focus: #1f6fd1;
+  --obstacle: #d9480f;
+  --robot: #1d4ed8;
+  --goal: #2f9e44;
+  --classic: #d98200;
+  --dipole: #7b3fc4;
+  --total: #15212b;
+  --button: #15212b;
+  --button-ink: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0f1720;
+    --grid: #1a2530;
+    --grid-strong: #263442;
+    --panel: #16212c;
+    --ink: #e7edf2;
+    --muted: #98a8b5;
+    --line: #2a3846;
+    --focus: #6ea8f0;
+    --obstacle: #f2773f;
+    --robot: #6f9cf7;
+    --goal: #51cf66;
+    --classic: #f2a93b;
+    --dipole: #b58af0;
+    --total: #e7edf2;
+    --button: #e7edf2;
+    --button-ink: #0f1720;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #0f1720;
+  --grid: #1a2530;
+  --grid-strong: #263442;
+  --panel: #16212c;
+  --ink: #e7edf2;
+  --muted: #98a8b5;
+  --line: #2a3846;
+  --focus: #6ea8f0;
+  --obstacle: #f2773f;
+  --robot: #6f9cf7;
+  --goal: #51cf66;
+  --classic: #f2a93b;
+  --dipole: #b58af0;
+  --total: #e7edf2;
+  --button: #e7edf2;
+  --button-ink: #0f1720;
+  color-scheme: dark;
+}
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.app { display: flex; height: 100%; min-height: 0; }
+#stage { position: relative; flex: 1; min-width: 0; background: var(--canvas); }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+#status {
+  position: absolute; left: 14px; top: 12px;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 700; pointer-events: none;
+}
+#status.warn { color: var(--obstacle); border-color: var(--obstacle); }
+#status.ok { color: var(--goal); border-color: var(--goal); }
+#hint {
+  position: absolute; left: 14px; bottom: 12px; right: 14px;
+  font-size: 13px; color: var(--muted); pointer-events: none; max-width: 62ch;
+}
+#panel {
+  width: 348px; flex: none; box-sizing: border-box;
+  background: var(--panel); border-left: 1px solid var(--line);
+  padding: 18px 18px 24px; overflow-y: auto;
+}
+h1 { font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+section, details { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 16px; }
+.buttons { display: flex; gap: 8px; margin-bottom: 14px; }
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--button); background: transparent; color: var(--ink);
+  border-radius: 8px; padding: 8px 14px; min-height: 40px;
+}
+button.primary { background: var(--button); color: var(--button-ink); flex: 1; }
+button.small { font-weight: 400; font-size: 13px; min-height: 34px; padding: 5px 10px; border-color: var(--line); }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+label { display: block; font-size: 14px; margin-bottom: 4px; }
+.field { margin-bottom: 13px; }
+.field .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.field output { color: var(--muted); font-size: 13px; }
+input[type=range] { width: 100%; margin: 4px 0 0; accent-color: var(--robot); }
+select { font: inherit; width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); min-height: 40px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; font-weight: 700; }
+.chip { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 13px; margin-top: 12px; }
+summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.check { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; font-size: 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--robot); }
+.note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.rowbtn { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
+@media (max-width: 820px) {
+  html, body { height: auto; }
+  .app { flex-direction: column; height: auto; }
+  #stage { flex: none; height: 62vw; min-height: 340px; }
+  #panel { width: auto; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="stage">
+    <canvas id="c" aria-label="Arena with the robot, the obstacle and the goal. Drag the circles to move them and the knobs to turn them."></canvas>
+    <div id="status" role="status">Setup</div>
+    <div id="hint">Drag a circle to move it. Drag the round knob on its arrow to turn it. Then press Play.</div>
+  </div>
+  <aside id="panel" aria-label="Controls">
+    <h1>Velocity dipole field</h1>
+    <p class="sub">An interactive version of Munasinghe, Oh, Lee and Khatib (2005). The robot follows the total of three pushes.</p>
+    <div class="buttons">
+      <button id="play" class="primary">Play</button>
+      <button id="reset">Reset</button>
+      <button id="stepBtn">Step</button>
+    </div>
+    <div class="field">
+      <label for="preset">Load a test</label>
+      <select id="preset">
+        <option value="equal">Equal speed crossing</option>
+        <option value="fast">Fast obstacle (twice the robot’s speed)</option>
+        <option value="slow">Slow obstacle (half the robot’s speed)</option>
+        <option value="headon">Head-on, exactly lined up</option>
+        <option value="still">Still obstacle on the line to the goal</option>
+      </select>
+    </div>
+
+    <section>
+      <h2>What the camera measures</h2>
+      <div class="field">
+        <div class="top"><label for="obsSpeed">Obstacle speed</label><output id="obsSpeedO"></output></div>
+        <input type="range" id="obsSpeed" min="0" max="4" step="0.05" value="1">
+      </div>
+      <div class="field">
+        <div class="top"><label for="robSpeed">Robot speed</label><output id="robSpeedO"></output></div>
+        <input type="range" id="robSpeed" min="0.2" max="3" step="0.05" value="1">
+      </div>
+      <div class="field">
+        <div class="top"><label for="goalSpeed">Goal speed (0 = fixed)</label><output id="goalSpeedO"></output></div>
+        <input type="range" id="goalSpeed" min="0" max="2" step="0.05" value="0">
+      </div>
+    </section>
+
+    <section>
+      <h2>Worked out automatically</h2>
+      <dl>
+        <dt>Obstacle heading</dt><dd id="rObsH"></dd>
+        <dt>Robot heading</dt><dd id="rRobH"></dd>
+        <dt>Distance to obstacle</dt><dd id="rD"></dd>
+        <dt>Speed ratio k_v (obstacle ÷ robot)</dt><dd id="rKv"></dd>
+        <dt>Robot’s angle φ₀ around the obstacle</dt><dd id="rPhi"></dd>
+        <dt>Fade dial q</dt><dd id="rQ"></dd>
+        <dt>Goal pull</dt><dd id="rUg"></dd>
+        <dt>Classic push</dt><dd id="rUp"></dd>
+        <dt>Dipole push</dt><dd id="rUv"></dd>
+        <dt>Total push</dt><dd id="rU"></dd>
+        <dt>Closest approach so far</dt><dd id="rMin"></dd>
+        <dt>Time</dt><dd id="rT"></dd>
+      </dl>
+      <div class="legend" aria-label="Arrow colors on the robot">
+        <span><span class="chip" style="background:var(--goal)"></span>Goal pull</span>
+        <span><span class="chip" style="background:var(--classic)"></span>Classic push</span>
+        <span><span class="chip" style="background:var(--dipole)"></span>Dipole push</span>
+        <span><span class="chip" style="background:var(--total)"></span>Total push</span>
+      </div>
+      <p class="note">Long arrows are shortened so that big forces stay on screen. The numbers above are exact.</p>
+    </section>
+
+    <details>
+      <summary>Method settings</summary>
+      <div class="rowbtn" style="margin-top:12px">
+        <button class="small" id="pClassic">Paper’s baseline: classic push only, k_f = 25</button>
+        <button class="small" id="pDipole">Paper’s method: dipole, k_f = 9</button>
+      </div>
+      <div class="check"><input type="checkbox" id="useDipole" checked><label for="useDipole" style="margin:0">Use the velocity dipole</label></div>
+      <div class="field">
+        <div class="top"><label for="kfC">Gain k_f, classic push</label><output id="kfCO"></output></div>
+        <input type="range" id="kfC" min="1" max="40" step="0.5" value="9">
+      </div>
+      <div class="field">
+        <div class="top"><label for="kfD">Gain k_f, dipole push</label><output id="kfDO"></output></div>
+        <input type="range" id="kfD" min="1" max="40" step="0.5" value="9">
+      </div>
+      <div class="field">
+        <div class="top"><label for="gam">Fade steepness γ</label><output id="gamO"></output></div>
+        <input type="range" id="gam" min="1" max="6" step="0.1" value="3">
+      </div>
+      <div class="field">
+        <div class="top"><label for="bet">Fade edge β</label><output id="betO"></output></div>
+        <input type="range" id="bet" min="30" max="150" step="1" value="90">
+      </div>
+      <div class="field">
+        <label for="model">Dipole push direction</label>
+        <select id="model">
+          <option value="ellipse">Ellipse tangent (default, matches the paper’s Fig. 4b)</option>
+          <option value="rear_side">Back and sideways</option>
+          <option value="opposite">Straight back, against the obstacle’s motion</option>
+          <option value="side">Sideways, away from the obstacle’s path</option>
+          <option value="textbook">Textbook dipole, axis along the heading</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="top"><label for="turn">Turn rate limit (0 = none)</label><output id="turnO"></output></div>
+        <input type="range" id="turn" min="0" max="6" step="0.1" value="0">
+      </div>
+      <div class="field">
+        <div class="top"><label for="simSpeed">Simulation speed</label><output id="simSpeedO"></output></div>
+        <input type="range" id="simSpeed" min="0.25" max="10" step="0.25" value="3">
+      </div>
+      <div class="field">
+        <div class="top"><label for="zoom">Zoom (pixels per unit)</label><output id="zoomO"></output></div>
+        <input type="range" id="zoom" min="10" max="60" step="1" value="24">
+      </div>
+      <div class="check"><input type="checkbox" id="showForces" checked><label for="showForces" style="margin:0">Show push arrows on the robot</label></div>
+      <div class="check"><input type="checkbox" id="showTrails" checked><label for="showTrails" style="margin:0">Show trails</label></div>
+      <div class="check"><input type="checkbox" id="showField"><label for="showField" style="margin:0">Show the push felt at each spot</label></div>
+      <p class="note">The paper gives no formula for the direction of the dipole push. “Ellipse tangent” is our reconstruction: the push follows the tangent of an ellipse stretched along the obstacle’s heading, as the paper’s author described. It passes behind an equal-speed obstacle, like the paper’s Figure 4b.</p>
+    </details>
+    <p class="note">One unit is 8 cm, the paper’s test size. Circle sizes are for display only. Contact means closer than one unit. Equations 1 to 6 of the paper are used as written.</p>
+  </aside>
+</div>
+
+<script>
+'use strict';
+/* ---------------- PHYSICS (the paper's equations; the dipole direction is a reconstruction) ---------------- */
+const TAU = 2 * Math.PI;
+const wrap = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
+const unit = (x, y) => { const n = Math.hypot(x, y); return n > 1e-12 ? [x / n, y / n] : [0, 0]; };
+const qMod = (phi, g, b) => 0.25 * (1 + Math.tanh(g * (phi + b))) * (1 + Math.tanh(g * (b - phi)));   // Eq. 4
+
+function dipoleDir(model, h, r) {
+  const hp = [-h[1], h[0]];
+  const x = r[0] * h[0] + r[1] * h[1], y = r[0] * hp[0] + r[1] * hp[1];
+  const s = y >= 0 ? 1 : -1;
+  if (model === 'ellipse') {   // tangent of an ellipse (length:width 2.36) along the heading; one consistent sense, no sign flip
+    const k2 = 2.36 * 2.36, a = x * x / k2 - y * y, b = 2 * x * y / k2;
+    return unit(a * h[0] + b * hp[0], a * h[1] + b * hp[1]);
+  }
+  if (model === 'opposite') return [-h[0], -h[1]];
+  if (model === 'side') return [s * hp[0], s * hp[1]];
+  if (model === 'textbook') {
+    const a = x * x - y * y, b = 2 * x * y;
+    return unit(a * h[0] + b * hp[0], a * h[1] + b * hp[1]);
+  }
+  return unit(-h[0] + s * hp[0], -h[1] + s * hp[1]);          // 'rear_side'
+}
+
+function forcesAt(px, py, S, prm) {
+  const o = S.obs, g = S.goal;
+  const rx = px - o.x, ry = py - o.y;
+  const d = Math.hypot(rx, ry), dd = Math.max(d, 1e-6);
+  const up = prm.kfClassic * Math.exp(-dd);                       // Eqs. 3 and 6 with eta_g = 1
+  const Up = [up * rx / dd, up * ry / dd];
+  let Uv = [0, 0], kv = 0, phi = 0, q = 0;
+  if (prm.obsSpeed > 1e-9) {
+    const h = [Math.cos(o.th), Math.sin(o.th)];
+    phi = Math.atan2(h[0] * ry - h[1] * rx, h[0] * rx + h[1] * ry);
+    q = qMod(phi, prm.gamma, prm.beta);
+    kv = prm.obsSpeed / prm.robSpeed;
+    if (prm.useDipole) {
+      const mag = q * prm.kfDipole * kv * Math.exp(-dd / kv);     // Eqs. 3 and 5
+      const dir = dipoleDir(prm.model, h, [rx, ry]);
+      Uv = [mag * dir[0], mag * dir[1]];
+    }
+  }
+  const Ug = unit(g.x - px, g.y - py);
+  return { Up, Uv, Ug, U: [Up[0] + Uv[0] + Ug[0], Up[1] + Uv[1] + Ug[1]], d, phi, q, kv };
+}
+
+function stepWorld(S, prm, dt) {
+  const r = S.rob, o = S.obs, g = S.goal;
+  if (!S.reached) {
+    const f = forcesAt(r.x, r.y, S, prm);
+    if (Math.hypot(f.U[0], f.U[1]) > 1e-9) {
+      let dth = wrap(Math.atan2(f.U[1], f.U[0]) - r.th);
+      if (prm.turnLimit > 0) { const m = prm.turnLimit * dt; dth = Math.max(-m, Math.min(m, dth)); }
+      r.th += dth;
+    }
+    r.x += prm.robSpeed * dt * Math.cos(r.th);
+    r.y += prm.robSpeed * dt * Math.sin(r.th);
+  }
+  o.x += prm.obsSpeed * dt * Math.cos(o.th); o.y += prm.obsSpeed * dt * Math.sin(o.th);
+  g.x += prm.goalSpeed * dt * Math.cos(g.th); g.y += prm.goalSpeed * dt * Math.sin(g.th);
+  S.t += dt;
+  S.dmin = Math.min(S.dmin, Math.hypot(r.x - o.x, r.y - o.y));
+  if (!S.reached && Math.hypot(r.x - g.x, r.y - g.y) < 0.5) S.reached = true;
+}
+/* ---------------- END PHYSICS ---------------- */
+
+const $ = id => document.getElementById(id);
+const canvas = $('c'), ctx = canvas.getContext('2d'), stage = $('stage');
+const DEG = Math.PI / 180;
+
+const prm = { obsSpeed: 1, robSpeed: 1, goalSpeed: 0, kfClassic: 9, kfDipole: 9, gamma: 3, beta: Math.PI / 2,
+              useDipole: true, model: 'ellipse', turnLimit: 0 };
+const view = { simSpeed: 3, showForces: true, showTrails: true, showField: false };
+const S = { rob: {x: 0, y: -9, th: Math.PI / 2}, obs: {x: -9, y: 0, th: 0}, goal: {x: 0, y: 9, th: Math.PI / 2},
+            t: 0, reached: false, dmin: Infinity };
+let start = null, running = false, trailR = [], trailO = [], trailG = [], dotsR = [], dotsO = [], lastDot = 0;
+let scale = 24, userScale = false, cw = 800, ch = 600, ox = 400, oy = 300, dpr = 1;
+
+const PRESETS = {
+  equal:  { obs: {x: -9,   y: 0, th: 0},            rob: {x: 0, y: -9, th: Math.PI / 2}, goal: {x: 0, y: 9,  th: Math.PI / 2}, obsSpeed: 1,   robSpeed: 1 },
+  fast:   { obs: {x: -18,  y: 0, th: 0},            rob: {x: 0, y: -9, th: Math.PI / 2}, goal: {x: 0, y: 9,  th: Math.PI / 2}, obsSpeed: 2,   robSpeed: 1 },
+  slow:   { obs: {x: -4.5, y: 0, th: 0},            rob: {x: 0, y: -9, th: Math.PI / 2}, goal: {x: 0, y: 9,  th: Math.PI / 2}, obsSpeed: 0.5, robSpeed: 1 },
+  headon: { obs: {x: 0,    y: 8, th: -Math.PI / 2}, rob: {x: 0, y: -9, th: Math.PI / 2}, goal: {x: 0, y: 12, th: Math.PI / 2}, obsSpeed: 1,   robSpeed: 1 },
+  still:  { obs: {x: 0,    y: 0, th: 0},            rob: {x: 0, y: -9, th: Math.PI / 2}, goal: {x: 0, y: 9,  th: Math.PI / 2}, obsSpeed: 0,   robSpeed: 1 }
+};
+
+const snap = () => JSON.parse(JSON.stringify({ rob: S.rob, obs: S.obs, goal: S.goal }));
+function restore(s) { Object.assign(S.rob, s.rob); Object.assign(S.obs, s.obs); Object.assign(S.goal, s.goal); }
+function clearRun() { S.t = 0; S.reached = false; S.dmin = Infinity; trailR = []; trailO = []; trailG = []; dotsR = []; dotsO = []; lastDot = 0; }
+function reset() { restore(start); clearRun(); running = false; $('play').textContent = 'Play'; update(); }
+function loadPreset(k) {
+  const p = PRESETS[k];
+  Object.assign(S.obs, p.obs); Object.assign(S.rob, p.rob); Object.assign(S.goal, p.goal);
+  prm.obsSpeed = p.obsSpeed; prm.robSpeed = p.robSpeed; prm.goalSpeed = 0;
+  $('obsSpeed').value = p.obsSpeed; $('robSpeed').value = p.robSpeed; $('goalSpeed').value = 0;
+  syncOutputs(); start = snap(); reset();
+}
+
+/* ---------------- coordinates ---------------- */
+const toC = (x, y) => [ox + x * scale, oy - y * scale];
+const toW = (px, py) => [(px - ox) / scale, (oy - py) / scale];
+const radius = () => Math.max(0.5 * scale, 16);
+const KNOB = 50;
+function knob(e) { const R = radius(); return [ toC(e.x, e.y)[0] + Math.cos(e.th) * (R + KNOB), toC(e.x, e.y)[1] - Math.sin(e.th) * (R + KNOB) ]; }
+
+function resize() {
+  const r = stage.getBoundingClientRect();
+  cw = Math.max(200, r.width); ch = Math.max(200, r.height); dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!userScale) { scale = Math.max(10, Math.min(60, Math.min(cw / 44, ch / 28))); $('zoom').value = Math.round(scale); }
+  ox = cw / 2; oy = ch / 2; syncOutputs();
+}
+
+/* ---------------- pointer interaction ---------------- */
+let drag = null;
+const KEYS = ['rob', 'obs', 'goal'];
+function pointer(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function hit(p) {
+  for (const k of KEYS) { const kn = knob(S[k]); if (Math.hypot(p[0] - kn[0], p[1] - kn[1]) <= 15) return { k, mode: 'turn' }; }
+  for (const k of KEYS) { const c = toC(S[k].x, S[k].y); if (Math.hypot(p[0] - c[0], p[1] - c[1]) <= radius() + 5) return { k, mode: 'move', dx: c[0] - p[0], dy: c[1] - p[1] }; }
+  return null;
+}
+canvas.addEventListener('pointerdown', e => {
+  const p = pointer(e), h = hit(p);
+  if (!h) return;
+  drag = h; canvas.setPointerCapture(e.pointerId); e.preventDefault();
+});
+canvas.addEventListener('pointermove', e => {
+  const p = pointer(e);
+  if (!drag) { const h = hit(p); canvas.style.cursor = h ? (h.mode === 'turn' ? 'grab' : 'move') : 'default'; return; }
+  const E = S[drag.k];
+  if (drag.mode === 'move') {
+    const px = Math.max(10, Math.min(cw - 10, p[0] + drag.dx)), py = Math.max(10, Math.min(ch - 10, p[1] + drag.dy));
+    [E.x, E.y] = toW(px, py);
+  } else {
+    const c = toC(E.x, E.y);
+    E.th = Math.atan2(c[1] - p[1], p[0] - c[0]);
+  }
+  if (S.t === 0) { start = snap(); trailR = []; trailO = []; trailG = []; }
+  update();
+});
+const endDrag = () => { drag = null; };
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+/* ---------------- drawing ---------------- */
+function col(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function arrow(x0, y0, x1, y1, color, w, head) {
+  const a = Math.atan2(y1 - y0, x1 - x0);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - Math.cos(a) * head * 0.6, y1 - Math.sin(a) * head * 0.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - head * Math.cos(a - 0.45), y1 - head * Math.sin(a - 0.45));
+  ctx.lineTo(x1 - head * Math.cos(a + 0.45), y1 - head * Math.sin(a + 0.45)); ctx.closePath(); ctx.fill();
+}
+function halo(text, x, y, fill, bg, font) {
+  ctx.font = font; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = bg; ctx.strokeText(text, x, y); ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+
+function draw() {
+  const C = { canvas: col('--canvas'), grid: col('--grid'), strong: col('--grid-strong'), ink: col('--ink'), muted: col('--muted'),
+              obs: col('--obstacle'), rob: col('--robot'), goal: col('--goal'), cl: col('--classic'), di: col('--dipole'), tot: col('--total'), panel: col('--panel') };
+  ctx.clearRect(0, 0, cw, ch); ctx.fillStyle = C.canvas; ctx.fillRect(0, 0, cw, ch);
+  // grid: a line every 5 units
+  ctx.lineWidth = 1;
+  const x0 = Math.ceil(toW(0, 0)[0] / 5) * 5, x1 = toW(cw, 0)[0], y1 = toW(0, 0)[1], y0 = toW(0, ch)[1];
+  for (let gx = x0; gx <= x1; gx += 5) { const p = toC(gx, 0)[0]; ctx.strokeStyle = gx === 0 ? C.strong : C.grid; ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, ch); ctx.stroke(); }
+  for (let gy = Math.ceil(y0 / 5) * 5; gy <= y1; gy += 5) { const p = toC(0, gy)[1]; ctx.strokeStyle = gy === 0 ? C.strong : C.grid; ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(cw, p); ctx.stroke(); }
+  // scale bar: 5 units = 40 cm
+  ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cw - 14 - 5 * scale, ch - 24); ctx.lineTo(cw - 14, ch - 24); ctx.stroke();
+  ctx.fillStyle = C.muted; ctx.font = '12px "Atkinson Hyperlegible", system-ui, sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('5 units = 40 cm', cw - 14, ch - 30);
+
+  // push felt at each spot
+  if (view.showField) {
+    const step = 36;
+    for (let px = step / 2; px < cw; px += step) for (let py = step / 2; py < ch; py += step) {
+      const w = toW(px, py);
+      if (Math.hypot(w[0] - S.obs.x, w[1] - S.obs.y) < 0.7) continue;
+      const f = forcesAt(w[0], w[1], S, prm), m = Math.hypot(f.U[0], f.U[1]);
+      if (m < 1e-9) continue;
+      const dx = f.U[0] / m, dy = -f.U[1] / m, len = 9 + 7 * Math.tanh(m / 3);
+      ctx.globalAlpha = 0.25 + 0.5 * Math.min(1, m / 4);
+      arrow(px - dx * len / 2, py - dy * len / 2, px + dx * len / 2, py + dy * len / 2, C.muted, 1.3, 5);
+    }
+    ctx.globalAlpha = 1;
+  }
+  // trails and 5-second dots
+  if (view.showTrails) {
+    const poly = (pts, color) => { if (pts.length < 2) return; ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.globalAlpha = 0.75; ctx.beginPath();
+      pts.forEach((p, i) => { const c = toC(p[0], p[1]); i ? ctx.lineTo(c[0], c[1]) : ctx.moveTo(c[0], c[1]); }); ctx.stroke(); ctx.globalAlpha = 1; };
+    poly(trailO, C.obs); poly(trailR, C.rob); poly(trailG, C.goal);
+    const dots = (pts, color) => { ctx.fillStyle = color; pts.forEach(p => { const c = toC(p[0], p[1]); ctx.beginPath(); ctx.arc(c[0], c[1], 3.2, 0, TAU); ctx.fill(); }); };
+    dots(dotsO, C.obs); dots(dotsR, C.rob);
+  }
+  // line between robot and obstacle
+  const cr = toC(S.rob.x, S.rob.y), co = toC(S.obs.x, S.obs.y), d = Math.hypot(S.rob.x - S.obs.x, S.rob.y - S.obs.y);
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cr[0], cr[1]); ctx.lineTo(co[0], co[1]); ctx.stroke(); ctx.setLineDash([]);
+  { const lx = co[0] - cr[0], ly = co[1] - cr[1], ln = Math.hypot(lx, ly) || 1, nx = -ly / ln, ny = lx / ln;
+    ctx.textAlign = 'center';
+    halo(d.toFixed(1) + ' units', (cr[0] + co[0]) / 2 + nx * 26, (cr[1] + co[1]) / 2 + ny * 26, C.muted, C.canvas, '12px "Atkinson Hyperlegible", system-ui, sans-serif'); }
+
+  // circles with heading arrows and knobs
+  const R = radius(), items = [['goal', C.goal, 'Goal'], ['obs', C.obs, 'Obstacle'], ['rob', C.rob, 'Robot']];
+  for (const [k, color, label] of items) {
+    const e = S[k], c = toC(e.x, e.y), ux = Math.cos(e.th), uy = -Math.sin(e.th);
+    arrow(c[0] + ux * R, c[1] + uy * R, c[0] + ux * (R + KNOB), c[1] + uy * (R + KNOB), color, 2.5, 9);
+    ctx.fillStyle = color; ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.stroke();
+    const kn = knob(e); ctx.fillStyle = color; ctx.strokeStyle = C.panel; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(kn[0], kn[1], 7, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'center';
+    halo(label, c[0], c[1] + R + 18, C.ink, C.canvas, '700 13px "Atkinson Hyperlegible", system-ui, sans-serif');
+  }
+  // push arrows on the robot
+  if (view.showForces) {
+    const f = forcesAt(S.rob.x, S.rob.y, S, prm);
+    const list = [[f.Ug, C.goal, 2.5], [f.Up, C.cl, 2.5], [f.Uv, C.di, 2.5], [f.U, C.tot, 3.6]];
+    for (const [v, color, w] of list) {
+      const m = Math.hypot(v[0], v[1]); if (m < 0.05) continue;
+      const len = 140 * Math.tanh(m / 4), dx = v[0] / m, dy = -v[1] / m;
+      arrow(cr[0] + dx * R, cr[1] + dy * R, cr[0] + dx * (R + len), cr[1] + dy * (R + len), color, w, 10);
+    }
+  }
+}
+
+/* ---------------- readouts ---------------- */
+const f1 = (v, n = 1) => v.toFixed(n);
+const deg = a => ((a / DEG) % 360 + 360) % 360;
+function syncOutputs() {
+  $('obsSpeedO').textContent = f1(prm.obsSpeed, 2) + ' units/s (' + f1(prm.obsSpeed * 8, 0) + ' cm/s)';
+  $('robSpeedO').textContent = f1(prm.robSpeed, 2) + ' units/s (' + f1(prm.robSpeed * 8, 0) + ' cm/s)';
+  $('goalSpeedO').textContent = f1(prm.goalSpeed, 2) + ' units/s';
+  $('kfCO').textContent = f1(prm.kfClassic, 1); $('kfDO').textContent = f1(prm.kfDipole, 1);
+  $('gamO').textContent = f1(prm.gamma, 1); $('betO').textContent = f1(prm.beta / DEG, 0) + '°';
+  $('turnO').textContent = prm.turnLimit > 0 ? f1(prm.turnLimit, 1) + ' rad/s' : 'none';
+  $('simSpeedO').textContent = f1(view.simSpeed, 2) + '×'; $('zoomO').textContent = Math.round(scale);
+}
+function update() {
+  const f = forcesAt(S.rob.x, S.rob.y, S, prm), mag = v => Math.hypot(v[0], v[1]);
+  $('rObsH').textContent = f1(deg(S.obs.th), 0) + '°';
+  $('rRobH').textContent = f1(deg(S.rob.th), 0) + '°';
+  $('rD').textContent = f1(f.d, 2) + ' units (' + f1(f.d * 8, 0) + ' cm)';
+  $('rKv').textContent = prm.obsSpeed > 1e-9 ? f1(f.kv, 2) : '0 (still)';
+  $('rPhi').textContent = prm.obsSpeed > 1e-9 ? f1(f.phi / DEG, 0) + '°' : 'n/a';
+  $('rQ').textContent = prm.obsSpeed > 1e-9 ? f1(f.q, 3) : 'n/a';
+  $('rUg').textContent = f1(mag(f.Ug), 2);
+  $('rUp').textContent = f1(mag(f.Up), 2);
+  $('rUv').textContent = f1(mag(f.Uv), 2);
+  const mu = mag(f.U);
+  $('rU').textContent = f1(mu, 2) + ' at ' + f1(deg(Math.atan2(f.U[1], f.U[0])), 0) + '°';
+  $('rMin').textContent = isFinite(S.dmin) ? f1(S.dmin * 8, 0) + ' cm' : 'none yet';
+  $('rT').textContent = f1(S.t, 1) + ' s';
+  const st = $('status'); st.className = '';
+  if (S.reached) { st.textContent = 'Goal reached'; st.classList.add('ok'); }
+  else if (S.dmin < 1) { st.textContent = 'Contact: closer than 1 unit'; st.classList.add('warn'); }
+  else if (running) st.textContent = 'Running';
+  else st.textContent = S.t === 0 ? 'Setup: move things, then press Play' : 'Paused';
+  draw();
+}
+syncOutputs();
+
+/* ---------------- loop ---------------- */
+let last = 0, acc = 0;
+function recordTrails() {
+  trailR.push([S.rob.x, S.rob.y]); trailO.push([S.obs.x, S.obs.y]);
+  if (prm.goalSpeed > 0) trailG.push([S.goal.x, S.goal.y]);
+  if (trailR.length > 6000) { trailR.shift(); trailO.shift(); }
+  if (Math.floor(S.t / 5) > lastDot) { lastDot = Math.floor(S.t / 5); dotsR.push([S.rob.x, S.rob.y]); dotsO.push([S.obs.x, S.obs.y]); }
+}
+function frame(ts) {
+  const dtf = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  if (running) {
+    acc += dtf * view.simSpeed;
+    const h = 1 / 60;
+    let n = 0;
+    while (acc >= h && n < 600) {
+      stepWorld(S, prm, h); acc -= h; n++;
+      if (n % 2 === 0) recordTrails();
+      if (S.reached) { acc = 0; running = false; $('play').textContent = 'Play'; break; }
+    }
+    update();
+  }
+  requestAnimationFrame(frame);
+}
+function stepOnce() { for (let i = 0; i < 6; i++) { stepWorld(S, prm, 1 / 60); if (i % 2) recordTrails(); } update(); }
+
+/* ---------------- controls ---------------- */
+function setPlay(on) { running = on; $('play').textContent = on ? 'Pause' : 'Play'; update(); }
+$('play').addEventListener('click', () => { if (!running && S.t === 0) start = snap(); setPlay(!running); });
+$('reset').addEventListener('click', reset);
+$('stepBtn').addEventListener('click', () => { if (running) setPlay(false); if (S.t === 0) start = snap(); stepOnce(); });
+$('preset').addEventListener('change', e => loadPreset(e.target.value));
+const bind = (id, fn) => $(id).addEventListener('input', e => { fn(e.target); syncOutputs(); update(); });
+bind('obsSpeed', t => prm.obsSpeed = +t.value);
+bind('robSpeed', t => prm.robSpeed = +t.value);
+bind('goalSpeed', t => prm.goalSpeed = +t.value);
+bind('kfC', t => prm.kfClassic = +t.value);
+bind('kfD', t => prm.kfDipole = +t.value);
+bind('gam', t => prm.gamma = +t.value);
+bind('bet', t => prm.beta = +t.value * DEG);
+bind('turn', t => prm.turnLimit = +t.value);
+bind('simSpeed', t => view.simSpeed = +t.value);
+bind('zoom', t => { scale = +t.value; userScale = true; });
+$('model').addEventListener('change', e => { prm.model = e.target.value; update(); });
+$('useDipole').addEventListener('change', e => { prm.useDipole = e.target.checked; update(); });
+$('showForces').addEventListener('change', e => { view.showForces = e.target.checked; update(); });
+$('showTrails').addEventListener('change', e => { view.showTrails = e.target.checked; update(); });
+$('showField').addEventListener('change', e => { view.showField = e.target.checked; update(); });
+$('pClassic').addEventListener('click', () => { prm.useDipole = false; prm.kfClassic = 25; $('useDipole').checked = false; $('kfC').value = 25; syncOutputs(); update(); });
+$('pDipole').addEventListener('click', () => { prm.useDipole = true; prm.kfClassic = 9; prm.kfDipole = 9; $('useDipole').checked = true; $('kfC').value = 9; $('kfD').value = 9; syncOutputs(); update(); });
+window.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea')) return;
+  if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+  if (e.key === 'r' || e.key === 'R') reset();
+});
+window.addEventListener('resize', () => { resize(); update(); });
+if (window.ResizeObserver) new ResizeObserver(() => { resize(); update(); }).observe(stage);
+
+resize();
+loadPreset('equal');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
