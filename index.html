@@ -153,7 +153,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
 .sheet{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;background:#fff;border-radius:10px;border:1px solid var(--line);padding:8px}.sheet img{width:100%;height:auto}.sheet:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
 .tvbox{position:relative;aspect-ratio:var(--ar,4/5);width:100%;max-height:100%;border-radius:10px;overflow:hidden;background:#0e0e0d}
 .tvbox img,.tvbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tvbox video{opacity:0;transition:opacity .4s}.tvbox.on video{opacity:1}.tvbox.fit video{object-fit:contain;background:#0e0e0d}
+.tvbox video{opacity:0;transition:opacity .4s}.tvbox.on video{opacity:1}.tvbox .metag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s}.tvbox.on .metag{opacity:0}.tvbox.fit video{object-fit:contain;background:#0e0e0d}
 .play{all:unset;box-sizing:border-box;position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:rgba(14,14,13,.84);color:#fff;font:600 14px/1 Inter,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .play svg{width:16px;height:16px}.play:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
 .clip video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#0e0e0d}.clip video.sq{aspect-ratio:1/1}
@@ -388,8 +388,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Proposed bringing the velocity dipole field, a published velocity-aware obstacle avoidance method, from small robots to the <b>THEMIS humanoid</b>. <b>Dr. Rible accepted the proposal</b>, and I'm now implementing it with camera-based tracking.</li>
       <li>Tested it on moving obstacles with a <b>Python proof-of-concept simulation</b> and a React/TypeScript demo: across <b>2,000 random crossings</b>, collisions fell to <b>1.2%</b>, from 3.8% with the standard method.</li>
     </ul>
-    <div class="stats g3" style="margin-top:18px"><div><b>1.2%</b><span>collisions with the velocity dipole</span></div><div><b>3.8%</b><span>with the standard method</span></div><div><b>2,000</b><span>random crossings in my simulation</span></div></div>
-    <div class="lnk"><button class="btn" type="button" data-go="pg-themis3">See the simulation</button></div>
+    <div class="lnk" style="margin-top:18px"><button class="btn" type="button" data-go="pg-themis3">See the simulation</button></div>
   </div>
   <footer class="pn">7<span> / 56</span></footer>
 </section>
@@ -399,11 +398,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
   <div class="in vcenter">
     <figure>
       <div class="tvbox tall">
-        <img src="media/themis-photo.jpg" width="630" height="788" alt="THEMIS, a white humanoid robot, standing in its wheeled support frame in the lab, with a person standing behind it" loading="lazy">
+        <img src="media/themis-photo.jpg" width="630" height="788" alt="THEMIS, a white humanoid robot, standing in its wheeled support frame in the lab, with me standing behind it on the right" loading="lazy">
         <video src="media/themis-walk-10s.mp4" muted loop playsinline preload="none" aria-label="10-second clip of THEMIS walking in the lab"></video>
+        <svg class="metag" viewBox="0 0 630 788" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="metagHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f2a900" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></marker></defs><path d="M480 110 C 472 136, 454 158, 436 171" fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round"/><path d="M480 110 C 472 136, 454 158, 436 171" fill="none" stroke="#f2a900" stroke-width="5.5" stroke-linecap="round" marker-end="url(#metagHead)"/><rect x="450" y="58" width="154" height="48" rx="24" fill="#f2a900" stroke="#141414" stroke-width="2.5"/><text x="527" y="90" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="24" font-weight="700" fill="#141414">That's me</text></svg>
         <button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Watch it walk · 10 s</span></button>
       </div>
-      <figcaption style="text-align:center">THEMIS in its support frame in the lab.</figcaption>
+      <figcaption style="text-align:center">THEMIS in its support frame in the lab, with me beside it.</figcaption>
     </figure>
   </div>
   <footer class="pn">8<span> / 56</span></footer>
