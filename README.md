@@ -2,7 +2,7 @@
 
 My portfolio, made as a book you can flip through: research, projects, competitions and hobbies.
 
-**Live site:** https://supull.github.io/
+**Live site:** https://retroqd.github.io/
 
 ## Run it locally
 
@@ -16,4 +16,4 @@ Then go to http://localhost:8000.
 
 ## Contact
 
-supulbaddegama@gmail.com · [LinkedIn](https://linkedin.com/in/supulbaddegama) · [GitHub](https://github.com/Supull)
+supulbaddegama@gmail.com · [LinkedIn](https://linkedin.com/in/supulbaddegama) · [GitHub](https://github.com/Retroqd)
