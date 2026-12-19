@@ -1210,11 +1210,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <style id="laptop-ui">
 /* ===== LAPTOP UI: the two-page book (html.spread). Only computers and tablets held sideways that can show two pages use it.
    Shared content styles are above; the phone layout is in #phone-ui below and never applies here. ===== */
-html.ready.spread .ctrl{position:fixed;top:0;left:50%;transform:translateX(-50%);height:58px;padding:0;gap:10px;z-index:31}
-html.ready.spread .ctrl .btn{flex:none;min-height:40px;padding:0 14px}
-html.ready.spread #where{flex:0 1 auto;max-width:300px}
-@media (max-width:1240px){html.ready.spread .ctrl .btn .tl{display:none}html.ready.spread .ctrl .btn{padding:0 12px}}
-@media (max-width:1080px){html.ready.spread #where{max-width:210px}html.ready.spread nav.top .btn .tl{display:none}html.ready.spread nav.top .btn{padding:0 13px}}
+/* no top bar: the book gets the whole screen height */
+html.ready.spread nav.top{display:none}
+/* Back and Next: round buttons on the background, left and right of the book (positions come from the script) */
+html.ready.spread .ctrl{position:fixed;inset:0;display:block;padding:0;pointer-events:none;z-index:31}
+html.ready.spread .ctrl .btn{position:absolute;left:var(--lx,40px);top:var(--cy,50%);width:52px;height:52px;min-height:0;padding:0;justify-content:center;border-radius:50%;transform:translate(-50%,-50%);pointer-events:auto;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.22);transition:left .9s cubic-bezier(.45,.05,.25,1),background-color .15s,border-color .15s,color .15s}
+html.ready.spread #next{left:var(--rx,calc(100% - 40px))}
+html.ready.spread .ctrl .btn svg{width:20px;height:20px}
+html.ready.spread .ctrl .btn .tl{display:none}
+html.ready.spread .ctrl .btn:disabled{opacity:.3}
+@media (hover:hover){html.ready.spread .ctrl .btn:not(:disabled):hover{background:var(--arm);border-color:var(--arm);color:#141414}}
+html.ready.spread #where{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 
 <style id="phone-ui">
@@ -1431,7 +1437,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     fit();render();settle()};
 
   const fit=()=>{const r=desk.getBoundingClientRect();
-     if(mode==='spread'){const kw=(r.width-32)/(2*W+156),kh=(r.height-32)/H;k=Math.min(kw,kh,1.25);ox=-Math.max(0,16-((r.width-2*W*k)/2-137*k));book.style.width=2*W+'px';book.style.height=H+'px';book.style.margin=`${-H/2}px 0 0 ${-W}px`}
+     if(mode==='spread'){const kw=(r.width-92)/(2*W+155),kh=(r.height-32)/H;k=Math.min(kw,kh,1.25);ox=-Math.max(0,(137*k+12)-(r.width-2*W*k)/2);book.style.width=2*W+'px';book.style.height=H+'px';book.style.margin=`${-H/2}px 0 0 ${-W}px`}
      else{const w=Math.min(r.width-(LS.matches?136:28),620);k=1;ox=0;book.style.width=w+'px';book.style.height='';book.style.margin='';
        /* phones: the page grows with its content and the browser scrolls the whole page; each page is at least one screen tall */
        const nav=$('nav.top'),chips=$('.chips'),ctrl=$('.ctrl'),ch=getComputedStyle(chips).display==='none'?0:chips.offsetHeight,cb=LS.matches?0:ctrl.offsetHeight;
@@ -1441,6 +1447,9 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const place=()=>{const end=mode==='spread'&&cur===leaves.length,start=mode==='spread'&&cur===0;
     book.classList.toggle('closed0',start);book.classList.toggle('closed1',end);
     const shift=start?-W/2:end?W/2:0;book.style.transform=`translateX(${(shift*k+ox).toFixed(1)}px) scale(${k.toFixed(4)})`;
+    /* laptop: Back sits just left of the book and Next just right of it, at mid height */
+    if(mode==='spread'){const r=desk.getBoundingClientRect(),cx=r.left+r.width/2+ox,ext=((start||end)?W/2:W)*k+18*k+16+26,c=$('.ctrl');
+      c.style.setProperty('--lx',(cx-ext).toFixed(1)+'px');c.style.setProperty('--rx',(cx+ext).toFixed(1)+'px');c.style.setProperty('--cy',(r.top+r.height/2).toFixed(1)+'px')}
     const n=leaves.length,turned=cur,left=n-cur;book.style.setProperty('--tl',Math.min(9,turned*.7).toFixed(1)+'px');book.style.setProperty('--tr',Math.min(9,left*.7).toFixed(1)+'px')};
 
   /* draw every leaf at its current angle, with light and shadow that follow the turn */
@@ -1488,7 +1497,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     if(RM.matches){for(const i of list)ang[i]=fwd?-180:0;anims.clear();render();settle()}else run()};
   const goId=id=>{const i=idx(id);if(i>=0)go(stateOf(i))};
 
-     const pick=()=>{const hh=$('nav.top')?.offsetHeight||58,ks=Math.min((innerWidth-32)/(2*W+156),(innerHeight-hh-32)/H);return innerWidth>=900&&ks>=.66?'spread':'single'};
+     const pick=()=>{const ks=Math.min((innerWidth-92)/(2*W+155),(innerHeight-32)/H);return innerWidth>=900&&ks>=.66?'spread':'single'};
   build(pick());ui();
   let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{const m=pick();if(m!==mode){build(m);ui()}else fit()})});
 
