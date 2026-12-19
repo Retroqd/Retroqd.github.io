@@ -1370,13 +1370,13 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .sem.prog::before{z-index:-2}
 .sem.prog::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--arm);border-radius:2px}
 @media (prefers-reduced-motion:no-preference){
-  .flow.run li{animation:fbeam 1.1s ease both;animation-delay:calc(var(--i)*.26s)}
-  .flow.run li::after{animation:fchev .9s ease both;animation-delay:calc(var(--i)*.26s + .18s)}
-  .dframe.run .dbeam{animation:dbeam 2.6s ease-in-out .3s both}
+  .flow.run li{animation-name:fbeam;animation-duration:calc(var(--n,4)*.6s + 1.2s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-delay:calc(var(--i)*.6s)}
+  .flow.run li::after{animation-name:fchev;animation-duration:calc(var(--n,4)*.6s + 1.2s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-delay:calc(var(--i)*.6s + .3s)}
+  .dframe.run .dbeam{opacity:1;animation:dbeam 4.5s linear infinite}
 }
-@keyframes fbeam{0%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}35%{border-color:var(--arm);box-shadow:0 0 0 3px color-mix(in srgb,var(--arm) 30%,transparent)}}
-@keyframes fchev{0%,100%{border-color:var(--mute)}40%{border-color:var(--arm)}}
-@keyframes dbeam{0%{opacity:0;--ba:0deg}12%,85%{opacity:1}100%{opacity:0;--ba:360deg}}
+@keyframes fbeam{0%,20%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}7%{border-color:var(--arm);box-shadow:0 0 0 3px color-mix(in srgb,var(--arm) 30%,transparent)}}
+@keyframes fchev{0%,16%,100%{border-color:var(--mute)}7%{border-color:var(--arm)}}
+@keyframes dbeam{from{--ba:0deg}to{--ba:360deg}}
 @keyframes semx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes semy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 </style>
@@ -1666,14 +1666,14 @@ safe('countup',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 safe('signature',()=>{const sig=$('#pg-end .sig');if(!sig)return;const pg=sig.closest('.pg');
   pg.addEventListener('pagevis',e=>{if(e.detail){sig.classList.remove('wait','draw');void sig.getBoundingClientRect();sig.classList.add('draw')}else{sig.classList.remove('draw');sig.classList.add('wait')}})});
 
-/* step diagrams: a light passes through the steps the first time their page opens */
+/* step diagrams: a light keeps cycling through the steps while their page is open, starting again from step 1 each time */
 safe('flowbeam',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  for(const fl of $$('.flow')){[...fl.children].forEach((li,k)=>li.style.setProperty('--i',k));const pg=fl.closest('.pg');if(!pg)continue;let done=false;
-    pg.addEventListener('pagevis',e=>{if(e.detail&&!done){done=true;fl.classList.add('run')}})}});
+  for(const fl of $$('.flow')){fl.style.setProperty('--n',fl.children.length);[...fl.children].forEach((li,k)=>li.style.setProperty('--i',k));const pg=fl.closest('.pg');if(!pg)continue;
+    pg.addEventListener('pagevis',e=>fl.classList.toggle('run',!!e.detail))}});
 
-/* demo frame: a light runs once around the demo the first time its page opens */
-safe('demobeam',()=>{const fr=$('.dframe');if(!fr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const pg=fr.closest('.pg');if(!pg)return;let done=false;
-  pg.addEventListener('pagevis',e=>{if(e.detail&&!done){done=true;fr.classList.add('run')}})});
+/* demo frame: a light keeps running around the demo while its page is open */
+safe('demobeam',()=>{const fr=$('.dframe');if(!fr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const pg=fr.closest('.pg');if(!pg)return;
+  pg.addEventListener('pagevis',e=>fr.classList.toggle('run',!!e.detail))});
 
 /* education: the semester line fills up to this semester each time the page opens */
 safe('semfill',()=>{const sem=$('.sem.prog');if(!sem)return;const pg=sem.closest('.pg');if(!pg)return;
