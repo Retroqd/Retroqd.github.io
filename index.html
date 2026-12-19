@@ -88,6 +88,7 @@ html.ready #book{display:block}
 .face.fr>.gut{left:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
 .face.bk>.gut{right:0;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
 
+.spine{display:none}
 .cast{position:absolute;top:0;bottom:0;z-index:5000;pointer-events:none;opacity:0}
 .edge{all:unset;position:absolute;top:0;bottom:0;width:50px;z-index:4000;cursor:pointer}
 .edge.p{left:0}.edge.n{right:0}
@@ -121,6 +122,7 @@ html.ready #pages{display:none}
     <i class="board l" aria-hidden="true"></i><i class="board r" aria-hidden="true"></i>
     <i class="stk l" aria-hidden="true"></i><i class="stk r" aria-hidden="true"></i>
     <div id="leaves"></div>
+    <i class="spine l" aria-hidden="true"></i><i class="spine r" aria-hidden="true"></i>
     <i class="cast" aria-hidden="true"></i>
     <button class="edge p" type="button" tabindex="-1" aria-hidden="true"></button><button class="edge n" type="button" tabindex="-1" aria-hidden="true"></button>
     <nav class="tabs" aria-label="Section tabs">
@@ -287,7 +289,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       </div>
     </figure>
   </div>
-  <footer class="pn">1<span> / 56</span></footer>
+  <footer class="pn">1<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-skills" data-pn="2" data-chap="About me">
@@ -303,7 +305,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <div class="skg w" style="--c:#e0531f"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 2.5V5M11 2.5V5M7 13v2.5M11 13v2.5M2.5 7H5M2.5 11H5M13 7h2.5M13 11h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Hardware and design</h3></div><ul><li>Arduino</li><li>Raspberry Pi</li><li>LiDAR</li><li>I2C</li><li>Soldering</li><li>Fusion 360</li></ul></div>
     </div>
   </div>
-  <footer class="pn">2<span> / 56</span></footer>
+  <footer class="pn">2<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-ut" data-pn="3" data-chap="About me">
@@ -324,7 +326,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <div class="skg w" style="--c:#8a8780"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5H7A2 2 0 0 1 9 5.5v9.5a1.6 1.6 0 0 0-1.6-1.6H2.5zM15.5 3.5H11a2 2 0 0 0-2 2v9.5a1.6 1.6 0 0 1 1.6-1.6h4.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h5>Other</h5></div><ul><li>English Composition I</li><li>English Composition II</li><li>Intro to Theatre</li><li>Social Problems and Social Justice</li></ul></div>
     </div>
   </div>
-  <footer class="pn">3<span> / 56</span></footer>
+  <footer class="pn">3<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-ut2" data-pn="4" data-chap="About me">
@@ -355,7 +357,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <h4 class="sub">This semester · Spring 2027</h4>
     <div class="chips2 nx"><span>Algorithms</span><span>Algorithms Lab</span><span>Computer Organization</span><span>Discrete Structures</span><span>Probability and Random Variables</span></div>
   </div>
-  <footer class="pn">4<span> / 56</span></footer>
+  <footer class="pn">4<span> / 48</span></footer>
 </section>
 
 <section class="pg op" id="pg-s-exp" data-pn="5" data-chap="Work experience">
@@ -367,7 +369,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <p class="osub">Two research roles and my first job</p>
     </div>
   </div>
-  <footer class="pn">5<span> / 56</span></footer>
+  <footer class="pn">5<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-s-exp2" data-pn="6" data-chap="Work experience">
@@ -376,11 +378,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <h3 class="ich">In this section</h3>
     <ul class="ent">
       <li><button type="button" data-go="pg-themis"><span><small>Research · Sep 2026 – present</small><b>THEMIS humanoid robot</b><i class="d">Part of UT Knoxville's first humanoid robot team, now adding obstacle avoidance.</i></span><em>7</em></button></li>
-      <li><button type="button" data-go="pg-mat"><span><small>Research · Oct – Dec 2026</small><b>36-sensor pressure mat</b><i class="d">Recalibrated all 36 sensors, got a clear body shape from the SR-GAN, and shipped it to an industry sponsor.</i></span><em>13</em></button></li>
-      <li><button type="button" data-go="pg-data" style="--c:#2f6fdb"><span><small>Job · my first one · Sep 2026 – present</small><b>Data Analyst</b><i class="d">Automated R reports into 20+ Excel files at the Tennessee Reading Research Center.</i></span><em>17</em></button></li>
+      <li><button type="button" data-go="pg-mat"><span><small>Research · Oct – Dec 2026</small><b>36-sensor pressure mat</b><i class="d">Recalibrated all 36 sensors, got a clear body shape from the SR-GAN, and shipped it to an industry sponsor.</i></span><em>11</em></button></li>
+      <li><button type="button" data-go="pg-data" style="--c:#2f6fdb"><span><small>Job · my first one · Sep 2026 – present</small><b>Data Analyst</b><i class="d">Automated R reports into 20+ Excel files at the Tennessee Reading Research Center.</i></span><em>15</em></button></li>
     </ul>
   </div>
-  <footer class="pn">6<span> / 56</span></footer>
+  <footer class="pn">6<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-themis" data-pn="7" data-chap="Work experience">
@@ -396,7 +398,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ul>
     <div class="lnk" style="margin-top:18px"><button class="btn" type="button" data-go="pg-themis3">See the simulation</button></div>
   </div>
-  <footer class="pn">7<span> / 56</span></footer>
+  <footer class="pn">7<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-themis2" data-pn="8" data-chap="Work experience">
@@ -412,7 +414,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <figcaption style="text-align:center">THEMIS in its support frame in the lab, with me beside it.</figcaption>
     </figure>
   </div>
-  <footer class="pn">8<span> / 56</span></footer>
+  <footer class="pn">8<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-themis3" data-pn="9" data-chap="Work experience">
@@ -421,21 +423,21 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat">Research</p>
     <h3>Velocity dipole simulation</h3>
     <p class="org">Proof of concept for THEMIS · Python · Munasinghe et al. (2005)</p>
-    <figure class="hero">
-      <button class="sheet zoom" type="button" data-full data-src="media/sim_portfolio.png" aria-label="Open the four example runs full size"><img src="media/sim_portfolio.png" width="3400" height="1120" alt="Four simulated runs of a robot crossing the path of a moving obstacle on its way to a goal. Standard method, obstacle at the robot's speed: the robot passes in front, closest 18 cm. Velocity dipole, same speed: it passes behind, closest 16 cm. Velocity dipole, obstacle twice as fast: behind, closest 23 cm. Velocity dipole, obstacle half as fast: in front, closest 18 cm. Push strength 9 for the dipole and 25 for the standard method."></button>
-      <figcaption>Four example runs. Click or tap the picture to open it full size.</figcaption>
-    </figure>
-    <p class="intro">A standard potential field only pushes the robot away from an obstacle. The velocity dipole field also uses the obstacle's speed and direction, so the robot passes behind fast obstacles and in front of slow ones, with about half the push strength.</p>
+    <p class="intro">A standard potential field only pushes the robot away. The velocity dipole also uses the obstacle's speed and direction, so in my simulation (not yet on a real robot) the robot passed behind fast obstacles and in front of slow ones, with about half the push.</p>
     <h4 class="sub">How I tested it</h4>
-    <dl class="cls course">
-      <div><dt>Crossings</dt><dd>2,000, each on a collision course, the same set for every method</dd></div>
-      <div><dt>Obstacles</dt><dd>0.3 to 2.5 times the robot's speed, random direction and timing</dd></div>
-      <div><dt>Collision</dt><dd>centers within 8 cm</dd></div>
-      <div><dt>Goal</dt><dd>all three methods reached it in every run</dd></div>
-    </dl>
-    <p class="lim">Results are from my simulation, not from the paper or a real robot.</p>
+    <div class="stats g4"><div><b>2,000</b><span>crossings, the same for every method</span></div><div><b>0.3–2.5×</b><span>the robot's speed, random paths</span></div><div><b>8 cm</b><span>between centers is a collision</span></div><div><b>Every run</b><span>reached the goal, every method</span></div></div>
+    <ul class="figlist" data-folio data-folio-tint="var(--arm)" data-folio-title="Results" data-folio-sub="Velocity dipole simulation" data-folio-line="Video · 3 charts" data-folio-foot="THEMIS · UTK" data-folio-mark="Dipole">
+      <li data-code="Video · 12 s" data-short="The crossings" data-detail="Standard on top, dipole below" data-fit="cover" data-video="media/dipole_simulation.mp4"><button class="sheet zoom" type="button" data-src="media/dipole_simulation-poster.jpg" data-video="media/dipole_simulation.mp4" data-alt="Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9." aria-label="Play the crossings video larger"><img src="media/dipole_simulation-poster.jpg" width="1400" height="980" alt="Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9. The blue robot heads for a green star while an orange obstacle crosses its path." loading="lazy"></button>
+        <div class="fgd"><b>The crossings, animated</b><span class="fgt">Standard method on top, velocity dipole below, at twice the real speed. The dipole turns early and passes behind the obstacle.</span></div></li>
+      <li data-code="Chart 01" data-short="Robot paths" data-detail="Same push, three speeds"><button class="sheet zoom" type="button" data-full data-src="media/sim_six_panels.png" aria-label="Open the robot paths chart full size"><img src="media/sim_six_panels.png" width="2312" height="1853" alt="Six panels comparing robot paths at the same push strength, 9, while one obstacle crosses at three speeds. Standard method, top row: with a slower obstacle the robot passes in front, closest 18 cm; at the same speed it passes in front, closest 12 cm; with a faster obstacle it passes behind, closest 9 cm. Velocity dipole, bottom row: in front of the slower obstacle, closest 18 cm; behind the same-speed obstacle, closest 16 cm; behind the faster obstacle, closest 23 cm. A note says the standard method at the paper's push of 25 gives 26, 18 and 15 cm." loading="lazy"></button>
+        <div class="fgd"><b>Robot paths at the same push</b><span class="fgt">Both methods at push 9, with an obstacle slower than, as fast as, and twice as fast as the robot. When it is as fast or faster, the dipole keeps a bigger gap: 16 vs 12 cm, and 23 vs 9 cm.</span></div></li>
+      <li data-code="Chart 02" data-short="2,000 crossings" data-detail="Collisions and gaps"><button class="sheet zoom" type="button" data-full data-src="media/sim_results_table.png" aria-label="Open the 2,000 crossings table full size"><img src="media/sim_results_table.png" width="2800" height="2200" alt="Results from 2,000 random crossings, with obstacles at 0.3 to 2.5 times the robot's speed, the same cases for every method. Collisions: standard method at push 25, the paper's setting, 75 of 2,000 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.8 cm. Time to goal: 21.8, 19.5 and 19.7 s. By obstacle speed: no method collided with slow obstacles; at about equal speed only the standard method at push 9 did, 0.7%; with fast obstacles the standard method collided in 6.6% and 12.1% of runs, against 2.1% for the velocity dipole." loading="lazy"></button>
+        <div class="fgd"><b>2,000 random crossings</b><span class="fgt">Collisions, closest approach and time to goal for each method on the same 2,000 cases. The dipole had the fewest collisions.</span></div></li>
+      <li data-code="Chart 03" data-short="Push strength" data-detail="Push for a safe pass"><button class="sheet zoom" type="button" data-full data-src="media/sim_gain_chart.png" aria-label="Open the push strength chart full size"><img src="media/sim_gain_chart.png" width="2000" height="1320" alt="Line chart of the closest approach to the obstacle against push strength from 0 to 40, for an equal-speed crossing. The velocity dipole line stays above the standard method line. It reaches a 16 cm safe pass at a push of about 9, while the standard method needs about 18. A shaded band shows the other ellipse shapes tried for the dipole." loading="lazy"></button>
+        <div class="fgd"><b>Push needed for a safe pass</b><span class="fgt">To stay 16 cm from an equal-speed obstacle, the dipole needs a push of about 9 and the standard method about 18.</span></div></li>
+    </ul>
   </div>
-  <footer class="pn">9<span> / 56</span></footer>
+  <footer class="pn">9<span> / 48</span></footer>
 </section>
 
 <section class="pg" id="pg-themis4" data-pn="10" data-chap="Work experience">
@@ -450,43 +452,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </div>
     <div class="dframe"><iframe class="demo" src="demos/velocity-dipole/index.html" title="Velocity dipole obstacle-avoidance demo" loading="lazy"></iframe><i class="dbeam" aria-hidden="true"></i></div>
   </div>
-  <footer class="pn">10<span> / 56</span></footer>
+  <footer class="pn">10<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-themis5" data-pn="11" data-chap="Work experience">
-  <header class="rh">Velocity dipole simulation</header>
-  <div class="in">
-    <p class="cat">Animation</p>
-    <h3>The crossings, animated</h3>
-    <p class="org">Played at twice the real speed · both methods at push 9</p>
-    <figure class="clip vid14">
-      <video src="media/dipole_simulation.mp4" poster="media/dipole_simulation-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9. The columns show an obstacle slower than, as fast as, and twice as fast as the robot. The blue robot heads up toward a green star while the orange obstacle crosses its path, and a label in each panel shows the gap."></video>
-      <figcaption>Standard method on top, velocity dipole below. Blue is the robot, orange is the moving obstacle and the star is the goal.</figcaption>
-    </figure>
-    <p class="intro vafter">Watch the middle and right columns: the standard method cuts in front of the obstacle or loops around it, while the velocity dipole turns early and passes behind it.</p>
-  </div>
-  <footer class="pn">11<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-themis6" data-pn="12" data-chap="Work experience">
-  <header class="rh">Velocity dipole simulation</header>
-  <div class="in">
-    <p class="cat">Results</p>
-    <h3>Results in three charts</h3>
-    <p class="org">Click or tap a chart to open it full size and read the notes under it.</p>
-    <ul class="figlist" data-folio data-folio-tint="var(--arm)" data-folio-title="Results" data-folio-sub="Velocity dipole simulation" data-folio-line="3 charts · 2,000 crossings" data-folio-foot="THEMIS · UTK" data-folio-mark="Dipole">
-      <li data-code="Chart 01" data-short="Robot paths" data-detail="Same push, three speeds"><button class="sheet zoom" type="button" data-full data-src="media/sim_six_panels.png" aria-label="Open the robot paths chart full size"><img src="media/sim_six_panels.png" width="2312" height="1853" alt="Six panels comparing robot paths at the same push strength, 9, while one obstacle crosses at three speeds. Standard method, top row: with a slower obstacle the robot passes in front, closest 18 cm; at the same speed it passes in front, closest 12 cm; with a faster obstacle it passes behind, closest 9 cm. Velocity dipole, bottom row: in front of the slower obstacle, closest 18 cm; behind the same-speed obstacle, closest 16 cm; behind the faster obstacle, closest 23 cm. A note says the standard method at the paper's push of 25 gives 26, 18 and 15 cm." loading="lazy"></button>
-        <div class="fgd"><b>Robot paths at the same push</b><span class="fgt">Both methods at push 9, with an obstacle slower than, as fast as, and twice as fast as the robot. When it is as fast or faster, the dipole keeps a bigger gap: 16 vs 12 cm, and 23 vs 9 cm.</span></div></li>
-      <li data-code="Chart 02" data-short="2,000 crossings" data-detail="Collisions and gaps"><button class="sheet zoom" type="button" data-full data-src="media/sim_results_table.png" aria-label="Open the 2,000 crossings table full size"><img src="media/sim_results_table.png" width="2800" height="2200" alt="Results from 2,000 random crossings, with obstacles at 0.3 to 2.5 times the robot's speed, the same cases for every method. Collisions: standard method at push 25, the paper's setting, 75 of 2,000 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.8 cm. Time to goal: 21.8, 19.5 and 19.7 s. By obstacle speed: no method collided with slow obstacles; at about equal speed only the standard method at push 9 did, 0.7%; with fast obstacles the standard method collided in 6.6% and 12.1% of runs, against 2.1% for the velocity dipole." loading="lazy"></button>
-        <div class="fgd"><b>2,000 random crossings</b><span class="fgt">Collisions, closest approach and time to goal for each method on the same 2,000 cases. The dipole had the fewest collisions.</span></div></li>
-      <li data-code="Chart 03" data-short="Push strength" data-detail="Push for a safe pass"><button class="sheet zoom" type="button" data-full data-src="media/sim_gain_chart.png" aria-label="Open the push strength chart full size"><img src="media/sim_gain_chart.png" width="2000" height="1320" alt="Line chart of the closest approach to the obstacle against push strength from 0 to 40, for an equal-speed crossing. The velocity dipole line stays above the standard method line. It reaches a 16 cm safe pass at a push of about 9, while the standard method needs about 18. A shaded band shows the other ellipse shapes tried for the dipole." loading="lazy"></button>
-        <div class="fgd"><b>Push needed for a safe pass</b><span class="fgt">To stay 16 cm from an equal-speed obstacle, the dipole needs a push of about 9 and the standard method about 18.</span></div></li>
-    </ul>
-  </div>
-  <footer class="pn">12<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-mat" data-pn="13" data-chap="Work experience">
+<section class="pg" id="pg-mat" data-pn="11" data-chap="Work experience">
   <header class="rh">Work experience</header>
   <div class="in">
     <p class="cat">Research</p>
@@ -504,10 +473,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ul>
     <p class="lim">The mat, its first code and the SR-GAN model were built by earlier students. My part was calibration, debugging, testing and shipping.</p>
   </div>
-  <footer class="pn">13<span> / 56</span></footer>
+  <footer class="pn">11<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-mat2" data-pn="14" data-chap="Work experience">
+<section class="pg" id="pg-mat2" data-pn="12" data-chap="Work experience">
   <header class="rh">36-sensor pressure mat</header>
   <div class="in">
     <p class="cat">SR-GAN output</p>
@@ -525,10 +494,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li><b>Rotated plus square-root</b>: no better, so I kept the simpler one.</li>
     </ol>
   </div>
-  <footer class="pn">14<span> / 56</span></footer>
+  <footer class="pn">12<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-mat3" data-pn="15" data-chap="Work experience">
+<section class="pg" id="pg-mat3" data-pn="13" data-chap="Work experience">
   <header class="rh">36-sensor pressure mat</header>
   <div class="in">
     <p class="cat">Live test</p>
@@ -547,10 +516,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li><b>Web page</b><span>Both maps and the force totals, live</span></li>
     </ol>
   </div>
-  <footer class="pn">15<span> / 56</span></footer>
+  <footer class="pn">13<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-mat4" data-pn="16" data-chap="Work experience">
+<section class="pg" id="pg-mat4" data-pn="14" data-chap="Work experience">
   <header class="rh">36-sensor pressure mat</header>
   <div class="in">
     <p class="cat">Results</p>
@@ -566,10 +535,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </table>
     <p class="lim">With feet on the floor, the seat carries about 400 N of a 540 N person, so 360⁠–⁠450 N is realistic.</p>
   </div>
-  <footer class="pn">16<span> / 56</span></footer>
+  <footer class="pn">14<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-data" data-pn="17" data-chap="Work experience">
+<section class="pg" id="pg-data" data-pn="15" data-chap="Work experience">
   <header class="rh">Work experience</header>
   <div class="in">
     <p class="cat" style="--c:#2f6fdb">Job</p>
@@ -581,35 +550,35 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Merged research data tables with <b>joins in R</b> to get them ready for analysis.</li>
       <li>Identified patterns in education research data by building <b>ggplot2 visualizations</b>, including bar charts.</li>
     </ul>
-    <h4 class="sub">How a task goes</h4>
+    <h4 class="sub">What I learned</h4>
+    <dl class="learn">
+      <div><dt>Soft skills</dt><dd>Settling into a real work environment, taking tasks from my supervisor and turning work in for feedback.</dd></div>
+      <div><dt>R, from zero</dt><dd>I hadn't used R before this job. Now I use it for joins, filtering, reports and ggplot2 charts.</dd></div>
+    </dl>
+    <div class="chips2" aria-label="Tools on this job"><span>R</span><span>ggplot2</span><span>Excel</span><span>MySQL</span></div>
+  </div>
+  <footer class="pn">15<span> / 48</span></footer>
+</section>
+
+<section class="pg" id="pg-data2" data-pn="16" data-chap="Work experience">
+  <header class="rh">Data Analyst</header>
+  <div class="in vcenter">
+    <figure>
+      <img class="pic" src="media/tnrrc-desk.jpg" width="1200" height="800" alt="Name plates on a cubicle wall: Supul Baddegama, Data Processors, and a Student Staff plate from the University of Tennessee's Tennessee Reading Research Center" loading="lazy">
+      <figcaption>My name on the wall with the Data Processors team at the Tennessee Reading Research Center.</figcaption>
+    </figure>
+    <h4 class="sub" style="margin-top:22px">How a task goes</h4>
     <ol class="flow">
       <li><b>Get a task</b><span>from my supervisor</span></li>
       <li><b>Build it in R</b><span>joins, filters, ggplot2</span></li>
       <li><b>Turn it in</b><span>to the completed folder</span></li>
       <li><b>Get feedback</b><span>from my supervisor</span></li>
     </ol>
-    <div class="chips2" aria-label="Tools on this job"><span>R</span><span>ggplot2</span><span>Excel</span><span>MySQL</span></div>
   </div>
-  <footer class="pn">17<span> / 56</span></footer>
+  <footer class="pn">16<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-data2" data-pn="18" data-chap="Work experience">
-  <header class="rh">Data Analyst</header>
-  <div class="in">
-    <figure>
-      <img class="pic" src="media/tnrrc-desk.jpg" width="1200" height="800" alt="Name plates on a cubicle wall: Supul Baddegama, Data Processors, and a Student Staff plate from the University of Tennessee's Tennessee Reading Research Center" loading="lazy">
-      <figcaption>My name on the wall with the Data Processors team at the Tennessee Reading Research Center.</figcaption>
-    </figure>
-    <h4 class="sub" style="margin-top:22px">What I learned</h4>
-    <dl class="learn">
-      <div><dt>Soft skills</dt><dd>Settling into a real work environment, taking tasks from my supervisor and turning work in for feedback.</dd></div>
-      <div><dt>R, from zero</dt><dd>I hadn't used R before this job. Now I use it for joins, filtering, reports and ggplot2 charts.</dd></div>
-    </dl>
-  </div>
-  <footer class="pn">18<span> / 56</span></footer>
-</section>
-
-<section class="pg op" id="pg-s-proj" data-pn="19" data-chap="Projects">
+<section class="pg op" id="pg-s-proj" data-pn="17" data-chap="Projects">
   <div class="in">
     <p class="chn">Section</p>
     <div>
@@ -618,25 +587,25 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <p class="osub">Things I built on my own</p>
     </div>
   </div>
-  <footer class="pn">19<span> / 56</span></footer>
+  <footer class="pn">17<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-s-proj2" data-pn="20" data-chap="Projects">
+<section class="pg" id="pg-s-proj2" data-pn="18" data-chap="Projects">
   <header class="rh">Projects</header>
   <div class="in">
     <h3 class="ich">In this section</h3>
     <ul class="ent">
-      <li><button type="button" data-go="pg-ros2" style="--c:#1b9aaa"><span><small>Project · Apr 2026</small><b>ROS2Grapher</b><i class="d">Draws a ROS 2 workspace's node graph straight from the source code. 50+ GitHub stars.</i></span><em>21</em></button></li>
-      <li><button type="button" data-go="pg-utksim" style="--c:#1b9aaa"><span><small>Project · Dec 2026</small><b>UT Knoxville Simulator</b><i class="d">A 1:1 3D model of the UT campus to walk or bike around in the browser.</i></span><em>23</em></button></li>
-      <li><button type="button" data-go="pg-audio" style="--c:#1b9aaa"><span><small>Project · Jun – Jul 2026</small><b>Valorant Sound Radar</b><i class="d">Shows where Valorant sounds come from, for deaf and hard-of-hearing players. 97.3% accuracy.</i></span><em>25</em></button></li>
-      <li><button type="button" data-go="pg-dataset" style="--c:#1b9aaa"><span><small>Project · 2026</small><b>Valorant audio dataset</b><i class="d">3,509 labeled clips across 23 sound classes, public on Kaggle.</i></span><em>27</em></button></li>
-          <li><button type="button" data-go="pg-colcon" style="--c:#1b9aaa"><span><small>Project · Mar 2026</small><b>colcon-ui</b><i class="d">A live web dashboard for ROS 2 builds that pulls out errors and rebuilds failed packages.</i></span><em>29</em></button></li>
+      <li><button type="button" data-go="pg-ros2" style="--c:#1b9aaa"><span><small>Project · Apr 2026</small><b>ROS2Grapher</b><i class="d">Draws a ROS 2 workspace's node graph straight from the source code. 50+ GitHub stars.</i></span><em>19</em></button></li>
+      <li><button type="button" data-go="pg-utksim" style="--c:#1b9aaa"><span><small>Project · Dec 2026</small><b>UT Knoxville Simulator</b><i class="d">A 1:1 3D model of the UT campus to walk or bike around in the browser.</i></span><em>21</em></button></li>
+      <li><button type="button" data-go="pg-audio" style="--c:#1b9aaa"><span><small>Project · Jun – Jul 2026</small><b>Valorant Sound Radar</b><i class="d">Shows where Valorant sounds come from, for deaf and hard-of-hearing players. 97.3% accuracy.</i></span><em>23</em></button></li>
+      <li><button type="button" data-go="pg-dataset" style="--c:#1b9aaa"><span><small>Project · 2026</small><b>Valorant audio dataset</b><i class="d">3,509 labeled clips across 23 sound classes, public on Kaggle.</i></span><em>25</em></button></li>
+          <li><button type="button" data-go="pg-colcon" style="--c:#1b9aaa"><span><small>Project · Mar 2026</small><b>colcon-ui</b><i class="d">A live web dashboard for ROS 2 builds that pulls out errors and rebuilds failed packages.</i></span><em>27</em></button></li>
     </ul>
   </div>
-  <footer class="pn">20<span> / 56</span></footer>
+  <footer class="pn">18<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-ros2" data-pn="21" data-chap="Projects">
+<section class="pg" id="pg-ros2" data-pn="19" data-chap="Projects">
   <header class="rh">Projects</header>
   <div class="in">
     <p class="cat" style="--c:#1b9aaa">Project</p>
@@ -655,10 +624,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ol>
     <div class="lnk"><a class="btn" href="https://github.com/Retroqd/ros2grapher">GitHub</a></div>
   </div>
-  <footer class="pn">21<span> / 56</span></footer>
+  <footer class="pn">19<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-ros22" data-pn="22" data-chap="Projects">
+<section class="pg" id="pg-ros22" data-pn="20" data-chap="Projects">
   <header class="rh">ROS2Grapher</header>
   <div class="in">
     <figure><div class="flipset" data-auto="3800">
@@ -680,10 +649,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       </tbody>
     </table>
   </div>
-  <footer class="pn">22<span> / 56</span></footer>
+  <footer class="pn">20<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-utksim" data-pn="23" data-chap="Projects">
+<section class="pg" id="pg-utksim" data-pn="21" data-chap="Projects">
   <header class="rh">Projects</header>
   <div class="in">
     <p class="cat" style="--c:#1b9aaa">Project</p>
@@ -697,10 +666,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ul>
     <div class="lnk"><a class="btn" href="https://retroqd.github.io/utk-simulator/">Play it</a><a class="btn" href="https://github.com/Retroqd/utk-simulator">GitHub</a></div>
   </div>
-  <footer class="pn">23<span> / 56</span></footer>
+  <footer class="pn">21<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-utksim2" data-pn="24" data-chap="Projects">
+<section class="pg" id="pg-utksim2" data-pn="22" data-chap="Projects">
   <header class="rh">UT Knoxville Simulator</header>
   <div class="in">
     <figure class="clip"><video class="inview" src="media/utk-simulator.mp4" poster="media/utk-simulator-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="15-second clip of the UT Knoxville Simulator title screen, with the 3D campus of brick buildings, trees and roads slowly circling behind the menu"></video><figcaption>The title screen, with the 3D campus circling behind it.</figcaption></figure>
@@ -714,10 +683,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </dl>
     <p class="lim">An unofficial fan project, not affiliated with or endorsed by the University of Tennessee.</p>
   </div>
-  <footer class="pn">24<span> / 56</span></footer>
+  <footer class="pn">22<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-audio" data-pn="25" data-chap="Projects">
+<section class="pg" id="pg-audio" data-pn="23" data-chap="Projects">
   <header class="rh">Projects</header>
   <div class="in">
     <p class="cat" style="--c:#1b9aaa">Project</p>
@@ -733,10 +702,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="intro">Footsteps, jump landings and the Spectre's suppressed shot overlap in frequency and loudness. What sets them apart is their shape over time, which a CNN on mel spectrograms can learn and a single frequency snapshot can't.</p>
     <div class="lnk"><a class="btn" href="https://github.com/Retroqd/valorant-vs-audio">GitHub</a></div>
   </div>
-  <footer class="pn">25<span> / 56</span></footer>
+  <footer class="pn">23<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-audio2" data-pn="26" data-chap="Projects">
+<section class="pg" id="pg-audio2" data-pn="24" data-chap="Projects">
   <header class="rh">Valorant Sound Radar</header>
   <div class="in">
     <figure class="clip"><video class="inview" src="media/audio-visualizer.mp4" poster="media/audio-visualizer-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: Valorant running on one laptop while SoundHUD, a Python app on a second laptop, lights up as game sounds play"></video><figcaption>The radar on the second laptop (right) reacting to Valorant sounds from the gaming laptop. Sound is off; turn it on in the controls.</figcaption></figure>
@@ -748,10 +717,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ol>
     <p class="lim" style="margin-top:12px">Two display modes: a top-down radar with a rotating sweep, and a minimal HUD where glowing arcs flare in each sound's direction.</p>
   </div>
-  <footer class="pn">26<span> / 56</span></footer>
+  <footer class="pn">24<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-dataset" data-pn="27" data-chap="Projects">
+<section class="pg" id="pg-dataset" data-pn="25" data-chap="Projects">
   <header class="rh">Projects</header>
   <div class="in">
     <p class="cat" style="--c:#1b9aaa">Project</p>
@@ -775,10 +744,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <div><dt>Melee</dt><dd>knife</dd></div>
     </dl>
   </div>
-  <footer class="pn">27<span> / 56</span></footer>
+  <footer class="pn">25<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-dataset2" data-pn="28" data-chap="Projects">
+<section class="pg" id="pg-dataset2" data-pn="26" data-chap="Projects">
   <header class="rh">Valorant audio dataset</header>
   <div class="in">
     <figure>
@@ -794,10 +763,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <div class="stats" style="margin-top:14px"><div><b>3,509</b><span>labeled clips</span></div><div><b>23</b><span>sound classes</span></div><div><b>60+</b><span>downloads on Kaggle</span></div></div>
     <p class="lim">Limits: all clips come from the practice range, with one player, one machine and one audio setup.</p>
   </div>
-  <footer class="pn">28<span> / 56</span></footer>
+  <footer class="pn">26<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-colcon" data-pn="29" data-chap="Projects">
+<section class="pg" id="pg-colcon" data-pn="27" data-chap="Projects">
   <header class="rh">Projects</header>
   <div class="in">
     <p class="cat" style="--c:#1b9aaa">Project</p>
@@ -812,10 +781,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ul>
     <div class="lnk"><a class="btn" href="https://github.com/Retroqd/colcon-ui">GitHub</a></div>
   </div>
-  <footer class="pn">29<span> / 56</span></footer>
+  <footer class="pn">27<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-colcon2" data-pn="30" data-chap="Projects">
+<section class="pg" id="pg-colcon2" data-pn="28" data-chap="Projects">
   <header class="rh">colcon-ui</header>
   <div class="in">
     <figure>
@@ -831,10 +800,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ol>
     <p class="lim">Tested on ROS 2 Humble with CMake dependency errors, C++ compiler errors and clean builds of several packages in parallel.</p>
   </div>
-  <footer class="pn">30<span> / 56</span></footer>
+  <footer class="pn">28<span> / 48</span></footer>
 </section>
 
-<section class="pg op" id="pg-s-comp" data-pn="31" data-chap="Competitions">
+<section class="pg op" id="pg-s-comp" data-pn="29" data-chap="Competitions">
   <div class="in">
     <p class="chn">Section</p>
     <div>
@@ -843,47 +812,35 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <p class="osub">Robotics competitions, hackathons and an app challenge, from high school to university</p>
     </div>
   </div>
-  <footer class="pn">31<span> / 56</span></footer>
+  <footer class="pn">29<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-s-comp2" data-pn="32" data-chap="Competitions">
+<section class="pg" id="pg-s-comp2" data-pn="30" data-chap="Competitions">
   <header class="rh">Competitions</header>
   <div class="in">
     <h3 class="ich">In this section</h3>
     <ul class="ent">
-      <li><button type="button" data-go="pg-fg" style="--c:#e0531f"><span><small>Competition · 2024</small><b>FIRST Global Challenge</b><i class="d">Lead Programmer. 6th of 193 countries and a Gold Medal for engineering design.</i></span><em>33</em></button></li>
-      <li><button type="button" data-go="pg-luna" style="--c:#e0531f"><span><small>Team · Aug 2025 – present</small><b>NASA Lunabotics</b><i class="d">Control systems: a Docker setup for ROS 2 and a LiDAR SLAM pipeline. 14th of 47 teams.</i></span><em>35</em></button></li>
-      <li><button type="button" data-go="pg-voleats" style="--c:#e0531f"><span><small>Hackathon · Nov 2026</small><b>VolEats</b><i class="d">2nd place in Software Development at VolHacks, with a dining hall macro app.</i></span><em>37</em></button></li>
-      <li><button type="button" data-go="pg-ftc" style="--c:#e0531f"><span><small>Competition · 2023–24</small><b>FTC 2023</b><i class="d">Lead Programmer: autonomous and driver-controlled code. 8th of 60+ teams.</i></span><em>39</em></button></li>
-      <li><button type="button" data-go="pg-slrc" style="--c:#e0531f"><span><small>Competition · 2023</small><b>SLRC: line-following crane robot</b><i class="d">An Arduino crane robot that follows a line and picks up a box. 8th of 100+ teams.</i></span><em>41</em></button></li>
-      <li><button type="button" data-go="pg-cirkit" style="--c:#e0531f"><span><small>Competition · Feb 2026</small><b>Cirkit</b><i class="d">An AR circuit builder for iPad, entered in Apple's Swift Student Challenge.</i></span><em>43</em></button></li>
+      <li><button type="button" data-go="pg-fg" style="--c:#e0531f"><span><small>Competition · 2024</small><b>FIRST Global Challenge</b><i class="d">Lead Programmer. 6th of 193 countries and a Gold Medal for engineering design.</i></span><em>31</em></button></li>
+      <li><button type="button" data-go="pg-ftc" style="--c:#e0531f"><span><small>Competition · 2023–24</small><b>FTC 2023</b><i class="d">Lead Programmer: autonomous and driver-controlled code. 8th of 60+ teams.</i></span><em>32</em></button></li>
+      <li><button type="button" data-go="pg-luna" style="--c:#e0531f"><span><small>Team · Aug 2025 – present</small><b>NASA Lunabotics</b><i class="d">Control systems: a Docker setup for ROS 2 and a LiDAR SLAM pipeline. 14th of 47 teams.</i></span><em>33</em></button></li>
+      <li><button type="button" data-go="pg-voleats" style="--c:#e0531f"><span><small>Hackathon · Nov 2026</small><b>VolEats</b><i class="d">2nd place in Software Development at VolHacks, with a dining hall macro app.</i></span><em>35</em></button></li>
+      <li><button type="button" data-go="pg-slrc" style="--c:#e0531f"><span><small>Competition · 2023</small><b>SLRC: line-following crane robot</b><i class="d">An Arduino crane robot that follows a line and picks up a box. 8th of 100+ teams.</i></span><em>37</em></button></li>
+      <li><button type="button" data-go="pg-cirkit" style="--c:#e0531f"><span><small>Competition · Feb 2026</small><b>Cirkit</b><i class="d">An AR circuit builder for iPad, entered in Apple's Swift Student Challenge.</i></span><em>39</em></button></li>
     </ul>
   </div>
-  <footer class="pn">32<span> / 56</span></footer>
+  <footer class="pn">30<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-fg" data-pn="33" data-chap="Competitions">
+<section class="pg" id="pg-fg" data-pn="31" data-chap="Competitions">
   <header class="rh">Competitions</header>
   <div class="in">
     <p class="cat" style="--c:#e0531f">Competition</p>
     <h3>FIRST Global Challenge <a class="ext" href="https://first.global/press-releases/2024-first-global-challenge-award-winners/" title="2024 award winners on first.global" aria-label="2024 FIRST Global Challenge award winners, on first.global"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <p class="org">Lead Programmer · 2024</p>
     <div class="stats" style="margin-top:14px"><div><b>6th</b><span>of 193 countries, ranking score 104.36</span></div><div><b>Gold Medal</b><span>Zhang Heng Award for Engineering Design</span></div></div>
-    <figure style="margin-top:18px">
-      <img class="pic" src="media/fg2024-team.jpg" width="1280" height="960" alt="Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens" loading="lazy">
-      <figcaption>Team Sri Lanka with our robot at the FIRST Global Challenge 2024 in Athens.</figcaption>
-    </figure>
-  </div>
-  <footer class="pn">33<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-fg2" data-pn="34" data-chap="Competitions">
-  <header class="rh">FIRST Global Challenge</header>
-  <div class="in">
-    <p class="cat" style="--c:#e0531f">Competition</p>
-    <h3>Rankings and test runs</h3>
-    <p class="org">Click or tap a picture or video to see it larger.</p>
     <ul class="figlist" data-folio data-folio-tint="#e0531f" data-folio-title="FIRST Global" data-folio-sub="Challenge 2024" data-folio-line="Team Sri Lanka · 6th of 193" data-folio-foot="Lead programmer" data-folio-mark="Athens">
+      <li data-code="Photo" data-short="Team Sri Lanka" data-detail="Medals around our robot" data-fit="cover" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/fg2024-team.jpg" aria-label="Open the team photo larger"><img src="media/fg2024-team.jpg" width="1280" height="960" alt="Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens" loading="lazy"></button>
+        <div class="fgd"><b>Team Sri Lanka</b><span class="fgt">Team Sri Lanka with our robot at the FIRST Global Challenge 2024 in Athens.</span></div></li>
       <li data-code="Photo" data-short="Final rankings" data-detail="6th, ranking score 104.36"><button class="sheet zoom" type="button" data-full data-src="media/fg2024-rankings.jpg" aria-label="Open the final rankings full size"><img src="media/fg2024-rankings.jpg" width="1036" height="1148" alt="Final rankings table from the FIRST Global Challenge 2024: 1 Team Kazakhstan, 129.27; 2 Team United Arab Emirates, 121.64; 3 Team People's Republic of China, 118.18; 4 Team Greece, 112.73; 5 Team Romania, 112.45; 6 Team Sri Lanka, 104.36, highlighted; 7 Team Uzbekistan, 102.55." loading="lazy"></button>
         <div class="fgd"><b>Final rankings</b><span class="fgt">The top of the final table, with Team Sri Lanka in 6th place highlighted.</span></div></li>
       <li data-code="Video · 35 s" data-short="Lift test" data-detail="Panels open, four balls go up" data-fit="cover" data-video="media/fg2024-lift-test.mp4"><button class="sheet zoom" type="button" data-src="media/fg2024-lift-test-poster.jpg" data-video="media/fg2024-lift-test.mp4" data-alt="35-second test: the robot opens its white side panels, four balls are loaded into it by hand, and it lifts them high and lets them go" aria-label="Play the lift test larger"><img src="media/fg2024-lift-test-poster.jpg" width="960" height="540" alt="35-second test: the robot opens its white side panels, four balls are loaded into it by hand, and it lifts them high and lets them go" loading="lazy"></button>
@@ -892,10 +849,31 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
         <div class="fgd"><b>Practice run</b><span class="fgt">Driving balls to the box and lifting them to the top.</span></div></li>
     </ul>
   </div>
-  <footer class="pn">34<span> / 56</span></footer>
+  <footer class="pn">31<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-luna" data-pn="35" data-chap="Competitions">
+<section class="pg" id="pg-ftc" data-pn="32" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Competition</p>
+    <h3>FTC 2023 <a class="ext" href="https://ftcscout.org/teams/24868?season=2023" title="Team 24868 on FTCScout" aria-label="Team 24868, 2023 season, on FTCScout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <p class="org">Lead Programmer · 2023–24 season</p>
+    <ul class="pts">
+      <li>Wrote the robot's <b>autonomous and tele-operated code</b>.</li>
+      <li>Placed <b>8th of 60+ teams</b>.</li>
+      <li>Competed at the <b>South Asian Regionals in Goa, India</b>, reported by Education Times as the <b>first team from Sri Lanka</b> in the FIRST Tech Challenge.</li>
+    </ul>
+    <ul class="figlist" data-folio data-folio-tint="#e0531f" data-folio-title="FIRST Tech" data-folio-sub="Challenge 2023–24" data-folio-line="Team 24868 · 8th of 60+" data-folio-foot="Lead programmer" data-folio-mark="Goa">
+      <li data-code="Photo" data-short="Our robot" data-detail="On the workbench" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/ftc2023-robot.jpg" aria-label="Open the robot photo larger"><img src="media/ftc2023-robot.jpg" width="1400" height="1050" alt="The FTC robot, built from slotted aluminum channels with a pair of angled arms and roller wheels, on a white workbench with screwdrivers and markers around it" loading="lazy"></button>
+        <div class="fgd"><b>Our robot</b><span class="fgt">Our FTC robot on the workbench.</span></div></li>
+      <li data-code="Article" data-short="Education Times" data-detail="First team from Sri Lanka" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/ftc-education-times.jpg" aria-label="Open the article photo larger"><img src="media/ftc-education-times.jpg" width="899" height="889" alt="Photo of an Education Times web page headlined Elizabeth Moir Team School Flies to Goa for FIRST Tech Challenge 2024, with a photo of three team members in blue Moir Robotics jerseys." loading="lazy"></button>
+        <div class="fgd"><b>Education Times</b><span class="fgt">The article on our team going to Goa for the FIRST Tech Challenge.</span></div></li>
+    </ul>
+  </div>
+  <footer class="pn">32<span> / 48</span></footer>
+</section>
+
+<section class="pg" id="pg-luna" data-pn="33" data-chap="Competitions">
   <header class="rh">Competitions</header>
   <div class="in">
     <p class="cat" style="--c:#e0531f">Team</p>
@@ -909,10 +887,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Placed <b>14th out of 47</b> qualifying teams at NASA's Lunabotics Competition.</li>
     </ul>
   </div>
-  <footer class="pn">35<span> / 56</span></footer>
+  <footer class="pn">33<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-luna2" data-pn="36" data-chap="Competitions">
+<section class="pg" id="pg-luna2" data-pn="34" data-chap="Competitions">
   <header class="rh">NASA Lunabotics</header>
   <div class="in">
     <p class="cat" style="--c:#e0531f">Team</p>
@@ -927,10 +905,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
         <div class="fgd"><b>Live scan</b><span class="fgt">The scan updating live in RViz, which the rover's mapping builds on.</span></div></li>
     </ul>
   </div>
-  <footer class="pn">36<span> / 56</span></footer>
+  <footer class="pn">34<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-voleats" data-pn="37" data-chap="Competitions">
+<section class="pg" id="pg-voleats" data-pn="35" data-chap="Competitions">
   <header class="rh">Competitions</header>
   <div class="in">
     <p class="cat" style="--c:#e0531f">Hackathon</p>
@@ -946,10 +924,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <div class="chips2" aria-label="Tools on this project"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>GitHub Actions</span></div>
     <div class="stats g3" style="margin-top:20px"><div><b>2nd</b><span>place in Software Development at VolHacks</span></div><div><b>600+</b><span>foods in the scraped menus</span></div><div><b>2</b><span>dining halls: Rocky Top and Stokely</span></div></div>
   </div>
-  <footer class="pn">37<span> / 56</span></footer>
+  <footer class="pn">35<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-voleats2" data-pn="38" data-chap="Competitions">
+<section class="pg" id="pg-voleats2" data-pn="36" data-chap="Competitions">
   <header class="rh">VolEats</header>
   <div class="in">
     <figure class="fig66">
@@ -965,40 +943,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ol>
     <p class="lim">Each plate takes at most one item per station, with servings from 0.5 to 2. Going over on calories counts double, so plates stay within budget.</p>
   </div>
-  <footer class="pn">38<span> / 56</span></footer>
+  <footer class="pn">36<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-ftc" data-pn="39" data-chap="Competitions">
-  <header class="rh">Competitions</header>
-  <div class="in">
-    <p class="cat" style="--c:#e0531f">Competition</p>
-    <h3>FTC 2023 <a class="ext" href="https://ftcscout.org/teams/24868?season=2023" title="Team 24868 on FTCScout" aria-label="Team 24868, 2023 season, on FTCScout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
-    <p class="org">Lead Programmer · 2023–24 season</p>
-    <ul class="pts">
-      <li>Wrote the robot's <b>autonomous and tele-operated code</b>.</li>
-      <li>Placed <b>8th of 60+ teams</b>.</li>
-      <li>Competed at the <b>South Asian Regionals in Goa, India</b>, reported by Education Times as the <b>first team from Sri Lanka</b> in the FIRST Tech Challenge.</li>
-    </ul>
-    <figure class="fig70" style="margin-top:16px">
-      <button class="sheet zoom" type="button" data-src="media/ftc-education-times.jpg" data-alt="Education Times article about the Elizabeth Moir School team going to Goa for the FIRST Tech Challenge." aria-label="Open the article photo larger"><img src="media/ftc-education-times.jpg" width="899" height="889" alt="Photo of an Education Times web page headlined Elizabeth Moir Team School Flies to Goa for FIRST Tech Challenge 2024, with a photo of three team members in blue Moir Robotics jerseys." loading="lazy"></button>
-      <figcaption>Our Elizabeth Moir School team in Education Times before the trip to Goa (tap to enlarge).</figcaption>
-    </figure>
-  </div>
-  <footer class="pn">39<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-ftc2" data-pn="40" data-chap="Competitions">
-  <header class="rh">FTC 2023</header>
-  <div class="in vcenter">
-    <figure>
-      <img class="pic" src="media/ftc2023-robot.jpg" width="1400" height="1050" alt="The FTC robot, built from slotted aluminum channels with a pair of angled arms and roller wheels, on a white workbench with screwdrivers and markers around it" loading="lazy">
-      <figcaption>Our FTC robot on the workbench.</figcaption>
-    </figure>
-  </div>
-  <footer class="pn">40<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-slrc" data-pn="41" data-chap="Competitions">
+<section class="pg" id="pg-slrc" data-pn="37" data-chap="Competitions">
   <header class="rh">Competitions</header>
   <div class="in">
     <p class="cat" style="--c:#e0531f">Competition</p>
@@ -1020,10 +968,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Designed the body and the crane in <b>Fusion 360</b>.</li>
     </ul>
   </div>
-  <footer class="pn">41<span> / 56</span></footer>
+  <footer class="pn">37<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-slrc2" data-pn="42" data-chap="Competitions">
+<section class="pg" id="pg-slrc2" data-pn="38" data-chap="Competitions">
   <header class="rh">SLRC</header>
   <div class="in vcenter">
     <figure class="clip">
@@ -1031,10 +979,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <figcaption>A full run in 22 seconds: the robot follows the line around the mat, then lifts the box with its crane.</figcaption>
     </figure>
   </div>
-  <footer class="pn">42<span> / 56</span></footer>
+  <footer class="pn">38<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-cirkit" data-pn="43" data-chap="Competitions">
+<section class="pg" id="pg-cirkit" data-pn="39" data-chap="Competitions">
   <header class="rh">Competitions</header>
   <div class="in">
     <p class="cat" style="--c:#e0531f">Competition</p>
@@ -1049,10 +997,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </ul>
     <div class="chips2" aria-label="Tools on this project"><span>Swift</span><span>SwiftUI</span><span>ARKit</span><span>RealityKit</span></div>
   </div>
-  <footer class="pn">43<span> / 56</span></footer>
+  <footer class="pn">39<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-cirkit2" data-pn="44" data-chap="Competitions">
+<section class="pg" id="pg-cirkit2" data-pn="40" data-chap="Competitions">
   <header class="rh">Cirkit</header>
   <div class="in">
     <figure class="fig84">
@@ -1061,10 +1009,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     </figure>
     <figure class="clip" style="margin-top:14px"><video class="inview" src="media/cirkit-demo.mp4" poster="media/cirkit-demo-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="92-second screen recording of Cirkit on iPad: the tutorial puts a virtual table on the floor, wires a battery, a microcontroller and bulbs, and runs a traffic light program on the bulbs"></video><figcaption>Building a circuit, then running a traffic light program on it.</figcaption></figure>
   </div>
-  <footer class="pn">44<span> / 56</span></footer>
+  <footer class="pn">40<span> / 48</span></footer>
 </section>
 
-<section class="pg op" id="pg-s-hob" data-pn="45" data-chap="Hobbies">
+<section class="pg op" id="pg-s-hob" data-pn="41" data-chap="Hobbies">
   <div class="in">
     <p class="chn">Section</p>
     <div>
@@ -1073,98 +1021,80 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <p class="osub">What I do away from robots and code</p>
     </div>
   </div>
-  <footer class="pn">45<span> / 56</span></footer>
+  <footer class="pn">41<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-s-hob2" data-pn="46" data-chap="Hobbies">
+<section class="pg" id="pg-s-hob2" data-pn="42" data-chap="Hobbies">
   <header class="rh">Hobbies</header>
   <div class="in">
     <h3 class="ich">In this section</h3>
     <ul class="ent">
-      <li><button type="button" data-go="pg-gaming" style="--c:#7a5af8"><span><small>Hobby</small><b>Gaming</b><i class="d">Valorant, Fortnite and RISK, with peak ranks of Diamond, Unreal and Expert.</i></span><em>47</em></button></li>
-      <li><button type="button" data-go="pg-art" style="--c:#7a5af8"><span><small>Hobby</small><b>Art</b><i class="d">Pencil and colored pencil drawings, mostly anime-style characters and portraits.</i></span><em>49</em></button></li>
-      <li><button type="button" data-go="pg-anime" style="--c:#7a5af8"><span><small>Hobby</small><b>Anime</b><i class="d">Around 500 shows watched. Favorite: That Time I Got Reincarnated as a Slime.</i></span><em>51</em></button></li>
-      <li><button type="button" data-go="pg-violin" style="--c:#7a5af8"><span><small>Hobby</small><b>Violin</b><i class="d">8 years of serious playing, now a hobby. Grade 4 with Merit from Trinity College London.</i></span><em>53</em></button></li>
-      <li><button type="button" data-go="pg-walk" style="--c:#7a5af8"><span><small>Hobby</small><b>Walking with music</b><i class="d">Long walks with my headphones on.</i></span><em>55</em></button></li>
+      <li><button type="button" data-go="pg-gaming" style="--c:#7a5af8"><span><small>Hobby</small><b>Gaming</b><i class="d">Valorant, Fortnite and RISK, with peak ranks of Diamond, Unreal and Expert.</i></span><em>43</em></button></li>
+      <li><button type="button" data-go="pg-art" style="--c:#7a5af8"><span><small>Hobby</small><b>Art</b><i class="d">Pencil and colored pencil drawings, mostly anime-style characters and portraits.</i></span><em>44</em></button></li>
+      <li><button type="button" data-go="pg-anime" style="--c:#7a5af8"><span><small>Hobby</small><b>Anime</b><i class="d">Around 500 shows watched. Favorite: That Time I Got Reincarnated as a Slime.</i></span><em>45</em></button></li>
+      <li><button type="button" data-go="pg-violin" style="--c:#7a5af8"><span><small>Hobby</small><b>Violin</b><i class="d">8 years of serious playing, now a hobby. Grade 4 with Merit from Trinity College London.</i></span><em>46</em></button></li>
+      <li><button type="button" data-go="pg-walk" style="--c:#7a5af8"><span><small>Hobby</small><b>Walking with music</b><i class="d">Long walks with my headphones on.</i></span><em>47</em></button></li>
     </ul>
   </div>
-  <footer class="pn">46<span> / 56</span></footer>
+  <footer class="pn">42<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-gaming" data-pn="47" data-chap="Hobbies">
+<section class="pg" id="pg-gaming" data-pn="43" data-chap="Hobbies">
   <header class="rh">Hobbies</header>
   <div class="in">
     <p class="cat" style="--c:#7a5af8">Hobby</p>
     <h3>Gaming</h3>
     <p class="org">Shooters, battle royale and strategy</p>
     <p class="intro">My main games, with the highest rank I've reached in each.</p>
-    <div class="ranks">
-      <div class="rk" style="--g:#e5484d"><small>Valorant</small><b>Diamond</b><span><i class="pips" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b></i>peak rank, 6th of 9</span></div>
-      <div class="rk" style="--g:#7a5af8"><small>Fortnite</small><b>Unreal</b><span><i class="pips" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></i>peak rank, the top of the ladder</span></div>
-      <div class="rk" style="--g:#c8920a"><small>RISK: Global Domination</small><b>Expert</b><span><i class="pips" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></i>peak rank, 4th of 6</span></div>
-    </div>
+    <h4 class="sub">Where my peak ranks sit</h4>
+    <div class="ladder" style="--g:#e5484d"><p>Valorant <span>peak Diamond, 6th of 9</span></p><ol aria-label="Valorant ranks from lowest to highest. My peak is Diamond."><li class="r">Iron</li><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="me">Diamond</li><li>Ascendant</li><li>Immortal</li><li>Radiant</li></ol></div>
+    <div class="ladder" style="--g:#7a5af8"><p>Fortnite <span>peak Unreal, the top</span></p><ol aria-label="Fortnite ranks from lowest to highest. My peak is Unreal."><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="r">Diamond</li><li class="r">Elite</li><li class="r">Champion</li><li class="me">Unreal</li></ol></div>
+    <div class="ladder" style="--g:#c8920a"><p>RISK: Global Domination <span>peak Expert, 4th of 6</span></p><ol aria-label="RISK: Global Domination ranks from lowest to highest. My peak is Expert."><li class="r">Novice</li><li class="r">Beginner</li><li class="r">Intermediate</li><li class="me">Expert</li><li>Master</li><li>Grand Master</li></ol></div>
     <h4 class="sub">Where it shows up in my work</h4>
     <p style="margin:0 0 4px">Valorant is behind two of my projects.</p>
     <div class="lnk"><button class="btn" type="button" data-go="pg-audio">Valorant Sound Radar</button><button class="btn" type="button" data-go="pg-dataset">Valorant audio dataset</button></div>
   </div>
-  <footer class="pn">47<span> / 56</span></footer>
+  <footer class="pn">43<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-gaming2" data-pn="48" data-chap="Hobbies">
-  <header class="rh">Gaming</header>
-  <div class="in vcenter">
-    <h4 class="sub" style="margin-top:0">Where my peak ranks sit</h4>
-    <div class="ladder" style="--g:#e5484d"><p>Valorant</p><ol aria-label="Valorant ranks from lowest to highest. My peak is Diamond."><li class="r">Iron</li><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="me">Diamond</li><li>Ascendant</li><li>Immortal</li><li>Radiant</li></ol></div>
-    <div class="ladder" style="--g:#7a5af8"><p>Fortnite</p><ol aria-label="Fortnite ranks from lowest to highest. My peak is Unreal."><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="r">Diamond</li><li class="r">Elite</li><li class="r">Champion</li><li class="me">Unreal</li></ol></div>
-    <div class="ladder" style="--g:#c8920a"><p>RISK: Global Domination</p><ol aria-label="RISK: Global Domination ranks from lowest to highest. My peak is Expert."><li class="r">Novice</li><li class="r">Beginner</li><li class="r">Intermediate</li><li class="me">Expert</li><li>Master</li><li>Grand Master</li></ol></div>
-    <p class="lim">Each row runs from the lowest rank to the highest. My peak is filled in.</p>
-  </div>
-  <footer class="pn">48<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-art" data-pn="49" data-chap="Hobbies">
+<section class="pg" id="pg-art" data-pn="44" data-chap="Hobbies">
   <header class="rh">Hobbies</header>
   <div class="in">
     <p class="cat" style="--c:#7a5af8">Hobby</p>
     <h3>Art</h3>
     <p class="org">Pencil and colored pencil</p>
-    <p class="intro">I draw anime-style characters and portraits, mostly in pencil in my sketchbook. Tap any drawing to see it larger.</p>
-    <figure class="artfeat">
-      <button class="sheet zoom" type="button" data-src="media/art-color.jpg" data-alt="Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar." aria-label="Open the colored pencil drawing larger"><img src="media/art-color.jpg" width="1077" height="1500" alt="Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar." loading="lazy"></button>
-      <figcaption style="text-align:center">Colored pencil in my sketchbook.</figcaption>
-    </figure>
-  </div>
-  <footer class="pn">49<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-art2" data-pn="50" data-chap="Hobbies">
-  <header class="rh">Art</header>
-  <div class="in">
-    <p class="cat" style="--c:#7a5af8">Hobby</p>
-    <h3>Pencil sketches</h3>
-    <p class="org">Click or tap a drawing to see it larger.</p>
-    <ul class="figlist" data-folio data-folio-tint="#7a5af8" data-folio-ratio="1.3" data-folio-title="Sketchbook" data-folio-sub="Pencil drawings" data-folio-line="4 drawings · anime style" data-folio-foot="Hobbies" data-folio-mark="Sketch">
-      <li data-code="Sketch 01" data-short="The grin" data-detail="On lined notebook paper" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-gun.jpg" aria-label="Open the pencil drawing of a young man with a revolver larger"><img src="media/art-gun.jpg" width="1100" height="1500" alt="Pencil drawing of an anime-style young man with messy hair, grinning and pointing a revolver straight at the viewer, on lined notebook paper." loading="lazy"></button>
+    <p class="intro">I draw anime-style characters and portraits, mostly in pencil in my sketchbook. Click or tap a drawing to see it larger.</p>
+    <ul class="figlist" data-folio data-folio-tint="#7a5af8" data-folio-ratio="1.3" data-folio-title="Sketchbook" data-folio-sub="Pencil and colored pencil" data-folio-line="5 drawings · anime style" data-folio-foot="Hobbies" data-folio-mark="Sketch">
+      <li data-code="Sketch 01" data-short="Colored pencil" data-detail="Peering through his fingers" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-color.jpg" aria-label="Open the colored pencil drawing larger"><img src="media/art-color.jpg" width="1077" height="1500" alt="Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar." loading="lazy"></button>
+        <div class="fgd"><b>Colored pencil</b><span class="fgt">A character with spiky gray hair peering through his fingers, in colored pencil.</span></div></li>
+      <li data-code="Sketch 02" data-short="The grin" data-detail="On lined notebook paper" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-gun.jpg" aria-label="Open the pencil drawing of a young man with a revolver larger"><img src="media/art-gun.jpg" width="1100" height="1500" alt="Pencil drawing of an anime-style young man with messy hair, grinning and pointing a revolver straight at the viewer, on lined notebook paper." loading="lazy"></button>
         <div class="fgd"><b>The grin</b><span class="fgt">A young man grinning and pointing a revolver at the viewer, on lined notebook paper.</span></div></li>
-      <li data-code="Sketch 02" data-short="The stool" data-detail="A huge figure behind him" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-scene.jpg" aria-label="Open the pencil drawing of a boy on a stool larger"><img src="media/art-scene.jpg" width="1033" height="1500" alt="Pencil drawing of a boy in a long dark coat sitting on a stool, with a huge figure looming behind him in a wrecked building." loading="lazy"></button>
+      <li data-code="Sketch 03" data-short="The stool" data-detail="A huge figure behind him" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-scene.jpg" aria-label="Open the pencil drawing of a boy on a stool larger"><img src="media/art-scene.jpg" width="1033" height="1500" alt="Pencil drawing of a boy in a long dark coat sitting on a stool, with a huge figure looming behind him in a wrecked building." loading="lazy"></button>
         <div class="fgd"><b>The stool</b><span class="fgt">A boy in a long coat on a stool, with a huge figure looming behind him.</span></div></li>
-      <li data-code="Sketch 03" data-short="Portrait" data-detail="Hair over one eye" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-portrait.jpg" aria-label="Open the pencil portrait larger"><img src="media/art-portrait.jpg" width="960" height="1280" alt="Pencil portrait of a young woman with long dark hair falling over one eye." loading="lazy"></button>
+      <li data-code="Sketch 04" data-short="Portrait" data-detail="Hair over one eye" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-portrait.jpg" aria-label="Open the pencil portrait larger"><img src="media/art-portrait.jpg" width="960" height="1280" alt="Pencil portrait of a young woman with long dark hair falling over one eye." loading="lazy"></button>
         <div class="fgd"><b>Portrait</b><span class="fgt">A young woman with long dark hair falling over one eye.</span></div></li>
-      <li data-code="Sketch 04" data-short="From behind" data-detail="Flowers in her hair" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-back.jpg" aria-label="Open the pencil drawing of a woman from behind larger"><img src="media/art-back.jpg" width="960" height="1280" alt="Pencil drawing of a woman seen from behind, with flowers in her hair bun and a draped top." loading="lazy"></button>
+      <li data-code="Sketch 05" data-short="From behind" data-detail="Flowers in her hair" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-back.jpg" aria-label="Open the pencil drawing of a woman from behind larger"><img src="media/art-back.jpg" width="960" height="1280" alt="Pencil drawing of a woman seen from behind, with flowers in her hair bun and a draped top." loading="lazy"></button>
         <div class="fgd"><b>From behind</b><span class="fgt">A woman seen from behind, with flowers in her hair bun.</span></div></li>
     </ul>
   </div>
-  <footer class="pn">50<span> / 56</span></footer>
+  <footer class="pn">44<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-anime" data-pn="51" data-chap="Hobbies">
+<section class="pg" id="pg-anime" data-pn="45" data-chap="Hobbies">
   <header class="rh">Hobbies</header>
   <div class="in">
     <p class="cat" style="--c:#7a5af8">Hobby</p>
     <h3>Anime</h3>
     <p class="org">Around 500 shows watched</p>
-    <p class="intro">My favorite kind of story is isekai, where someone ends up in another world and has to start over.</p>
-    <div class="anum"><b>~500</b><span>anime watched so far</span></div>
+    <div class="fav fav2 favc">
+      <svg class="favsky" viewBox="0 0 480 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="favSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9fea"/><stop offset="1" stop-color="#cfe7ff"/></linearGradient></defs><rect width="480" height="170" fill="url(#favSkyG)"/><g fill="#fff"><ellipse cx="92" cy="64" rx="48" ry="17"/><ellipse cx="122" cy="52" rx="30" ry="21"/><ellipse cx="66" cy="56" rx="22" ry="14"/><g opacity=".82"><ellipse cx="352" cy="42" rx="56" ry="15"/><ellipse cx="384" cy="33" rx="28" ry="16"/><ellipse cx="326" cy="36" rx="18" ry="11"/></g><ellipse cx="246" cy="96" rx="40" ry="11" opacity=".6"/></g><g fill="#fff"><path d="M205 34l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6z"/><path d="M432 92l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z" opacity=".9"/><path d="M160 112l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z" opacity=".8"/></g><path d="M0 148C90 127 170 139 250 145S400 131 480 141V170H0z" fill="#86c97c"/><path d="M0 160C110 146 210 156 300 158S420 150 480 154V170H0z" fill="#62ae5e"/></svg>
+      <div class="favbody">
+        <p class="fk">My favorite</p>
+        <p class="ft">That Time I Got Reincarnated as a Slime</p>
+        <p class="fs">Tensura, for short</p>
+        <p class="fd">An isekai about a man who is reborn in a fantasy world as a slime and slowly builds a nation of monsters around him.</p>
+      </div>
+    </div>
     <h4 class="sub">Favorite genres</h4>
     <ul class="genres">
       <li style="--c:#7a5af8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="15" cy="12" rx="5" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 12h10.5m0 0-3.2-3.2M13 12l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Isekai</b><span>Someone is carried into another world</span></li>
@@ -1173,27 +1103,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li style="--c:#1b9aaa"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 14.5 9.5M17.5 3v4M15.5 5h4M20 10.5v2.5M18.75 11.75h2.5M9.5 4v2.4M8.3 5.2h2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Fantasy</b><span>Magic and invented worlds</span></li>
     </ul>
   </div>
-  <footer class="pn">51<span> / 56</span></footer>
+  <footer class="pn">45<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-anime2" data-pn="52" data-chap="Hobbies">
-  <header class="rh">Anime</header>
-  <div class="in vcenter">
-    <div class="fav fav2">
-      <svg class="favsky" viewBox="0 0 480 170" aria-hidden="true"><defs><linearGradient id="favSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9fea"/><stop offset="1" stop-color="#cfe7ff"/></linearGradient></defs><rect width="480" height="170" fill="url(#favSkyG)"/><g fill="#fff"><ellipse cx="92" cy="64" rx="48" ry="17"/><ellipse cx="122" cy="52" rx="30" ry="21"/><ellipse cx="66" cy="56" rx="22" ry="14"/><g opacity=".82"><ellipse cx="352" cy="42" rx="56" ry="15"/><ellipse cx="384" cy="33" rx="28" ry="16"/><ellipse cx="326" cy="36" rx="18" ry="11"/></g><ellipse cx="246" cy="96" rx="40" ry="11" opacity=".6"/></g><g fill="#fff"><path d="M205 34l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6z"/><path d="M432 92l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z" opacity=".9"/><path d="M160 112l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z" opacity=".8"/></g><path d="M0 148C90 127 170 139 250 145S400 131 480 141V170H0z" fill="#86c97c"/><path d="M0 160C110 146 210 156 300 158S420 150 480 154V170H0z" fill="#62ae5e"/></svg>
-      <div class="favbody">
-        <p class="fk">My favorite</p>
-        <p class="ft">That Time I Got Reincarnated as a Slime</p>
-        <p class="fs">Tensura, for short</p>
-        <p class="fd">An isekai about a man who is reborn in a fantasy world as a slime and slowly builds a nation of monsters around him.</p>
-        <div class="chips2"><span>Isekai</span><span>Fantasy</span></div>
-      </div>
-    </div>
-  </div>
-  <footer class="pn">52<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-violin" data-pn="53" data-chap="Hobbies">
+<section class="pg" id="pg-violin" data-pn="46" data-chap="Hobbies">
   <header class="rh">Hobbies</header>
   <div class="in">
     <p class="cat" style="--c:#7a5af8">Hobby</p>
@@ -1201,29 +1114,17 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="org">Thushara Aluthge Music Academy</p>
     <p class="intro">I played the violin seriously for 8 years straight, and now I play it as a hobby. In September 2023 I passed the Trinity College London Grade 4 violin exam with Merit.</p>
     <div class="stats" style="margin-top:14px"><div><b>8 years</b><span>of serious playing</span></div><div><b>Grade 4</b><span>violin, Trinity College London</span></div><div><b>Merit</b><span>my result, 2023</span></div></div>
-    <figure class="clip" style="margin-top:18px"><video src="media/violin-playing.mp4" poster="media/violin-playing-poster.jpg" controls playsinline preload="metadata" aria-label="About a minute of me playing the violin in a white shirt, with a music stand and a piano beside me"></video><figcaption>Me playing the violin. Press play to listen.</figcaption></figure>
+    <ul class="figlist" data-folio data-folio-tint="#7a5af8" data-folio-title="Violin" data-folio-sub="Trinity College London" data-folio-line="Grade 4 · Merit · 2023" data-folio-foot="Hobbies" data-folio-mark="Merit">
+      <li data-code="Video · 1 min" data-short="Me playing" data-detail="Opens with sound" data-fit="cover" data-video="media/violin-playing.mp4"><button class="sheet zoom" type="button" data-src="media/violin-playing-poster.jpg" data-video="media/violin-playing.mp4" data-alt="About a minute of me playing the violin in a white shirt, with a music stand and a piano beside me" aria-label="Play the violin video larger, with sound"><img src="media/violin-playing-poster.jpg" width="960" height="544" alt="About a minute of me playing the violin in a white shirt, with a music stand and a piano beside me" loading="lazy"></button>
+        <div class="fgd"><b>Me playing</b><span class="fgt">About a minute of me playing the violin.</span></div></li>
+      <li data-code="Certificate" data-short="Grade 4, Merit" data-detail="Trinity College London, Sep 2023" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/violin-grade4.jpg" aria-label="Open the certificate larger"><img src="media/violin-grade4.jpg" width="1100" height="1496" alt="Trinity College London certificate awarding Supul Senuja Baddegama, student at Thushara Aluthge Music Academy, Grade 4 Violin, a Level 2 Certificate in Graded Examination in Music Performance, with Merit, dated September 2023." loading="lazy"></button>
+        <div class="fgd"><b>Grade 4 certificate</b><span class="fgt">Trinity College London, Grade 4 violin with Merit, September 2023.</span></div></li>
+    </ul>
   </div>
-  <footer class="pn">53<span> / 56</span></footer>
+  <footer class="pn">46<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-violin2" data-pn="54" data-chap="Hobbies">
-  <header class="rh">Violin</header>
-  <div class="in vcenter">
-    <figure class="figc62">
-      <button class="sheet zoom" type="button" data-src="media/violin-grade4.jpg" data-alt="Trinity College London certificate: Grade 4 Violin with Merit, September 2023." aria-label="Open the certificate larger"><img src="media/violin-grade4.jpg" width="1100" height="1496" alt="Trinity College London certificate awarding Supul Senuja Baddegama, student at Thushara Aluthge Music Academy, Grade 4 Violin, a Level 2 Certificate in Graded Examination in Music Performance, with Merit, dated September 2023." loading="lazy"></button>
-      <figcaption>My Grade 4 violin certificate from Trinity College London (tap to enlarge).</figcaption>
-    </figure>
-    <h4 class="sub" style="margin-top:22px">The certificate</h4>
-    <dl class="cls course">
-      <div><dt>Award</dt><dd>Level 2 Certificate in Graded Examination in Music Performance</dd></div>
-      <div><dt>Regulated by</dt><dd>Ofqual, the exams regulator in England</dd></div>
-      <div><dt>Issued</dt><dd>28 September 2023</dd></div>
-    </dl>
-  </div>
-  <footer class="pn">54<span> / 56</span></footer>
-</section>
-
-<section class="pg" id="pg-walk" data-pn="55" data-chap="Hobbies">
+<section class="pg" id="pg-walk" data-pn="47" data-chap="Hobbies">
   <header class="rh">Hobbies</header>
   <div class="in">
     <p class="cat" style="--c:#7a5af8">Hobby</p>
@@ -1238,10 +1139,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <path d="M14 272C70 236 108 292 164 258S258 214 308 236" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 16"/>
     </svg>
   </div>
-  <footer class="pn">55<span> / 56</span></footer>
+  <footer class="pn">47<span> / 48</span></footer>
 </section>
 
-<section class="pg" id="pg-end" data-pn="56" data-chap="Hobbies">
+<section class="pg" id="pg-end" data-pn="48" data-chap="Hobbies">
   <header class="rh">The end</header>
   <div class="in vcenter">
     <h2 class="big2">Thanks for reading</h2>
@@ -1254,7 +1155,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <button class="btn" type="button" data-go="pg-cover">Back to the cover</button>
     </div>
   </div>
-  <footer class="pn">56<span> / 56</span></footer>
+  <footer class="pn">48<span> / 48</span></footer>
 </section>
 
 <section class="pg cover back" id="pg-back" aria-label="Back cover">
@@ -1399,6 +1300,7 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .ffl-cap{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;padding-top:var(--ffl-m);color:#141414;font-size:var(--ffl-c);line-height:1.25}
 .ffl-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ffl-code{font-size:.78em;letter-spacing:.16em;text-transform:uppercase;color:#5c5b57;white-space:nowrap}
+.ffl-tight .ffl-code{display:none}
 .ffl-det{grid-column:1/-1;font-size:.86em;color:#5c5b57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(40,30,10,.14),0 26px 44px -14px var(--ffl-sh)}
 .ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;background:linear-gradient(90deg,rgba(0,0,0,.13),transparent 7%,transparent 93%,rgba(0,0,0,.08)),linear-gradient(180deg,color-mix(in srgb,var(--ffl-c0) 84%,#fff),var(--ffl-c0) 32%,color-mix(in srgb,var(--ffl-c0) 90%,#000));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-c0) 62%,#000),inset 0 1px 0 rgba(255,255,255,.34)}
@@ -1422,7 +1324,19 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ffl-c0);box-shadow:0 0 8px var(--ffl-c0)}
 @media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}
 </style>
+<style>
+.ladder p span{font-weight:500;font-size:13px;color:var(--mute);margin-left:6px}
+.fav.favc{margin:6px 0 18px}.favc .favsky{height:84px}.favc .favbody{padding:16px 22px 20px}.favc .ft{font-size:30px}.favc .fd{margin-top:12px}
+</style>
+<style>
+.stats.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin:4px 0 0}.stats.g4 b{font-size:24px}.stats.g4 span{font-size:12.5px;line-height:1.35;max-width:none}
+</style>
 <style id="laptop-ui">
+/* laptop: the shadow where the pages meet the spine is one fixed strip above the pages, so the middle keeps its dip while a page turns over it */
+html.ready.spread .spine{display:block;position:absolute;top:0;bottom:0;width:46px;z-index:3;pointer-events:none;transition:opacity .3s ease}
+html.ready.spread .spine.l{right:50%;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:var(--o0,1)}
+html.ready.spread .spine.r{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:var(--o1,1)}
+html.ready.spread .face>.gut{display:none}
 html.ready.spread .board,html.ready.spread .stk{transition:opacity .3s ease}
 /* ===== LAPTOP UI: the two-page book (html.spread). Only computers and tablets held sideways that can show two pages use it.
    Shared content styles are above; the phone layout is in #phone-ui below and never applies here. ===== */
@@ -1479,6 +1393,7 @@ html.ready.spread .edge::after{display:none}
 </style>
 
 <style id="phone-ui">
+.single .stats.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.single .stats.g4 b{font-size:26px}.single .stats.g4 span{font-size:14px}
 /* ===== PHONE UI: one page at a time (html.single): phones, tablets held upright and small windows.
    Every rule here starts with .single, so nothing in this block can change the laptop book. ===== */
 html.ready.single .chips{display:flex;gap:6px;padding:8px max(3vw,10px) 0;overflow-x:auto;scrollbar-width:none}
@@ -1741,18 +1656,18 @@ safe('folio',()=>{let idx=0;for(const host of $$('.figlist[data-folio]'))mkFolio
 function mkFolio(host,idx){
   const pg=host.closest('.pg'),inn=host.parentElement,cfg=host.dataset;if(!pg)return;
   const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const items=[...host.children].slice(0,4).map((li,i)=>{const im=$('img',li),b=$('b',li);return{src:im.getAttribute('src'),alt:im.getAttribute('alt')||'',w:im.getAttribute('width'),h:im.getAttribute('height'),code:li.dataset.code||('Chart 0'+(i+1)),title:li.dataset.short||(b?b.textContent:''),detail:li.dataset.detail||'',fit:li.dataset.fit||'contain',video:li.dataset.video||'',screen:li.dataset.zoom==='fit',pos:li.dataset.pos||''}});
+  const items=[...host.children].slice(0,6).map((li,i)=>{const im=$('img',li),b=$('b',li);return{src:im.getAttribute('src'),alt:im.getAttribute('alt')||'',w:im.getAttribute('width'),h:im.getAttribute('height'),code:li.dataset.code||('Chart 0'+(i+1)),title:li.dataset.short||(b?b.textContent:''),detail:li.dataset.detail||'',fit:li.dataset.fit||'contain',video:li.dataset.video||'',screen:li.dataset.zoom==='fit',pos:li.dataset.pos||''}});
   const n=items.length;if(!n)return;
   const ASPECT=.75,SPINE=.07,HINT_H=26,PR=+(cfg.folioRatio||1.02),cl=v=>v<0?0:v>1?1:v;
   const PAPER=[{dx:.05,dy:-.04,w:.9,h:.955,r:-1.6},{dx:.062,dy:.004,w:.94,h:.93,r:1.1},{dx:.055,dy:.036,w:.86,h:.96,r:-.5}];
-  const STACK=[{dx:-.02,r:-2.2},{dx:.025,r:1.4},{dx:-.01,r:-.8},{dx:.015,r:.6}],SPREAD=[-3,1.6,-1.4,2.8];
+  const STACK=[{dx:-.02,r:-2.2},{dx:.025,r:1.4},{dx:-.01,r:-.8},{dx:.015,r:.6},{dx:-.005,r:1.8},{dx:.02,r:-1.2}],SPREAD=[-3,1.6,-1.4,2.8,-2.2,1.2];
   function layoutFor(W,H){
     const compact=W<700,g=compact?16:W<1100?40:56,vp=compact?18:28,cy=(H-vp-HINT_H)/2,areaH=cy*2-vp*2;
     const fh=Math.max(120,Math.round(compact?Math.min(areaH/1.14,(W-g*2)/1.1/ASPECT):Math.min(areaH/1.3,H*.66,(W/2-g)/1.23/ASPECT))),fw=Math.round(fh*ASPECT);
-    const closed={x:W/2-fw/2,y:cy-fh/2},cols=compact?2:Math.max(1,n),rows=Math.ceil(n/cols),gap=Math.max(12,Math.round(fw*.06));
+    const closed={x:W/2-fw/2,y:cy-fh/2},cols=compact?(n>=5?3:2):Math.max(1,n),rows=Math.ceil(n/cols),gap=Math.max(12,Math.round(fw*.06));
     const turn=Math.sin(((compact?1.5:3)*Math.PI)/180)*(PR/2);
     const pw=Math.floor(Math.min((W-g*2-gap*(cols-1))/(cols+turn*2),fw*.66,compact?(fh*1.1-gap*(rows-1))/rows/PR:fw)),ph=Math.round(pw*PR);
-    const cards=[];for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols);cards.push({x:W/2+(c-(inRow-1)/2)*(pw+gap),y:cy+(r-(rows-1)/2)*(ph+gap),r:compact?SPREAD[i%4]*.5:SPREAD[i%4]})}
+    const cards=[];for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols);cards.push({x:W/2+(c-(inRow-1)/2)*(pw+gap),y:cy+(r-(rows-1)/2)*(ph+gap),r:compact?SPREAD[i%6]*.5:SPREAD[i%6]})}
     const bcW=fw*(compact?.24:.27),jaw={x:closed.x+fw-(bcW*8)/120,y:closed.y+fh*.415},hintTop=H-vp-HINT_H;
     const rest=compact?{x:Math.min(W-g-bcW*.1,W/2+fw*.55),y:closed.y+fh+(hintTop-closed.y-fh)*.52,r:-16}:{x:jaw.x+fw*.43+bcW*.92,y:closed.y+fh*.97,r:18};
     const via=compact?{x:jaw.x+bcW*.55,y:jaw.y+(rest.y-jaw.y)*.35}:{x:jaw.x+(rest.x-jaw.x)*.85,y:jaw.y};
@@ -1776,7 +1691,7 @@ function mkFolio(host,idx){
   function pose(L,S,lift){
     const angle=cl(S.cover)*180,cos=Math.cos(angle*Math.PI/180),leftEdge=L.compact?0:Math.min(0,SPINE*L.fw+(1-SPINE)*L.fw*cos);
     const bx=L.W/2-(leftEdge+L.fw)/2,by=L.closed.y,prints=[];
-    for(let i=0;i<n;i++){const k=STACK[i%4],p=S.prints[i],pc=cl(p),hx=bx+L.fw*(.535+k.dx),hy=by+L.fh*(.04+i*.012)+L.ph/2-lift*(1-cl(S.cover*6))*(.06+.012*i)*L.fh,c=L.cards[i];
+    for(let i=0;i<n;i++){const k=STACK[i%6],p=S.prints[i],pc=cl(p),hx=bx+L.fw*(.535+k.dx),hy=by+L.fh*(.04+i*.012)+L.ph/2-lift*(1-cl(S.cover*6))*(.06+.012*i)*L.fh,c=L.cards[i];
       const swing=Math.max(-5,Math.min(5,S.vp[i]*1.5))*(c.x<hx?1:-1);
       prints.push({x:hx+(c.x-hx)*p,y:hy+(c.y-hy)*p,r:k.r+(c.r-k.r)*p+swing*Math.sin(pc*Math.PI),p})}
     const u=Math.max(0,Math.min(1.02,S.clip));
@@ -1831,7 +1746,7 @@ function mkFolio(host,idx){
     sheets.forEach(b=>{b.tabIndex=open?0:-1;b.setAttribute('aria-hidden',String(!open))})}
   function toggle(next){const to=next===undefined?!st.open:next;if(to===st.open)return;st.open=to;if(to)st.hover=0;setUi(to);kick()}
   function layout(){const r=root.getBoundingClientRect(),W=root.clientWidth,H=root.clientHeight;if(W<10||H<10)return;
-    const L=layoutFor(W,H);st.L=L;
+    const L=layoutFor(W,H);st.L=L;root.classList.toggle('ffl-tight',L.pw<130);
     root.style.setProperty('--ffl-t',Math.max(11,Math.min(19,L.fw*.031)).toFixed(2)+'px');root.style.setProperty('--ffl-s',Math.max(7,Math.min(10.5,L.fw*.0165)).toFixed(2)+'px');
     root.style.setProperty('--ffl-c',Math.max(9.5,Math.min(13,L.pw*.056)).toFixed(2)+'px');root.style.setProperty('--ffl-m',Math.max(6,Math.round(L.pw*.05))+'px');
     shell.style.width=L.fw+'px';shell.style.height=L.fh+'px';tab.hidden=L.compact;
@@ -1856,21 +1771,21 @@ function mkFolio(host,idx){
 /* the book: pages are leaves that turn around the spine; two pages side by side on wide screens, one at a time on narrow ones */
 safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.cast',book),faces=$$('#pages > .pg');if(!desk||!book||!lv||!faces.length)return;
   root.classList.add('ready');
-  const W=600,H=800,TOT=56,LS=matchMedia('(max-height:500px) and (orientation:landscape)'),COARSE=matchMedia('(pointer:coarse)');
+  const W=600,H=800,TOT=48,LS=matchMedia('(max-height:500px) and (orientation:landscape)'),COARSE=matchMedia('(pointer:coarse)');
   let mode='',leaves=[],ang=[],cur=0,k=1,ox=0,raf=0,busyTill=0,lastTop=-1;const anims=new Map();
   /* page curl (laptop): the turning page folds along the line halfway between its resting bottom corner and where that corner is now.
      The front is cut at the fold; the back of the page is mirrored over it; soft shadows sit either side of the fold. Idea: "Book Page Curl" on 21st.dev. */
-  const curlP=new Map(),curlA=new Map();let drag=null,finishing=false,skipClick=false,craf=0,touched=false;
+  const curlP=new Map(),curlA=new Map();let drag=null,finishing=false,finT=0,skipClick=false,craf=0,touched=false;
   const constrain=(x,y)=>{y=Math.min(y,H);let d=Math.hypot(x,y-H);if(d>W){x=x/d*W;y=H+(y-H)/d*W}const dg=Math.hypot(W,H);d=Math.hypot(x,y);if(d>dg){x=x/d*dg;y=y/d*dg}return[x,y]};
   const halfOf=(poly,nx,ny,kk,keep)=>{const side=q=>q[0]*nx+q[1]*ny-kk,inn=v=>keep?v>0:v<=0,out=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],sa=side(a),sb=side(b);if(inn(sa))out.push(a);if(inn(sa)!==inn(sb)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});return out};
   const polyCss=pts=>pts.length<3?'polygon(0px 0px,0px 0px,0px 0px)':'polygon('+pts.map(q=>q[0].toFixed(2)+'px '+q[1].toFixed(2)+'px').join(',')+')';
   const gradAt=(nx,ny,kk)=>[Math.atan2(nx,-ny)*180/Math.PI,kk-(W/2*nx+H/2*ny)+(W*Math.abs(nx)+H*Math.abs(ny))/2];
   const shadeU=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.3*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+44).toFixed(1)+'px)';
-  const shadeF=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.26*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(255,255,255,'+(.06*dp).toFixed(3)+') '+(g[1]+26).toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+110).toFixed(1)+'px)';
+  const shadeF=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.24*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,'+(.09*dp).toFixed(3)+') '+(g[1]+26).toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+100).toFixed(1)+'px)';
   /* back=true: the page lies on the left and its outer corner is pulled to the right, so the same fold is worked out mirrored;
      the part still lying flat shows the left page, and the flap shows the other side of the paper */
   const fold=(rx,ry,back)=>{const [x,y]=constrain(back?-rx:rx,ry),vx=W-x,vy=H-y,dist=Math.hypot(vx,vy);if(dist<.5)return null;
-    const nx=vx/dist,ny=vy/dist,kk=((W+x)/2)*nx+((H+y)/2)*ny,page=[[0,0],[W,0],[W,H],[0,H]],dp=Math.min(1,dist/90);
+    const nx=vx/dist,ny=vy/dist,kk=((W+x)/2)*nx+((H+y)/2)*ny,page=[[0,0],[W,0],[W,H],[0,H]],dp=Math.min(1,dist/90,Math.hypot(x+W,y-H)/90);
     const front=halfOf(page,nx,ny,kk,false),corner=halfOf(page,nx,ny,kk,true);
     const refl=q=>{const sd=q[0]*nx+q[1]*ny-kk;return[q[0]-2*sd*nx,q[1]-2*sd*ny]},flap=halfOf(halfOf(corner.map(refl),0,1,0,true),0,-1,-H,true).map(refl);
     const mir=q=>[W-q[0],q[1]],gP=gradAt(nx,ny,kk),gM=gradAt(-nx,ny,kk-nx*W);
@@ -1960,7 +1875,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
      $('.chips')?.addEventListener('scroll',edges,{passive:true});
 
   /* turn to a state: one leaf for a single step, a quick riffle for a jump */
-  const go=t=>{if(drag||finishing)return;if(curlP.size){curlA.clear();curlP.clear();render()}t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
+  const go=t=>{if(drag)return;if(finishing){if(performance.now()-finT<1500)return;flush()}if(curlP.size){curlA.clear();curlP.clear();render()}t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
     if(mode==='single'){book.classList.remove('bkflat');leaves.forEach(L=>L.classList.remove('lfflat'));const y=desk.getBoundingClientRect().top+scrollY;if(scrollY>y+1)scrollTo(0,y)}
     if(fwd)for(let i=cur;i<t;i++)list.push(i);else for(let i=cur-1;i>=t;i--)list.push(i);
     const many=list.length>1,d=RM.matches?0:many?Math.max(360,820-list.length*30):950,stag=many?Math.min(120,1100/list.length):0,now=performance.now();
@@ -1995,16 +1910,26 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     else curlTo(i,fwd?[W,H]:[-W,H],260,()=>{if(!drag&&!finishing&&!curlA.has(i)){curlP.delete(i);render();settle()}},0,!fwd)};
   const eN=$('.edge.n',book),eP=$('.edge.p',book);
   const ptIn=e=>{const r=book.getBoundingClientRect(),sc=r.width/(2*W);return[(e.clientX-r.left)/sc-W,(e.clientY-r.top)/sc]};
-  const down=fwd=>e=>{touched=true;if(mode!=='spread'||RM.matches||anims.size||finishing||e.button>0)return;const i=fwd?cur:cur-1;if(i<0||i>=leaves.length||(fwd&&cur>=maxS()))return;
+  /* a drag is followed and ended on the whole window, so letting go anywhere (off the page edge, off the book, outside the window) finishes the turn;
+     past halfway the page falls to the other side, otherwise it falls back. A turn that somehow never finishes is completed on the next click. */
+  const flush=()=>{for(const [i,a] of [...curlA]){curlA.delete(i);if(a.end)a.end()}if(finishing){finishing=false;curlP.clear();render();settle()}};
+  const unhook=()=>{removeEventListener('pointermove',move,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);removeEventListener('blur',lost)};
+  const lost=()=>{if(drag)up({pointerId:drag.id})};
+  const down=fwd=>e=>{touched=true;if(mode!=='spread'||RM.matches||anims.size||e.button>0)return;
+    if(finishing){if(performance.now()-finT<1500)return;flush()}
+    if(drag)up({pointerId:drag.id});
+    const i=fwd?cur:cur-1;if(i<0||i>=leaves.length||(fwd&&cur>=maxS()))return;
     stopTour();curlA.delete(i);try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
-    drag={id:e.pointerId,i,fwd,start:ptIn(e),origin:(curlP.get(i)||(fwd?[W,H]:[-W,H])).slice(0,2),moved:false};curlP.set(i,[...drag.origin,!fwd]);render()};
-  const move=e=>{if(!drag||e.pointerId!==drag.id)return;const p=ptIn(e),dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+    drag={id:e.pointerId,i,fwd,start:ptIn(e),origin:(curlP.get(i)||(fwd?[W,H]:[-W,H])).slice(0,2),moved:false};curlP.set(i,[...drag.origin,!fwd]);render();
+    addEventListener('pointermove',move,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);addEventListener('blur',lost)};
+  const move=e=>{if(!drag||e.pointerId!==drag.id)return;if(e.pointerType==='mouse'&&e.buttons===0){up(e);return}
+    const p=ptIn(e),dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];if(!drag.moved&&Math.hypot(dx,dy)<6)return;
     drag.moved=true;curlP.set(drag.i,[...constrain(drag.origin[0]+dx,drag.origin[1]+dy),!drag.fwd]);render()};
-  const up=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+  const up=e=>{if(!drag||e.pointerId!==drag.id)return;unhook();const d=drag;drag=null;
     if(!d.moved){skipClick=false;curlP.delete(d.i);render();settle();return}
-    skipClick=true;finishing=true;const c=curlP.get(d.i)||d.origin,done=d.fwd?c[0]<W*.3:c[0]>-W*.3,to=d.fwd===done?[-W,H]:[W,H];
+    skipClick=true;finishing=true;finT=performance.now();const c=curlP.get(d.i)||d.origin,done=d.fwd?c[0]<0:c[0]>0,to=d.fwd===done?[-W,H]:[W,H];
     curlTo(d.i,to,Math.min(720,260+Math.hypot(to[0]-c[0],to[1]-c[1])*.5),()=>{curlP.delete(d.i);finishing=false;if(done){ang[d.i]=d.fwd?-180:0;cur+=d.fwd?1:-1;place();ui()}render();settle()},done?36:0,!d.fwd)};
-  [[eN,true],[eP,false]].forEach(([el,fwd])=>{el.addEventListener('pointerdown',down(fwd));el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  [[eN,true],[eP,false]].forEach(([el,fwd])=>{el.addEventListener('pointerdown',down(fwd));
     el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;const i=fwd?cur:cur-1;if(fwd&&cur>=maxS())return;peek(i,true,fwd)});
     el.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||drag)return;const i=fwd?cur:cur-1;if(curlP.has(i))peek(i,false,fwd)})});
   addEventListener('keydown',()=>{touched=true},{once:true});
