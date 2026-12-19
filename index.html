@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supul Baddegama · Portfolio</title>
+<meta name="description" content="Portfolio of Supul Baddegama, a Computer Science student at the University of Tennessee, Knoxville: humanoid robot research, ROS 2 tools, machine learning projects and robotics competitions, made as a book you can flip through.">
+<meta name="author" content="Supul Baddegama">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2a900'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%23141414'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://supull.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://supull.github.io/">
+<meta property="og:title" content="Supul Baddegama · Portfolio">
+<meta property="og:description" content="Robotics, software and machine learning. Computer Science at the University of Tennessee, Knoxville.">
+<meta property="og:image" content="https://supull.github.io/media/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6e2d8,#11110f);--paper:light-dark(#fdfcf8,#21201d);--bg2:light-dark(#f2f0e8,#2a2925);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#5c5b57,#a8a6a0);--line:light-dark(#dcd8cd,#3a3834);--grid:light-dark(#0000000b,#ffffff0a);--arm:#f2a900;--board:light-dark(#f2a900,#d99a00);--disp:"Archivo",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.015em;margin:0}
+a{color:inherit;text-underline-offset:3px}img,video{display:block;max-width:100%}p{margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer}.btn svg{width:15px;height:15px;flex:none}.btn.go{background:var(--arm);border-color:var(--arm);color:#141414}.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:relative;z-index:30;display:flex;align-items:center;gap:12px;height:58px;padding:0 max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{all:unset;cursor:pointer;font:700 18px/1 var(--disp);color:var(--ink);margin-right:auto;padding:12px 0;white-space:nowrap}
+.brand:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px;border-radius:4px}
+.nl{all:unset;cursor:pointer;color:var(--mute);font-weight:500;font-size:15px;padding:12px 10px}.nl:hover{color:var(--ink)}.nl:focus-visible{outline:3px solid #1f7ae0;border-radius:4px}
+@media(max-width:600px){nav.top .btn .tl{display:none}nav.top{gap:8px}nav.top .btn{padding:0 13px}.brand{font-size:16px}}
+</style>
+<nav class="top" aria-label="Main">
+  <button class="brand" type="button" data-go="pg-cover">Supul Baddegama</button>
+  <button class="nl" type="button" data-go="pg-about">Contact</button>
+  <button class="btn go" type="button" data-tour aria-label="Start or stop flipping through the book"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l5.5-5.5zM8.5 2.5v11L14 8z" fill="currentColor"/></svg><span class="tl" data-l="Flip through">Flip through</span></button>
+  <button class="btn" type="button" id="reset" hidden aria-label="Stop and close the book"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3.2 2.6v3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl">Reset</span></button>
+</nav>
+
+<style>
+.chips{display:none}
+html.ready.single .chips{display:flex;gap:6px;padding:8px max(3vw,10px) 0;overflow-x:auto;scrollbar-width:none}
+.chips button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font:600 14px/1 Inter,sans-serif;display:inline-flex;align-items:center;color:var(--mute)}
+.chips button[aria-current=true]{background:var(--arm);border-color:var(--arm);color:#141414}
+.chips button:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+
+html.ready,html.ready body{height:100%;overflow:hidden}
+html.ready body{display:flex;flex-direction:column;height:100svh}
+#desk{position:relative;flex:1;overflow:hidden}
+html.ready #desk{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html.ready .pg .in{user-select:text;-webkit-user-select:text}
+#book{display:none;position:absolute;left:50%;top:50%;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+html.ready #book{display:block}
+.board{position:absolute;top:-9px;bottom:-9px;background:var(--board);background-image:repeating-linear-gradient(45deg,#00000009 0 2px,transparent 2px 6px);box-shadow:0 26px 50px -14px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.14)}
+.board.l{right:50%;width:calc(50% + 9px + var(--tl,0px));border-radius:12px 3px 3px 12px}
+.board.r{left:50%;width:calc(50% + 9px + var(--tr,0px));border-radius:3px 12px 12px 3px}
+.stk{position:absolute;top:3px;bottom:3px;--e:repeating-linear-gradient(90deg,light-dark(#d4cfc1,#3d3b36) 0 1px,light-dark(#f7f4eb,#2a2925) 1px 3px)}
+.stk.l{right:50%;width:calc(50% + var(--tl,0px));background:var(--e) 0 0/var(--tl,0px) 100% no-repeat,var(--paper)}.stk.r{left:50%;width:calc(50% + var(--tr,0px));background:var(--e) 100% 0/var(--tr,0px) 100% no-repeat,var(--paper)}
+.board.l,.stk.l{opacity:var(--o0,1)}.board.r,.stk.r,.tabs{opacity:var(--o1,1)}
+.single .board.l,.single .stk.l{display:none}
+.single .board.r,.single .stk.r{left:0;width:calc(100% + 9px + var(--tr,0px))}
+#leaves{position:absolute;inset:0;perspective:2600px}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.single .leaf{left:0;width:100%}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.bk{transform:rotateY(180deg)}
+.face.blank{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.face>.sh{position:absolute;inset:0;z-index:3;pointer-events:none;background:#000;opacity:0}
+.face>.gut{position:absolute;top:0;bottom:0;z-index:2;width:46px;pointer-events:none}
+.face.fr>.gut{left:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
+.face.bk>.gut{right:0;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
+.single .face>.gut{width:18px}
+.cast{position:absolute;top:0;bottom:0;z-index:5000;pointer-events:none;opacity:0}
+.edge{all:unset;position:absolute;top:0;bottom:0;width:50px;z-index:4000;cursor:pointer}
+.edge.p{left:0}.edge.n{right:0}.single .edge{display:none}
+.edge::after{content:"";position:absolute;bottom:0;width:0;height:0;transition:width .25s,height .25s}
+.edge.n::after{right:0;background:linear-gradient(315deg,transparent 50%,rgba(0,0,0,.08) 50%,var(--bg2) 58%)}
+.edge.p::after{left:0;background:linear-gradient(45deg,transparent 50%,rgba(0,0,0,.08) 50%,var(--bg2) 58%)}
+.edge:hover::after{width:34px;height:34px}
+.tabs{position:absolute;left:calc(100% + 6px + var(--tr,0px));top:46px;display:grid;gap:7px;transition:opacity .4s}
+.single .tabs{display:none}.closed1 .tabs{pointer-events:none}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;width:112px;min-height:46px;padding:0 10px 0 11px;border-radius:0 10px 10px 0;background:var(--bg2);border:1px solid var(--line);border-left:0;font:700 13.5px/1 var(--disp);color:var(--mute);display:flex;align-items:center;box-shadow:2px 3px 8px rgba(0,0,0,.12)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=true]{background:var(--arm);border-color:var(--arm);color:#141414;width:118px}
+.tabs button:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+
+.ctrl{display:none}
+html.ready .ctrl{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 12px 12px}
+#where{margin:0;min-width:0;text-align:center;font-size:14px;color:var(--mute);flex:0 1 330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl .btn{padding:0 16px}
+@media(max-width:600px){.ctrl{gap:8px}.ctrl .btn .tl{display:none}.ctrl .btn{padding:0 14px}#where{font-size:13px}}
+
+#pages{display:grid;gap:18px;max-width:660px;margin:18px auto 40px;padding:0 12px}
+html.ready #pages{display:none}
+#pages>.pg{border:1px solid var(--line);border-radius:10px;min-height:0}
+</style>
+<nav class="chips" aria-label="Sections">
+  <button type="button" data-go="pg-about">About me</button><button type="button" data-go="pg-s-exp">Experience</button><button type="button" data-go="pg-s-proj">Projects</button><button type="button" data-go="pg-s-comp">Competitions</button><button type="button" data-go="pg-s-hob">Hobbies</button>
+</nav>
+
+<main id="desk">
+  <div id="book">
+    <i class="board l" aria-hidden="true"></i><i class="board r" aria-hidden="true"></i>
+    <i class="stk l" aria-hidden="true"></i><i class="stk r" aria-hidden="true"></i>
+    <div id="leaves"></div>
+    <i class="cast" aria-hidden="true"></i>
+    <button class="edge p" type="button" tabindex="-1" aria-hidden="true"></button><button class="edge n" type="button" tabindex="-1" aria-hidden="true"></button>
+    <nav class="tabs" aria-label="Section tabs">
+      <button type="button" data-go="pg-about">About me</button><button type="button" data-go="pg-s-exp">Experience</button><button type="button" data-go="pg-s-proj">Projects</button><button type="button" data-go="pg-s-comp">Competitions</button><button type="button" data-go="pg-s-hob">Hobbies</button>
+    </nav>
+  </div>
+
+<style>
+.pg{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:30px 46px 24px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.rh{font-size:12.5px;color:var(--mute);padding-bottom:9px;margin-bottom:20px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.in{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.single .in{overflow-y:auto;overscroll-behavior:contain;margin-right:-10px;padding-right:10px}
+.pn{flex:none;font:600 12.5px/1 Inter,sans-serif;color:var(--mute);padding-top:12px;text-align:right}
+.face.bk .pn{text-align:left}
+.single .pg{padding:22px 20px 16px}
+.cat{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.cat::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--arm))}
+.pg h3{font-size:28px}.pg h4{font:700 22px/1.15 var(--disp);margin:0}
+.org{font-size:14.5px;color:var(--mute);margin:8px 0 14px}
+.pts{padding-left:20px;margin:0;font-size:15.5px;line-height:1.5}.pts li{margin:0 0 8px}.pts b{font-weight:600}
+.when{font-size:14px;color:var(--mute);margin:12px 0 4px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
+.lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lnk .btn{font-size:14px;padding:0 14px}
+.ext{display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px -12px -12px -8px;vertical-align:middle;color:var(--mute);border-radius:10px}.ext svg{width:18px;height:18px}.ext:hover{color:var(--ink)}.ext:focus-visible{outline:3px solid #1f7ae0;outline-offset:-8px}
+.stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin:8px 0}
+.stats div{display:grid;align-content:start}.stats b{font:700 40px/1.05 var(--disp);letter-spacing:-.02em}.stats span{font-size:14px;color:var(--mute);max-width:15em}
+.pic{display:block;width:100%;height:auto;border-radius:10px;background:var(--bg2)}
+.media{display:grid;gap:14px;align-content:start}
+.sheet{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;background:#fff;border-radius:10px;border:1px solid var(--line);padding:8px}.sheet img{width:100%;height:auto}.sheet:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.tvbox{position:relative;aspect-ratio:var(--ar,4/5);width:100%;max-height:100%;border-radius:10px;overflow:hidden;background:#0e0e0d}
+.tvbox img,.tvbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tvbox video{opacity:0;transition:opacity .4s}.tvbox.on video{opacity:1}.tvbox.fit video{object-fit:contain;background:#0e0e0d}
+.play{all:unset;box-sizing:border-box;position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:rgba(14,14,13,.84);color:#fff;font:600 14px/1 Inter,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.play svg{width:16px;height:16px}.play:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.clip video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#0e0e0d}.clip video.sq{aspect-ratio:1/1}
+.flip{position:relative;aspect-ratio:1400/1095;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f0f1f5}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}.flip img.on{opacity:1}
+.flip.dark{aspect-ratio:16/10;background:#0e1116;border-color:#262a30}.flip.dark img{object-fit:contain}
+.fsw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fsw button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);font:600 14px/1 Inter,sans-serif;display:inline-flex;align-items:center;background:var(--paper)}
+.fsw button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.fsw button:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.fsw .zoom{border-style:dashed}
+.slot{position:relative;border-radius:10px;overflow:hidden;background:var(--bg2);aspect-ratio:var(--ar,4/3);border:1px solid var(--line)}
+.slot .ph{all:unset;box-sizing:border-box;position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:3px;text-align:center;padding:14px;cursor:pointer;color:var(--mute)}
+.slot .ph:focus-visible{outline:3px solid #1f7ae0;outline-offset:-4px}
+.slot .ph b{color:var(--ink);font:600 16px/1.3 Inter,sans-serif}.slot .ph span{font-size:13px}
+.slot .ph i{font-style:normal;font-size:13px;opacity:0;transition:opacity .2s}.slot:hover .ph i,.slot .ph:focus-visible i{opacity:1}
+.slot .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.slot.has .ph{display:none}.slot.over{outline:3px solid var(--arm);outline-offset:-3px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.bd{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.bd svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd b{font:700 18px var(--disp)}.bd span{font-size:13.5px;color:var(--mute);line-height:1.35}
+@media(max-width:460px){.badges{grid-template-columns:minmax(0,1fr)}}
+</style>
+</main>
+
+<div id="pages">
+<style>
+.pg.cover{color:#141414;background:var(--board);background-image:repeating-linear-gradient(45deg,#0000000b 0 2px,transparent 2px 6px);padding:66px 58px 48px;cursor:pointer}
+.cv{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+.cvk{align-self:flex-start;border:2px solid #141414;border-radius:6px;padding:7px 12px;font-weight:600;font-size:15px;margin:0 0 auto}
+.cover h1{font:800 74px/.9 var(--disp);letter-spacing:-.045em;margin:0 0 18px}
+.cvy{font:700 22px/1.2 var(--disp);margin:0 0 6px}
+.cvs{font-size:15px;margin:0 0 30px;color:#3b2b00}
+.btn.ink{border-color:#141414;color:#141414;align-self:flex-start}.btn.ink:hover{background:#141414;color:var(--arm)}
+.strap{position:absolute;top:0;bottom:0;right:46px;width:17px;background:linear-gradient(90deg,#161616,#3b3b3b 45%,#161616);box-shadow:-2px 0 5px rgba(0,0,0,.25)}
+.single .pg.cover{padding:48px 28px 36px}.single .cover h1{font-size:clamp(44px,13vw,64px)}.single .strap{right:22px;width:13px}
+</style><style>
+.kick{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+.nm{font:800 50px/.95 var(--disp);letter-spacing:-.035em}
+.lede{font-size:18px;line-height:1.5;margin:16px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+
+
+
+
+
+
+.climbcap{font-size:13.5px;color:var(--mute);margin-top:8px}
+.single .single .single .nm{font-size:42px}@media(max-width:440px){.single }
+</style><style>
+.toc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.toc button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:44px;padding:8px 0;display:grid;grid-template-columns:62px minmax(0,1fr) auto;column-gap:10px;align-items:baseline;border-bottom:1px dashed var(--line)}
+.toc button:hover .t{text-decoration:underline;text-decoration-color:var(--arm);text-decoration-thickness:2px}
+.toc button:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.toc .y{font:800 22px/1 var(--disp);letter-spacing:-.02em}.toc .t{font:600 16px/1.3 Inter,sans-serif}.toc .n{font:600 15px/1 Inter,sans-serif;color:var(--mute)}
+.toc small{grid-column:2/3;font-size:13px;color:var(--mute);line-height:1.4;margin-top:4px}
+.pg h2.big2{font-size:40px}
+</style><style>
+.op .in{justify-content:space-between}
+.chn{font-size:15px;font-weight:600;color:var(--mute);margin:0}
+.yr{font:800 200px/.78 var(--disp);letter-spacing:-.06em;margin:auto 0 0;padding-bottom:16px;border-bottom:6px solid var(--ink)}
+
+
+
+.op h2{font-size:44px;margin-top:18px}.osub{font-size:17px;line-height:1.45;color:var(--mute);margin:10px 0 0;max-width:24em}
+.single .yr{font-size:clamp(110px,34vw,170px)}.single .op h2{font-size:30px}
+.tool{font-size:15.5px;color:var(--mute);margin:0 0 22px;line-height:1.5}.tool b{color:var(--ink);font-weight:600}
+.ich{font-size:22px;margin-bottom:6px}
+.ent{list-style:none;margin:0;padding:0;display:grid}
+.ent button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:52px;padding:9px 0;display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:12px;align-items:center;border-bottom:1px dashed var(--line)}
+.ent button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--arm))}
+.ent b{display:block;font:600 16.5px/1.25 Inter,sans-serif}.ent small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.ent em{font-style:normal;font:600 15px/1 Inter,sans-serif;color:var(--mute)}
+.ent button:hover b{text-decoration:underline;text-decoration-color:var(--arm);text-decoration-thickness:2px}.ent button:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+</style><style>.vcenter{justify-content:center}.tall{width:min(100%,480px);margin:0 auto}</style><style>.sqfit{width:min(100%,520px);margin:0 auto}</style><style>.lid{display:grid;gap:14px}.lid .clip{width:min(280px,100%)}.lidrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:end}.single .lidrow{grid-template-columns:minmax(0,1fr)}.single .lid .clip{width:100%}</style><style>
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:20px}
+.sk h3{font-size:16.5px;margin-bottom:5px}.sk p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+.mail{font:700 28px/1.2 var(--disp);margin:16px 0 22px;overflow-wrap:anywhere}
+.mail a{text-decoration-color:var(--arm);text-decoration-thickness:3px;text-underline-offset:6px}
+.single .sk{grid-template-columns:minmax(0,1fr)}.single .mail{font-size:22px}
+</style><style>.pg.back{padding-left:96px}.single .pg.back{padding-left:56px}.pg.back .cv{justify-content:flex-end}.back h2{font:800 44px/1 var(--disp);letter-spacing:-.03em;margin-bottom:14px}.back p{color:#3b2b00}.back .strap{right:auto;left:46px}.single .back .strap{left:22px}</style>
+<style>
+.stats.big b{font-size:76px;letter-spacing:-.04em}.stats.big span{font-size:15px;max-width:17em}.stats.col{flex-direction:column;gap:30px}
+.pg .sub{font:700 17px/1.2 var(--disp);margin:22px 0 10px}
+.intro{font-size:15.5px;line-height:1.5;margin:0 0 12px}
+.lim{font-size:13.5px;color:var(--mute);line-height:1.45;margin:10px 0 0}.flow.f3{grid-template-columns:repeat(3,minmax(0,1fr))}.course div{grid-template-columns:128px minmax(0,1fr);padding:6px 0}.course dd{line-height:1.45}
+.terms{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.terms th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:0 0 6px;border-bottom:1px solid var(--line)}.terms td{padding:7px 0;border-bottom:1px dashed var(--line)}.terms th+th,.terms td+td{text-align:right}.terms tbody td:last-child{font-weight:700}.terms tr.nx td{color:var(--mute);font-weight:400}.chips2.nx{margin-top:0}.nw{white-space:nowrap}.fig84{width:80%;margin:0 auto}.fig70{width:70%}.fig66{width:66%;margin:0 auto}.flip.chart{background:#fff}.flip.chart img{object-fit:contain}.fav{border:2px solid var(--ink);border-radius:14px;padding:26px 26px 28px;background:var(--paper);box-shadow:8px 8px 0 var(--arm)}.fav .fk{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.fav .ft{margin:0;font:800 38px/1.05 var(--disp);letter-spacing:-.02em}.fav .fs{margin:10px 0 0;font-size:15px;color:var(--mute)}.fav .fd{margin:18px 0 0;font-size:15.5px;line-height:1.5}.single .fav .ft{font-size:30px}.artfeat{width:58%;margin:16px auto 0}.single .artfeat{width:100%}.artgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.artgrid .sheet{padding:6px}.artgrid img{aspect-ratio:3/4;object-fit:contain;background:#fff}.ranks{display:grid;gap:10px;margin:14px 0 4px}.rk{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px 12px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper);position:relative;overflow:hidden}.rk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--g,var(--arm))}.rk small{font-size:13px;font-weight:600;color:var(--mute)}.rk b{font:800 30px/1.1 var(--disp);letter-spacing:-.02em}.rk span{grid-column:2;grid-row:1/3;font-size:13px;line-height:1.35;color:var(--mute);text-align:right;max-width:12em;display:grid;justify-items:end;gap:6px}.pips{display:flex;gap:3px}.pips b{width:10px;height:10px;border-radius:3px;background:var(--line)}.pips b.on{background:var(--g,var(--arm))}.ladder{margin:0 0 20px}.ladder p{margin:0 0 8px;font-weight:700;font-size:15px}.ladder ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.ladder li{padding:6px 10px;border-radius:999px;border:1.5px dashed var(--line);font-size:13px;color:var(--mute)}.ladder li.r{border-style:solid;border-color:var(--ink);color:var(--ink)}.ladder li.me{background:var(--g,var(--arm));border:1.5px solid var(--g,var(--arm));color:#fff;font-weight:700}.walkart{display:block;width:min(100%,330px);margin:28px auto 0;color:var(--ink)}.walkart [fill="#141414"],.walkart g{fill:var(--ink)}.walkart [stroke="#141414"]{stroke:var(--ink)}.cv .me{position:absolute;right:30px;top:84px;width:262px;height:262px;border-radius:50%;object-fit:cover;border:5px solid #141414;box-shadow:7px 7px 0 rgba(0,0,0,.16);z-index:0;background:#141414}.single .cv .me{width:44%;height:auto;aspect-ratio:1;right:36px;top:64px;border-width:4px}.cinfo{margin:0 0 16px;display:grid;gap:0;font-size:15px}.cinfo div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}.cinfo dt{font-weight:600;color:var(--mute)}.cinfo dd{margin:0}.cinfo a{color:inherit;text-decoration-color:var(--arm);text-decoration-thickness:2px;text-underline-offset:3px}.single .fig66{width:100%}.single .fig70{width:100%}.single .fig84{width:100%}.clip.pt{display:grid;justify-items:center}.clip.pt video{aspect-ratio:480/854;width:auto;height:580px;max-width:100%;object-fit:contain}.single .clip.pt video{height:auto;width:min(100%,330px)}.ent .d{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--mute);margin-top:3px}.hlwrap{margin-top:auto;padding-top:14px}.hls{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.hl{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:9px 34px 10px 14px;border-radius:8px;background:var(--bg2);border-left:5px solid var(--c,var(--arm));display:grid;align-content:start;gap:2px}.hl::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-52%);font:700 22px/1 var(--disp);color:var(--mute)}.hl small{font-size:12.5px;font-weight:600;color:var(--mute)}.hl b{font:800 21px/1.15 var(--disp);letter-spacing:-.01em}.hl span{font-size:13px;line-height:1.35;color:var(--mute)}.hl:hover{background:color-mix(in srgb,var(--bg2) 85%,var(--ink))}.hl:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}.flow.f2{grid-template-columns:repeat(2,minmax(0,1fr))}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.cmp{width:100%;border-collapse:collapse;font-size:13.5px}.cmp th,.cmp td{padding:5px 6px;border-bottom:1px dashed var(--line);text-align:center}.cmp thead th{font-size:12.5px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--line);vertical-align:bottom}.cmp thead td{border-bottom:1px solid var(--line)}.cmp tbody th{text-align:left;font-weight:500;padding-left:0}.cmp thead th:nth-child(2),.cmp tbody td:nth-of-type(1){background:color-mix(in srgb,var(--arm) 16%,transparent)}.cmp thead th:nth-child(2){color:var(--ink)}.cmp svg{width:16px;height:16px;display:inline-block;vertical-align:-3px}.cmp .ck{color:light-dark(#18794a,#5fcf8f)}.cmp .xx{color:var(--mute)}.stats.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin-top:14px}.stats.g3 span{max-width:none}.single .flow.f3{grid-template-columns:minmax(0,1fr)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{position:relative;padding:11px 10px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:grid;align-content:start;gap:3px;counter-increment:f}
+.flow li::before{content:counter(f);font:800 13px/1 var(--disp);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--arm);color:#141414;margin-bottom:5px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:20px;width:7px;height:7px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:rotate(45deg)}
+.flow b{font:700 14.5px/1.2 var(--disp)}.flow span{font-size:12.5px;color:var(--mute);line-height:1.35}
+.single .flow{grid-template-columns:repeat(2,minmax(0,1fr))}.single .flow li::after{display:none}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.chips2 span{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:600}
+.learn{margin:0;display:grid;gap:14px}.learn dt{font:700 16px/1.2 var(--disp)}.learn dd{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.tag{display:inline-block;vertical-align:middle;margin-left:8px;padding:5px 10px;border-radius:999px;background:var(--arm);color:#141414;font:600 13px/1 Inter,sans-serif;letter-spacing:0;position:relative;top:-2px}
+.cls{margin:0;display:grid;gap:2px;font-size:14.5px}.cls div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px;padding:1px 0;border-bottom:1px dashed var(--line)}
+.cls dt{font-weight:600}.cls dd{margin:0;color:var(--mute)}
+.single .stats.big b{font-size:56px}
+.flip video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0e0e0d;opacity:0;transition:opacity .6s}.flip video.on{opacity:1}
+</style>
+
+<section class="pg cover" id="pg-cover" aria-label="Front cover">
+  <div class="cv">
+    <p class="cvk">Portfolio</p>
+    <img class="me" src="media/portrait.jpg" width="560" height="560" alt="Portrait of Supul Baddegama in a dark suit and tie">
+    <h1>Supul<br>Baddegama</h1>
+    <p class="cvy">Robotics · Software · Machine learning</p>
+    <p class="cvs">Computer Science · University of Tennessee, Knoxville</p>
+    <button class="btn ink" type="button" data-go="pg-about">Open portfolio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <i class="strap" aria-hidden="true"></i>
+</section>
+
+<section class="pg" id="pg-about" data-pn="1" data-chap="About me">
+  <header class="rh">About me</header>
+  <div class="in">
+    <p class="kick">Computer Science · University of Tennessee, Knoxville</p>
+    <h2 class="nm">Supul Baddegama</h2>
+    <p class="lede">I build robots and the software around them. Looking for Summer 2027 research internships in robotics and machine learning.</p>
+    <dl class="cinfo">
+      <div><dt>Email</dt><dd><a href="mailto:supulbaddegama@gmail.com">supulbaddegama@gmail.com</a></dd></div>
+      <div><dt>University</dt><dd>B.S. in Computer Science, UT Knoxville · May 2029 · 3.98 GPA</dd></div>
+      <div><dt>Based in</dt><dd>Knoxville, Tennessee</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn" href="https://linkedin.com/in/supulbaddegama">LinkedIn</a>
+      <a class="btn" href="https://github.com/Supull">GitHub</a>
+      <a class="btn" href="https://www.kaggle.com/retroqd">Kaggle</a>
+      <button class="btn go" type="button" data-tour><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l5.5-5.5zM8.5 2.5v11L14 8z" fill="currentColor"/></svg><span class="tl" data-l="Flip through">Flip through</span></button>
+    </div>
+    <figure class="hlwrap">
+      <div class="hls" role="group" aria-label="Highlights. Choose one to turn to its page.">
+        <button class="hl" type="button" data-go="pg-themis"><b>Got a humanoid robot walking</b><span>Work experience · THEMIS, UT Knoxville's first humanoid robot</span></button>
+        <button class="hl" type="button" data-go="pg-ros2" style="--c:#1b9aaa"><b>50+ GitHub stars</b><span>Projects · ROS2Grapher, my open-source tool for ROS 2</span></button>
+        <button class="hl" type="button" data-go="pg-fg" style="--c:#e0531f"><b>6th of 193 countries</b><span>Competitions · FIRST Global Challenge, plus a Gold Medal for engineering design</span></button>
+      </div>
+      <figcaption class="climbcap">A few highlights. Tap one to turn to it.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">1</footer>
+</section>
+
+<section class="pg" id="pg-skills" data-pn="2" data-chap="About me">
+  <header class="rh">About me · Skills</header>
+  <div class="in">
+    <h2 class="big2">Skills, so far</h2>
+    <div class="sk">
+      <div><h3>Languages</h3><p>Python, C++, TypeScript, R</p></div>
+      <div><h3>Robotics and simulation</h3><p>ROS 2, Gazebo, SLAM, RViz, BehaviorTree.CPP, motion planning, obstacle avoidance</p></div>
+      <div><h3>Machine learning and data</h3><p>PyTorch, NumPy, Pandas, ggplot2</p></div>
+      <div><h3>Software</h3><p>Linux, Docker, Git, GitHub Actions, Flask, Next.js, PostgreSQL</p></div>
+      <div><h3>Hardware and design</h3><p>Arduino, Raspberry Pi, LiDAR, I2C, soldering, Fusion 360</p></div>
+    </div>
+  </div>
+  <footer class="pn">2</footer>
+</section>
+
+<section class="pg" id="pg-ut" data-pn="3" data-chap="About me">
+  <header class="rh">About me · Education</header>
+  <div class="in">
+    <p class="cat" style="--c:#8a8780">Education</p>
+    <h3>University of Tennessee, Knoxville</h3>
+    <p class="org">B.S. in Computer Science · Tickle College of Engineering · <span class="nw">Fall 2025 – May 2029</span></p>
+    <p class="intro">Three semesters in, with a full load: 18 credit hours in each of the last two terms and 19 next term.</p>
+    <h4 class="sub">Coursework so far</h4>
+    <dl class="cls course">
+      <div><dt>Computer science</dt><dd>Introduction to Programming, Introduction to Computer Science, Data Structures and its lab</dd></div>
+      <div><dt>Math</dt><dd>Calculus I, II and III, Linear Algebra I</dd></div>
+      <div><dt>Physics</dt><dd>Physics for Engineers I and II, Electricity and Magnetism</dd></div>
+      <div><dt>Other</dt><dd>English Composition I and II, Social Problems and Social Justice, Introduction to Theatre</dd></div>
+    </dl>
+    <h4 class="sub">Up next · Spring 2027</h4>
+    <div class="chips2 nx"><span>Algorithms</span><span>Algorithms Lab</span><span>Computer Organization</span><span>Discrete Structures</span><span>Probability and Random Variables</span></div>
+  </div>
+  <footer class="pn">3</footer>
+</section>
+
+<section class="pg" id="pg-ut2" data-pn="4" data-chap="About me">
+  <header class="rh">University of Tennessee, Knoxville</header>
+  <div class="in vcenter">
+    <div class="stats big"><div><b>3.98</b><span>GPA out of 4.00</span></div></div>
+    <div class="stats g3"><div><b>51</b><span>credit hours finished</span></div><div><b>3×</b><span>Dean's List, every semester</span></div><div><b>15</b><span>A's in 16 graded courses</span></div></div>
+    <h4 class="sub">Semester by semester</h4>
+    <table class="terms">
+      <thead><tr><th scope="col">Term</th><th scope="col">Credits</th><th scope="col">GPA</th></tr></thead>
+      <tbody>
+        <tr><td>Fall 2025</td><td>15</td><td>4.00</td></tr>
+        <tr><td>Spring 2026</td><td>18</td><td>4.00</td></tr>
+        <tr><td>Fall 2026</td><td>18</td><td>3.95</td></tr>
+        <tr class="nx"><td>Spring 2027</td><td>19</td><td>next term</td></tr>
+      </tbody>
+    </table>
+    <p class="lim">UT's Dean's List has three levels by term GPA. Every semester I've been at the top one, summa cum laude (3.90 or higher).</p>
+  </div>
+  <footer class="pn">4</footer>
+</section>
+
+<section class="pg op" id="pg-s-exp" data-pn="5" data-chap="Work experience">
+  <div class="in">
+    <p class="chn">Section</p>
+    <div>
+      <p class="yr">01</p>
+      <h2>Work experience</h2>
+      <p class="osub">Two research roles and my first job</p>
+    </div>
+  </div>
+  <footer class="pn">5</footer>
+</section>
+
+<section class="pg" id="pg-s-exp2" data-pn="6" data-chap="Work experience">
+  <header class="rh">Work experience</header>
+  <div class="in">
+    <h3 class="ich">In this section</h3>
+    <ul class="ent">
+      <li><button type="button" data-go="pg-themis"><span><small>Research · Sep 2026 – present</small><b>THEMIS humanoid robot</b><i class="d">Got UT Knoxville's first humanoid robot walking, and now adding obstacle avoidance.</i></span><em>7</em></button></li>
+      <li><button type="button" data-go="pg-mat"><span><small>Research · Oct – Dec 2026</small><b>36-sensor pressure mat</b><i class="d">Recalibrated all 36 sensors, got a clear body shape from the SR-GAN, and shipped it to an industry sponsor.</i></span><em>11</em></button></li>
+      <li><button type="button" data-go="pg-data" style="--c:#2f6fdb"><span><small>Job · my first one · Sep 2026 – present</small><b>Data Analyst</b><i class="d">Automated R reports into 20+ Excel files at the Tennessee Reading Research Center.</i></span><em>13</em></button></li>
+    </ul>
+  </div>
+  <footer class="pn">6</footer>
+</section>
+
+<section class="pg" id="pg-themis" data-pn="7" data-chap="Work experience">
+  <header class="rh">Work experience</header>
+  <div class="in">
+    <p class="cat">Research</p>
+    <h3>THEMIS humanoid robot</h3>
+    <p class="org">Undergraduate Research Assistant · Department of Applied Engineering · Advisor: Dr. Gene Rible · Sep 2026 – present</p>
+    <ul class="pts">
+      <li>Brought THEMIS, <b>UT Knoxville's first humanoid robot</b>, to <b>basic walking</b> by assembling and initializing it.</li>
+      <li>Proposed bringing the velocity dipole field, a published velocity-aware obstacle avoidance method, from small robots to the <b>THEMIS humanoid</b>. <b>Dr. Rible accepted the proposal</b>, and I'm now implementing it with camera-based tracking.</li>
+      <li>Tested it on moving obstacles with a <b>Python proof-of-concept simulation</b> and a React/TypeScript demo: across <b>2,000 random crossings</b>, collisions fell to <b>1.2%</b>, from 3.8% with the standard method.</li>
+    </ul>
+    <div class="stats g3" style="margin-top:18px"><div><b>1.2%</b><span>collisions with the velocity dipole</span></div><div><b>3.8%</b><span>with the standard method</span></div><div><b>2,000</b><span>random crossings in my simulation</span></div></div>
+    <div class="lnk"><button class="btn" type="button" data-go="pg-themis3">See the simulation</button></div>
+  </div>
+  <footer class="pn">7</footer>
+</section>
+
+<section class="pg" id="pg-themis2" data-pn="8" data-chap="Work experience">
+  <header class="rh">THEMIS humanoid robot</header>
+  <div class="in vcenter">
+    <figure>
+      <div class="tvbox tall">
+        <img src="media/themis-photo.jpg" width="630" height="788" alt="THEMIS, a white humanoid robot, standing in its wheeled support frame in the lab, with a person standing behind it" loading="lazy">
+        <video src="media/themis-walk-10s.mp4" muted loop playsinline preload="none" aria-label="10-second clip of THEMIS walking in the lab"></video>
+        <button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Watch it walk · 10 s</span></button>
+      </div>
+      <figcaption style="text-align:center">THEMIS in its support frame in the lab.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">8</footer>
+</section>
+
+<section class="pg" id="pg-themis3" data-pn="9" data-chap="Work experience">
+  <header class="rh">Work experience</header>
+  <div class="in">
+    <p class="cat">Research</p>
+    <h3>Velocity dipole simulation</h3>
+    <p class="org">Proof of concept for THEMIS · Python · method from Munasinghe, Oh, Lee and Khatib (2005)</p>
+    <p class="intro">A standard potential field only pushes the robot away from an obstacle. The velocity dipole field also uses the obstacle's velocity, so the robot passes behind fast obstacles and in front of slow ones, with about a third of the push strength (9 vs 25).</p>
+    <h4 class="sub">How I tested it</h4>
+    <dl class="cls course">
+      <div><dt>Crossings</dt><dd>2,000, each on a collision course, the same set for every method</dd></div>
+      <div><dt>Obstacles</dt><dd>0.3 to 2.5 times the robot's speed, random direction and timing</dd></div>
+      <div><dt>Collision</dt><dd>centers within 8 cm</dd></div>
+      <div><dt>Goal</dt><dd>all three methods reached it in every run</dd></div>
+    </dl>
+    <p class="intro" style="margin-top:16px">The gap is biggest with fast obstacles: <b>2.1%</b> collisions for the velocity dipole, against 6.6% for the standard method.</p>
+    <p class="lim">Results are from my simulation, not from the paper.</p>
+  </div>
+  <footer class="pn">9</footer>
+</section>
+
+<section class="pg" id="pg-themis4" data-pn="10" data-chap="Work experience">
+  <header class="rh">Velocity dipole simulation</header>
+  <div class="in vcenter">
+    <figure>
+      <div class="flipset fitar">
+        <div class="flip chart">
+          <img class="on" src="media/velocity-dipole-sim.png" width="3400" height="940" alt="Four panels comparing robot paths around a moving obstacle. With the standard potential field the robot swings wide and passes in front, closest 18 cm. With the velocity dipole field it passes behind an equal-speed obstacle (closest 16 cm), behind a fast obstacle (closest 22 cm), and in front of a slow one (closest 18 cm).">
+          <img src="media/sim-results-table.png" width="2000" height="1386" alt="Results from 2,000 random crossings, with obstacles moving at 0.3 to 2.5 times the robot's speed. Collisions: standard method at push 25, 75 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.1 cm. Time to goal: 21.8, 19.5 and 20.2 s. By obstacle speed, the velocity dipole had no collisions with slow or equal-speed obstacles and 2.1% with fast ones, against 6.6% and 12.1% for the standard method." loading="lazy">
+        </div>
+        <div class="fsw" role="group" aria-label="Simulation view"><button type="button" data-f="0" aria-pressed="true">Robot paths</button><button type="button" data-f="1" aria-pressed="false">2,000 crossings</button><button type="button" class="zoom">View larger</button></div>
+      </div>
+      <figcaption>Robot paths: one moving obstacle at three speeds. 2,000 crossings: collisions, closest approach and time to goal for each method. Tap View larger to read either one.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">10</footer>
+</section>
+
+<section class="pg" id="pg-mat" data-pn="11" data-chap="Work experience">
+  <header class="rh">Work experience</header>
+  <div class="in">
+    <p class="cat">Research</p>
+    <h3>36-sensor pressure mat</h3>
+    <p class="org">Undergraduate Research Assistant · Department of Applied Engineering · Advisor: Dr. Chulho Yang · Oct – Dec 2026</p>
+    <ul class="pts">
+      <li>Brought force readings from <b>1.5–2× a person's body weight</b> down to realistic levels by <b>recalibrating all 36 sensors</b>.</li>
+      <li>Restored missing parts of the pressure map by <b>finding and fixing a code bug</b> that set sensors to zero when they responded in the opposite direction.</li>
+      <li>Got the mat to show the <b>correct body shape in 5 of 5 tests</b>, with a 0.96 match between frames.</li>
+      <li>Turned a blurry blob into a <b>clear body shape</b> by testing <b>4 ways</b> of preparing data for the SR-GAN. Square-root scaling won.</li>
+      <li>Load-tested the sensors at <b>5 weights, 11 N to 78 N</b>, measuring drift, recovery time and accuracy.</li>
+      <li>Caught <b>loose wires and a short</b> before shipping with a <b>live Python/Flask dashboard</b> that shows every sensor in real time.</li>
+      <li>Delivered the mat to an <b>industry sponsor</b>, fully tested, with all code, backups, a change log and step-by-step setup instructions.</li>
+    </ul>
+  </div>
+  <footer class="pn">11</footer>
+</section>
+
+<section class="pg" id="pg-mat2" data-pn="12" data-chap="Work experience">
+  <header class="rh">36-sensor pressure mat</header>
+  <div class="in">
+    <p style="font-size:15.5px;line-height:1.5">A 3D-printed mat of 36 force sensors, with an SR-GAN model that upscales its 6×6 readings into a 32×32 pressure image. It shipped to an industry sponsor.</p>
+    <div class="flipset" data-auto="2600">
+      <div class="flip">
+        <img class="on" src="media/srgan-before.jpg" width="1400" height="1095" alt="Live pressure map on Nov 23: a 6 by 6 sensor grid with a few bright cells, and a blurry 32 by 32 SR-GAN output with no clear shape. Max pressure 50.00 N, total 445.68 N." loading="lazy">
+        <img src="media/srgan-after.jpg" width="1400" height="1095" alt="Live pressure map on Dec 2: a 6 by 6 sensor grid with readings spread across the mat, and a 32 by 32 SR-GAN output showing a clear seated body shape. Max pressure 94.28 N, total 450.50 N." loading="lazy">
+        <video class="fv" src="media/mat-live-test.mp4" muted loop playsinline preload="none" aria-label="8-second live test: a person sits down on the pressure mat on a chair while the pressure map updates on the laptop"></video>
+      </div>
+      <div class="fsw" role="group" aria-label="Show the pressure map before or after"><button type="button" data-f="0" aria-pressed="true">Before · Nov 23</button><button type="button" data-f="1" aria-pressed="false">After · Dec 2</button><button type="button" data-f="2" aria-pressed="false">Live test · 8 s</button></div>
+      <figcaption>Before and after: the SR-GAN output went from a blurry blob to a body shape. The live test shows someone sitting on the mat while the map updates on the laptop.</figcaption>
+    </div>
+  </div>
+  <footer class="pn">12</footer>
+</section>
+
+<section class="pg" id="pg-data" data-pn="13" data-chap="Work experience">
+  <header class="rh">Work experience</header>
+  <div class="in">
+    <p class="cat" style="--c:#2f6fdb">Job</p>
+    <h3>Data Analyst <span class="tag">My first job</span></h3>
+    <p class="org">Tennessee Reading Research Center · Sep 2026 – present</p>
+    <p class="intro">My first job, and my first time using R: I learned it here from zero.</p>
+    <ul class="pts">
+      <li><b>Reduced manual data processing</b> by automating filtering and report generation in R, producing <b>20+</b> Excel summary files.</li>
+      <li>Merged research data tables with <b>joins in R</b> to get them ready for analysis.</li>
+      <li>Identified patterns in education research data by building <b>ggplot2 visualizations</b>, including bar charts.</li>
+    </ul>
+    <h4 class="sub">How a task goes</h4>
+    <ol class="flow">
+      <li><b>Get a task</b><span>from my supervisor</span></li>
+      <li><b>Build it in R</b><span>joins, filters, ggplot2</span></li>
+      <li><b>Turn it in</b><span>to the completed folder</span></li>
+      <li><b>Get feedback</b><span>from my supervisor</span></li>
+    </ol>
+    <div class="chips2" aria-label="Tools on this job"><span>R</span><span>ggplot2</span><span>Excel</span><span>MySQL</span></div>
+  </div>
+  <footer class="pn">13</footer>
+</section>
+
+<section class="pg" id="pg-data2" data-pn="14" data-chap="Work experience">
+  <header class="rh">Data Analyst</header>
+  <div class="in">
+    <figure>
+      <img class="pic" src="media/tnrrc-desk.jpg" width="1200" height="800" alt="Name plates on a cubicle wall: Supul Baddegama, Data Processors, and a Student Staff plate from the University of Tennessee's Tennessee Reading Research Center" loading="lazy">
+      <figcaption>My name on the wall with the Data Processors team at the Tennessee Reading Research Center.</figcaption>
+    </figure>
+    <h4 class="sub" style="margin-top:22px">What I learned</h4>
+    <dl class="learn">
+      <div><dt>Soft skills</dt><dd>Settling into a real work environment, taking tasks from my supervisor and turning work in for feedback.</dd></div>
+      <div><dt>R, from zero</dt><dd>I hadn't used R before this job. Now I use it for joins, filtering, reports and ggplot2 charts.</dd></div>
+    </dl>
+  </div>
+  <footer class="pn">14</footer>
+</section>
+
+<section class="pg op" id="pg-s-proj" data-pn="15" data-chap="Projects">
+  <div class="in">
+    <p class="chn">Section</p>
+    <div>
+      <p class="yr">02</p>
+      <h2>Projects</h2>
+      <p class="osub">Things I built on my own</p>
+    </div>
+  </div>
+  <footer class="pn">15</footer>
+</section>
+
+<section class="pg" id="pg-s-proj2" data-pn="16" data-chap="Projects">
+  <header class="rh">Projects</header>
+  <div class="in">
+    <h3 class="ich">In this section</h3>
+    <ul class="ent">
+      <li><button type="button" data-go="pg-ros2" style="--c:#1b9aaa"><span><small>Project · Apr 2026</small><b>ROS2Grapher</b><i class="d">Draws a ROS 2 workspace's node graph straight from the source code. 50+ GitHub stars.</i></span><em>17</em></button></li>
+      <li><button type="button" data-go="pg-utksim" style="--c:#1b9aaa"><span><small>Project · Dec 2026</small><b>UT Knoxville Simulator</b><i class="d">A 1:1 3D model of the UT campus to walk or bike around in the browser.</i></span><em>19</em></button></li>
+      <li><button type="button" data-go="pg-audio" style="--c:#1b9aaa"><span><small>Project · Jun – Jul 2026</small><b>Valorant Sound Radar</b><i class="d">Shows where Valorant sounds come from, for deaf and hard-of-hearing players. 97.3% accuracy.</i></span><em>21</em></button></li>
+      <li><button type="button" data-go="pg-dataset" style="--c:#1b9aaa"><span><small>Project · 2026</small><b>Valorant audio dataset</b><i class="d">3,509 labeled clips across 23 sound classes, public on Kaggle.</i></span><em>23</em></button></li>
+          <li><button type="button" data-go="pg-colcon" style="--c:#1b9aaa"><span><small>Project · Mar 2026</small><b>colcon-ui</b><i class="d">A live web dashboard for ROS 2 builds that pulls out errors and rebuilds failed packages.</i></span><em>25</em></button></li>
+    </ul>
+  </div>
+  <footer class="pn">16</footer>
+</section>
+
+<section class="pg" id="pg-ros2" data-pn="17" data-chap="Projects">
+  <header class="rh">Projects</header>
+  <div class="in">
+    <p class="cat" style="--c:#1b9aaa">Project</p>
+    <h3>ROS2Grapher</h3>
+    <p class="org">Apr 2026 · open source, MIT license · Python</p>
+    <p class="intro">Tools like rqt_graph only work on a running ROS 2 system, so they can't help with a freshly cloned repo, a code review or CI. ROS2Grapher reads the Python and C++ source instead and draws how nodes, topics and services connect.</p>
+    <ul class="pts">
+      <li>Helped ROS 2 developers see how their nodes connect, earning <b>50+ GitHub stars and 8 forks</b>, with an <b>open-source tool</b> that maps node connections via AST parsing.</li>
+      <li>Cut Gemini API usage by <b>~72%</b> (varies by scan pattern) with <b>response caching</b>.</li>
+      <li>Built a <b>GitHub Action</b> that any ROS 2 repo can add to get its node topology posted on <b>every pull request</b>.</li>
+    </ul>
+    <h4 class="sub">How it works</h4>
+    <ol class="flow f2">
+      <li><b>Static analysis</b><span>Always runs. AST parsing and regex find nodes, publishers, subscribers and services, and flag topic names they can't pin down.</span></li>
+      <li><b>AI resolution</b><span>Optional. For those dynamic names, Gemini reads the file and suggests the topic with a high, medium or low confidence score.</span></li>
+    </ol>
+    <div class="lnk"><a class="btn" href="https://github.com/Supull/ros2grapher">GitHub</a></div>
+  </div>
+  <footer class="pn">17</footer>
+</section>
+
+<section class="pg" id="pg-ros22" data-pn="18" data-chap="Projects">
+  <header class="rh">ROS2Grapher</header>
+  <div class="in">
+    <figure><div class="flipset" data-auto="3800">
+      <div class="flip dark">
+        <img class="on" src="media/ros2grapher-overview.jpg" width="1770" height="960" alt="ROS2Grapher's full view of a demo workspace on a dark background: blue node dots, topic ovals and dashed boxes grouping nodes by package, with a stats panel reading 55 nodes, 6 topics, 1 service, 4 orphans and 10 packages, and a legend that includes AI-resolved links at high, medium and low confidence." loading="lazy">
+        <img src="media/ros2grapher-chatter.jpg" width="1708" height="1034" alt="Close-up of the /chatter topic in ROS2Grapher: about 20 talker and listener nodes from several demo packages connect to it, with AI-resolved links drawn in orange and dashed boxes grouping nodes by package." loading="lazy">
+      </div>
+      <div class="fsw" role="group" aria-label="ROS2Grapher view"><button type="button" data-f="0" aria-pressed="true">Whole graph</button><button type="button" data-f="1" aria-pressed="false">Zoom in</button><button type="button" class="zoom">View larger</button></div>
+    </div>
+      <figcaption>ROS2Grapher on a demo workspace with 55 nodes: the whole graph, then a close-up of one topic. Links in orange were resolved by AI.</figcaption></figure>
+    <h4 class="sub">Compared with the usual tools</h4>
+    <table class="cmp">
+      <thead><tr><td></td><th scope="col">ROS2Grapher</th><th scope="col">rqt_graph</th><th scope="col">ros_network_viz</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Works without ROS 2 running</th><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">yes</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td></tr>
+        <tr><th scope="row">Works on a cloned repo</th><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">yes</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td></tr>
+        <tr><th scope="row">Works in CI</th><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">yes</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td></tr>
+                <tr><th scope="row">No ROS 2 install needed</th><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">yes</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="pn">18</footer>
+</section>
+
+<section class="pg" id="pg-utksim" data-pn="19" data-chap="Projects">
+  <header class="rh">Projects</header>
+  <div class="in">
+    <p class="cat" style="--c:#1b9aaa">Project</p>
+    <h3>UT Knoxville Simulator</h3>
+    <p class="org">Dec 2026 · open source, MIT license · three.js, Python</p>
+    <p class="intro">Walk, run or bike around a 1:1 3D model of the UT Knoxville campus, from the Hill and Neyland Stadium to the Strip and World's Fair Park. It runs in the browser on any computer or phone, with nothing to install.</p>
+    <ul class="pts">
+      <li>Built a <b>3D campus of 837 buildings, 3,058 roads and paths and 18 tour stops</b> in <b>three.js</b>, playable on desktop or on phones with an on-screen joystick.</li>
+      <li>Wrote a <b>13-script Python data pipeline</b> (numpy, laspy, pyproj, Pillow) that merges <b>OpenStreetMap</b> data, <b>USGS LiDAR</b> for terrain, building heights, trees and light poles, <b>aerial photos</b> and <b>bus routes</b> into one campus file.</li>
+      <li>Added walking, running, a bike, a first-person view, a campus map and a photo mode.</li>
+    </ul>
+    <div class="lnk"><a class="btn" href="https://supull.github.io/utk-simulator/">Play it</a><a class="btn" href="https://github.com/Supull/utk-simulator">GitHub</a></div>
+  </div>
+  <footer class="pn">19</footer>
+</section>
+
+<section class="pg" id="pg-utksim2" data-pn="20" data-chap="Projects">
+  <header class="rh">UT Knoxville Simulator</header>
+  <div class="in">
+    <figure class="clip"><video class="inview" src="media/utk-simulator.mp4" poster="media/utk-simulator-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="15-second clip of the UT Knoxville Simulator title screen, with the 3D campus of brick buildings, trees and roads slowly circling behind the menu"></video><figcaption>The title screen, with the 3D campus circling behind it.</figcaption></figure>
+    <div class="stats g3"><div><b>837</b><span>buildings</span></div><div><b>3,058</b><span>roads and paths</span></div><div><b>18</b><span>tour stops</span></div></div>
+    <h4 class="sub">Built from open data</h4>
+    <dl class="cls course">
+      <div><dt>Map</dt><dd>OpenStreetMap buildings, roads and shops</dd></div>
+      <div><dt>Height</dt><dd>USGS 2016 LiDAR for terrain, building heights, trees and light poles</dd></div>
+      <div><dt>Ground</dt><dd>USDA aerial photos</dd></div>
+      <div><dt>Buses</dt><dd>Knoxville Area Transit routes and stops</dd></div>
+    </dl>
+    <p class="lim">An unofficial fan project, not affiliated with or endorsed by the University of Tennessee.</p>
+  </div>
+  <footer class="pn">20</footer>
+</section>
+
+<section class="pg" id="pg-audio" data-pn="21" data-chap="Projects">
+  <header class="rh">Projects</header>
+  <div class="in">
+    <p class="cat" style="--c:#1b9aaa">Project</p>
+    <h3>Valorant Sound Radar</h3>
+    <p class="org">Real-time directional audio visualizer · Jun – Jul 2026</p>
+    <p class="intro">Valorant shows no visual cue for footsteps, gunshots or jumps, which puts deaf and hard-of-hearing players at a real disadvantage. This turns the game's audio into a live display of where each sound came from.</p>
+    <ul class="pts">
+      <li>Reached <b>97.3% accuracy</b> on 5 sound classes by replacing FFT thresholds with a <b>small CNN</b> on mel spectrograms, trained on <b>1,120 clips</b> I recorded and labeled. It classifies a clip in about <b>2.74 ms</b>.</li>
+      <li>Shows direction at <b>60 fps</b>: left and right from the stereo balance, front and back from the game's 3D audio.</li>
+      <li><b>Safe with anti-cheat</b>: it runs on a separate laptop and never touches the game, its memory or the screen.</li>
+    </ul>
+    <h4 class="sub">Why a CNN</h4>
+    <p class="intro">Footsteps, jump landings and the Spectre's suppressed shot overlap in frequency and loudness. What sets them apart is their shape over time, which a CNN on mel spectrograms can learn and a single frequency snapshot can't.</p>
+    <div class="lnk"><a class="btn" href="https://github.com/Supull/valorant-vs-audio">GitHub</a></div>
+  </div>
+  <footer class="pn">21</footer>
+</section>
+
+<section class="pg" id="pg-audio2" data-pn="22" data-chap="Projects">
+  <header class="rh">Valorant Sound Radar</header>
+  <div class="in">
+    <figure class="clip"><video class="inview" src="media/audio-visualizer.mp4" poster="media/audio-visualizer-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: Valorant running on one laptop while SoundHUD, a Python app on a second laptop, lights up as game sounds play"></video><figcaption>The radar on the second laptop (right) reacting to Valorant sounds from the gaming laptop. Sound is off; turn it on in the controls.</figcaption></figure>
+    <h4 class="sub">How it works</h4>
+    <ol class="flow f3">
+      <li><b>Capture</b><span>Python grabs the game's audio on the gaming laptop, no microphone</span></li>
+      <li><b>Stream</b><span>sent over the local network (UDP) to a second laptop</span></li>
+      <li><b>Classify and draw</b><span>CNN on the latest half second, drawn at 60 fps</span></li>
+    </ol>
+    <p class="lim" style="margin-top:12px">Two display modes: a top-down radar with a rotating sweep, and a minimal HUD where glowing arcs flare in each sound's direction.</p>
+  </div>
+  <footer class="pn">22</footer>
+</section>
+
+<section class="pg" id="pg-dataset" data-pn="23" data-chap="Projects">
+  <header class="rh">Projects</header>
+  <div class="in">
+    <p class="cat" style="--c:#1b9aaa">Project</p>
+    <h3>Valorant audio dataset <a class="ext" href="https://www.kaggle.com/datasets/retroqd/valorant-audio-dataset" title="The dataset on Kaggle" aria-label="Valorant audio dataset on Kaggle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <p class="org">2026 · public on Kaggle under CC0</p>
+    <p class="intro">3,509 labeled half-second clips from live Valorant gameplay, across 23 sound classes. To my knowledge, it's the first public dataset of Valorant audio organized by weapon.</p>
+    <ul class="pts">
+      <li>Recorded every clip with <b>my own Python tool</b>: it keeps the last half second of game audio through <b>WASAPI loopback</b>, with no microphone, and saves a labeled clip when I press a key.</li>
+      <li>Published a <b>features table</b> for every clip (energy, frequency bands, spectral shape, attack and decay, left/right balance) and a notebook with <b>9 charts, ANOVA, a t-test and PCA</b>.</li>
+    </ul>
+    <h4 class="sub">Sound classes, by group</h4>
+    <dl class="cls">
+      <div><dt>Movement</dt><dd>footstep, jump</dd></div>
+      <div><dt>Other</dt><dd>silence, gunshot</dd></div>
+      <div><dt>Sidearms</dt><dd>classic, shorty, frenzy, ghost, sheriff</dd></div>
+      <div><dt>SMGs</dt><dd>stinger, spectre</dd></div>
+      <div><dt>Shotguns</dt><dd>bucky, judge</dd></div>
+      <div><dt>Rifles</dt><dd>bulldog, guardian, phantom, vandal, outlaw</dd></div>
+      <div><dt>Snipers</dt><dd>marshal, operator</dd></div>
+      <div><dt>Machine guns</dt><dd>ares, odin</dd></div>
+      <div><dt>Melee</dt><dd>knife</dd></div>
+    </dl>
+  </div>
+  <footer class="pn">23</footer>
+</section>
+
+<section class="pg" id="pg-dataset2" data-pn="24" data-chap="Projects">
+  <header class="rh">Valorant audio dataset</header>
+  <div class="in">
+    <figure>
+      <button class="sheet zoom" type="button" data-src="media/valorant-band-heatmap.png" data-alt="Frequency band heatmap for 14 Valorant sound classes across 5 bands." aria-label="Open the heatmap larger"><img src="media/valorant-band-heatmap.png" width="1100" height="599" alt="Heatmap of 14 sound classes, from classic and footstep to odin, outlaw and phantom, across 5 frequency bands. The second band holds the most energy for every class shown, from 0.45 for knife to 0.71 for jump." loading="lazy"></button>
+      <figcaption>From my analysis notebook (tap to enlarge): each sound's share of energy across 5 frequency bands, 14 of the 23 classes shown.</figcaption>
+    </figure>
+    <h4 class="sub">What the analysis shows</h4>
+    <ul class="pts">
+      <li>Every feature differs significantly across classes (ANOVA, p &lt; 0.001).</li>
+      <li>Footsteps, jumps and some suppressed weapons still overlap heavily, which is why simple frequency thresholds failed.</li>
+      <li><b>LMGs and shotguns</b> are the loudest; the <b>knife</b> is the quietest.</li>
+    </ul>
+    <div class="stats" style="margin-top:14px"><div><b>3,509</b><span>labeled clips</span></div><div><b>23</b><span>sound classes</span></div><div><b>60+</b><span>downloads on Kaggle</span></div></div>
+    <p class="lim">Limits: all clips come from the practice range, with one player, one machine and one audio setup.</p>
+  </div>
+  <footer class="pn">24</footer>
+</section>
+
+<section class="pg" id="pg-colcon" data-pn="25" data-chap="Projects">
+  <header class="rh">Projects</header>
+  <div class="in">
+    <p class="cat" style="--c:#1b9aaa">Project</p>
+    <h3>colcon-ui</h3>
+    <p class="org">Mar 2026 · open source, MIT license · Python, HTML</p>
+    <p class="intro">colcon build turns a ROS 2 workspace build into a wall of terminal text, and when a package fails you scroll through hundreds of lines to find out why. colcon-ui shows the build as a live web dashboard instead.</p>
+    <ul class="pts">
+      <li>Built a <b>live dashboard</b> that shows every package as building, done, failed or aborted, with progress bars and a color-coded log.</li>
+      <li>Surfaced <b>CMake and C++ compiler errors automatically</b> by parsing colcon's output line by line, so there's no scrolling to find them.</li>
+      <li>Added <b>one-click rebuilds</b> of only the failed packages, using <span class="nw">--packages-select</span>.</li>
+      <li>Kept every open tab <b>in sync over a websocket</b>, and brought back the last build after a page refresh.</li>
+    </ul>
+    <div class="lnk"><a class="btn" href="https://github.com/Supull/colcon-ui">GitHub</a></div>
+  </div>
+  <footer class="pn">25</footer>
+</section>
+
+<section class="pg" id="pg-colcon2" data-pn="26" data-chap="Projects">
+  <header class="rh">colcon-ui</header>
+  <div class="in">
+    <figure>
+      <button class="sheet zoom" type="button" data-src="media/colcon-ui-error.png" data-alt="colcon-ui after a failed build of a test workspace, with the C++ error from bad_cpp in a red box." aria-label="Open the screenshot larger"><img src="media/colcon-ui-error.png" width="1664" height="755" alt="colcon-ui for a test workspace called lunabot after a failed build. The package list shows bad_cpp failed and bad_python, broken_pkg and py_srvcli aborted. A red box shows the error from bad_cpp's main.cpp, an invalid conversion from const char* to int. Below it: built 0, failed 1, elapsed 2 s, and a log of each package's status." loading="lazy"></button>
+      <figcaption>A test workspace with broken packages (tap to enlarge): bad_cpp is marked failed, and its C++ error is pulled out of the log into its own box.</figcaption>
+    </figure>
+    <h4 class="sub">How it works</h4>
+    <ol class="flow">
+      <li><b>colcon build</b><span>runs as a subprocess</span></li>
+      <li><b>Python parser</b><span>turns lines like Starting and Failed into events</span></li>
+      <li><b>Websocket</b><span>Tornado streams the events live</span></li>
+      <li><b>Browser</b><span>plain HTML and JavaScript, no framework</span></li>
+    </ol>
+    <p class="lim">Tested on ROS 2 Humble with CMake dependency errors, C++ compiler errors and clean builds of several packages in parallel.</p>
+  </div>
+  <footer class="pn">26</footer>
+</section>
+
+<section class="pg op" id="pg-s-comp" data-pn="27" data-chap="Competitions">
+  <div class="in">
+    <p class="chn">Section</p>
+    <div>
+      <p class="yr">03</p>
+      <h2>Competitions</h2>
+      <p class="osub">Robotics competitions, hackathons and an app challenge, from high school to university</p>
+    </div>
+  </div>
+  <footer class="pn">27</footer>
+</section>
+
+<section class="pg" id="pg-s-comp2" data-pn="28" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <h3 class="ich">In this section</h3>
+    <ul class="ent">
+      <li><button type="button" data-go="pg-fg" style="--c:#e0531f"><span><small>Competition · 2024</small><b>FIRST Global Challenge</b><i class="d">Lead Programmer. 6th of 193 countries and a Gold Medal for engineering design.</i></span><em>29</em></button></li>
+      <li><button type="button" data-go="pg-luna" style="--c:#e0531f"><span><small>Team · Aug 2025 – present</small><b>NASA Lunabotics</b><i class="d">Control systems: a Docker setup for ROS 2 and a LiDAR SLAM pipeline. 14th of 47 teams.</i></span><em>31</em></button></li>
+      <li><button type="button" data-go="pg-voleats" style="--c:#e0531f"><span><small>Hackathon · Nov 2026</small><b>VolEats</b><i class="d">2nd place in Software Development at VolHacks, with a dining hall macro app.</i></span><em>35</em></button></li>
+      <li><button type="button" data-go="pg-ftc" style="--c:#e0531f"><span><small>Competition · 2023–24</small><b>FTC 2023</b><i class="d">Lead Programmer: autonomous and driver-controlled code. 8th of 60+ teams.</i></span><em>37</em></button></li>
+      <li><button type="button" data-go="pg-slrc" style="--c:#e0531f"><span><small>Competition · 2023</small><b>SLRC: line-following crane robot</b><i class="d">An Arduino crane robot that follows a line and picks up a box. 8th of 100+ teams.</i></span><em>39</em></button></li>
+      <li><button type="button" data-go="pg-cirkit" style="--c:#e0531f"><span><small>Competition · Feb 2026</small><b>Cirkit</b><i class="d">An AR circuit builder for iPad, entered in Apple's Swift Student Challenge.</i></span><em>41</em></button></li>
+    </ul>
+  </div>
+  <footer class="pn">28</footer>
+</section>
+
+<section class="pg" id="pg-fg" data-pn="29" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Competition</p>
+    <h3>FIRST Global Challenge <a class="ext" href="https://first.global/press-releases/2024-first-global-challenge-award-winners/" title="2024 award winners on first.global" aria-label="2024 FIRST Global Challenge award winners, on first.global"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <p class="org">Lead Programmer · 2024</p>
+    <div class="stats" style="margin-top:14px"><div><b>6th</b><span>of 193 countries</span></div><div><b>Gold Medal</b><span>Zhang Heng Award for Engineering Design</span></div></div>
+    <figure style="margin-top:18px">
+      <img class="pic" src="media/fg2024-team.jpg" width="1280" height="960" alt="Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens" loading="lazy">
+      <figcaption>Team Sri Lanka with our robot at the FIRST Global Challenge 2024 in Athens.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">29</footer>
+</section>
+
+<section class="pg" id="pg-fg2" data-pn="30" data-chap="Competitions">
+  <header class="rh">FIRST Global Challenge</header>
+  <div class="in">
+    <figure class="clip"><video class="inview" src="media/fg2024-lift-test.mp4" poster="media/fg2024-lift-test-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="35-second test: the robot opens its white side panels, four balls are loaded into it by hand, and it lifts them high and lets them go"></video><figcaption>Test run: the panels open, four balls go in, and the lift raises them.</figcaption></figure>
+    <figure class="clip" style="margin-top:14px"><video class="inview" src="media/fg2024-practice-40s.mp4" poster="media/fg2024-practice-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="40-second practice run: the team drives the robot, which carries balls to the wooden box and lifts them to the top"></video><figcaption>Practice run: driving balls to the box and lifting them to the top.</figcaption></figure>
+  </div>
+  <footer class="pn">30</footer>
+</section>
+
+<section class="pg" id="pg-luna" data-pn="31" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Team</p>
+    <h3>NASA Lunabotics</h3>
+    <p class="org">Control Systems Team Member · Student Space Technology Association · Aug 2025 – present</p>
+    <ul class="pts">
+      <li>Cut setup time from <b>~1 hour to ~2.5 minutes</b> by building a containerized ROS 2 development environment with Docker.</li>
+      <li>Reduced SLAM bringup time by <b>~95%</b> by automating launch configurations for 4 navigation components.</li>
+      <li>Improved rover mapping via a <b>ROS 2 LiDAR SLAM pipeline</b> (slam_toolbox, custom PointCloud2-to-LaserScan node).</li>
+      <li>Enabling behavior tree testing in simulation by developing a <b>Gazebo environment</b>, starting with a grid search pattern.</li>
+      <li>Placed <b>14th out of 47</b> qualifying teams at NASA's Lunabotics Competition.</li>
+    </ul>
+  </div>
+  <footer class="pn">31</footer>
+</section>
+
+<section class="pg" id="pg-luna2" data-pn="32" data-chap="Competitions">
+  <header class="rh">NASA Lunabotics</header>
+  <div class="in vcenter">
+    <figure>
+      <img class="pic sqfit" src="media/lunabotics-rover.jpg" width="1400" height="1400" alt="The team's tracked lunar rover in a sand pit on campus, with sand in its steel hopper and a brick university building behind it" loading="lazy">
+      <figcaption style="text-align:center">Our Lunabotics rover in the sand pit, with sand in its hopper.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">32</footer>
+</section>
+
+<section class="pg" id="pg-luna3" data-pn="33" data-chap="Competitions">
+  <header class="rh">NASA Lunabotics · LiDAR</header>
+  <div class="in vcenter">
+    <figure>
+        <img class="pic" src="media/lunabotics-lidar-desk.jpg" width="1206" height="670" alt="A laptop showing a 3D LiDAR point cloud in RViz, with the LiDAR sensor on the desk beside it" loading="lazy">
+        <figcaption>The LiDAR on the desk (left) and its 3D point cloud in RViz.</figcaption>
+      </figure>
+  </div>
+  <footer class="pn">33</footer>
+</section>
+
+<section class="pg" id="pg-luna4" data-pn="34" data-chap="Competitions">
+  <header class="rh">NASA Lunabotics · LiDAR</header>
+  <div class="in vcenter">
+    <figure class="clip pt"><video class="inview" src="media/lunabotics-lidar-full.mp4" poster="media/lunabotics-lidar-full-poster.jpg" width="480" height="854" muted loop playsinline controls preload="metadata" aria-label="6-second phone video of a laptop screen: LiDAR scan points updating live in RViz"></video>
+      <figcaption style="text-align:center">The scan updating live in RViz, which the rover's mapping builds on.</figcaption></figure>
+  </div>
+  <footer class="pn">34</footer>
+</section>
+
+<section class="pg" id="pg-voleats" data-pn="35" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Hackathon</p>
+    <h3>VolEats <a class="ext" href="https://github.com/pgovindu08/vol-eats" title="VolEats on GitHub" aria-label="VolEats on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <p class="org">VolHacks · Nov 2026</p>
+    <p class="intro">A mobile-first web app that helps UT students hit their calorie and macro targets with what the dining halls are serving that day.</p>
+    <ul class="pts">
+      <li>Co-led a team to <b>2nd place in Software Development</b> at VolHacks.</li>
+      <li>Built a <b>web scraper for 600+ foods</b> that pulls each day's menus from the Rocky Top and Stokely dining halls, with nutrition, allergens and vegan or vegetarian flags.</li>
+      <li>Connected the menus to the app with <b>Next.js API routes</b>, and set up a <b>GitHub Action</b> that re-scrapes them every 2 hours.</li>
+      <li>Wrote the <b>macro-fitting plate builder</b>: a greedy search that picks dishes and serving sizes to fit what's left of a student's calories and macros for the day.</li>
+    </ul>
+    <div class="chips2" aria-label="Tools on this project"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>GitHub Actions</span></div>
+    <div class="stats g3" style="margin-top:20px"><div><b>2nd</b><span>place in Software Development at VolHacks</span></div><div><b>600+</b><span>foods in the scraped menus</span></div><div><b>2</b><span>dining halls: Rocky Top and Stokely</span></div></div>
+  </div>
+  <footer class="pn">35</footer>
+</section>
+
+<section class="pg" id="pg-voleats2" data-pn="36" data-chap="Competitions">
+  <header class="rh">VolEats</header>
+  <div class="in">
+    <figure class="fig66">
+      <button class="sheet zoom" type="button" data-src="media/voleats-today-centered.png" data-alt="VolEats Today screen with calories and macros left for the day." aria-label="Open the screenshot larger"><img src="media/voleats-today-centered.png" width="1008" height="1000" alt="VolEats Today screen in dark mode for Friday, December 18. A ring shows 2,180 calories left of 2,180, with protein 0 of 112 g, carbs 0 of 296 g and fat 0 of 61 g, and a button that reads: Not sure what to eat? See picks near you." loading="lazy"></button>
+      <figcaption>The Today screen: calories and macros left for the day, and a shortcut to meal picks.</figcaption>
+    </figure>
+    <h4 class="sub">From dining hall to plate</h4>
+    <ol class="flow">
+      <li><b>Scrape</b><span>UT's dining pages carry each day's menu as JSON inside the HTML</span></li>
+      <li><b>Refresh</b><span>a GitHub Action reruns the scraper every 2 hours</span></li>
+      <li><b>Serve</b><span>Next.js API routes hand the menus to the app</span></li>
+      <li><b>Fit</b><span>high-protein, balanced and lighter plates for the day's macros</span></li>
+    </ol>
+    <p class="lim">Each plate takes at most one item per station, with servings from 0.5 to 2. Going over on calories counts double, so plates stay within budget.</p>
+  </div>
+  <footer class="pn">36</footer>
+</section>
+
+<section class="pg" id="pg-ftc" data-pn="37" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Competition</p>
+    <h3>FTC 2023 <a class="ext" href="https://ftcscout.org/teams/24868?season=2023" title="Team 24868 on FTCScout" aria-label="Team 24868, 2023 season, on FTCScout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <p class="org">Lead Programmer · 2023–24 season</p>
+    <ul class="pts">
+      <li>Wrote the robot's <b>autonomous and tele-operated code</b>.</li>
+      <li>Placed <b>8th of 60+ teams</b>.</li>
+      <li>Competed at the <b>South Asian Regionals in Goa, India</b>, reported by Education Times as the <b>first team from Sri Lanka</b> in the FIRST Tech Challenge.</li>
+    </ul>
+    <figure class="fig70" style="margin-top:16px">
+      <button class="sheet zoom" type="button" data-src="media/ftc-education-times.jpg" data-alt="Education Times article about the Elizabeth Moir School team going to Goa for the FIRST Tech Challenge." aria-label="Open the article photo larger"><img src="media/ftc-education-times.jpg" width="899" height="889" alt="Photo of an Education Times web page headlined Elizabeth Moir Team School Flies to Goa for FIRST Tech Challenge 2024, with a photo of three team members in blue Moir Robotics jerseys." loading="lazy"></button>
+      <figcaption>Our Elizabeth Moir School team in Education Times before the trip to Goa (tap to enlarge).</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">37</footer>
+</section>
+
+<section class="pg" id="pg-ftc2" data-pn="38" data-chap="Competitions">
+  <header class="rh">FTC 2023</header>
+  <div class="in vcenter">
+    <figure>
+      <img class="pic" src="media/ftc2023-robot.jpg" width="1400" height="1050" alt="The FTC robot, built from slotted aluminum channels with a pair of angled arms and roller wheels, on a white workbench with screwdrivers and markers around it" loading="lazy">
+      <figcaption>Our FTC robot on the workbench.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">38</footer>
+</section>
+
+<section class="pg" id="pg-slrc" data-pn="39" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Competition</p>
+    <h3>SLRC: line-following crane robot</h3>
+    <p class="org">Hackathon · 2023</p>
+    <ul class="pts">
+      <li>Programmed an <b>Arduino crane robot</b> that follows a line and picks up a box using ultrasonic sensors.</li>
+      <li>Designed it in <b>Fusion 360</b> and handled the wiring and soldering.</li>
+      <li>Placed <b>8th out of 100+ teams</b>.</li>
+    </ul>
+  </div>
+  <footer class="pn">39</footer>
+</section>
+
+<section class="pg" id="pg-slrc2" data-pn="40" data-chap="Competitions">
+  <header class="rh">SLRC</header>
+  <div class="in vcenter">
+    <figure class="clip">
+      <video class="inview sq sqfit" src="media/slrc-run.mp4" poster="media/slrc-run-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the Arduino robot follows a white line around a black mat, then picks up a small box with its crane"></video>
+      <figcaption>A full run in 22 seconds: the robot follows the line around the mat, then lifts the box with its crane.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">40</footer>
+</section>
+
+<section class="pg" id="pg-cirkit" data-pn="41" data-chap="Competitions">
+  <header class="rh">Competitions</header>
+  <div class="in">
+    <p class="cat" style="--c:#e0531f">Competition</p>
+    <h3>Cirkit <a class="ext" href="https://github.com/Supull/Cirkit" title="Cirkit on GitHub" aria-label="Cirkit on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+    <p class="org">Entry to Apple's Swift Student Challenge 2026 · iPad app</p>
+    <p class="intro">An iPad app for learning electronics in augmented reality: you place circuit parts on a real surface, wire them together and program a microcontroller with drag-and-drop blocks.</p>
+    <ul class="pts">
+      <li>Built an <b>AR circuit builder</b> with <b>ARKit and RealityKit</b>: batteries, bulbs, switches, wires, sensors and a microcontroller connect on their own when their ports come within <b>2 cm</b>.</li>
+      <li>Checked each circuit in real time with a <b>breadth-first search</b> from the battery to the microcontroller, so parts glow only when the path is complete.</li>
+      <li>Designed a <b>drag-and-drop block language</b> with port control, waits, loops, IF/ELSE and light and distance sensor blocks that run live on the circuit.</li>
+      <li>Wrote a <b>17-step tutorial</b>, two preset projects and a freeplay mode.</li>
+    </ul>
+    <div class="chips2" aria-label="Tools on this project"><span>Swift</span><span>SwiftUI</span><span>ARKit</span><span>RealityKit</span></div>
+  </div>
+  <footer class="pn">41</footer>
+</section>
+
+<section class="pg" id="pg-cirkit2" data-pn="42" data-chap="Competitions">
+  <header class="rh">Cirkit</header>
+  <div class="in">
+    <figure class="fig84">
+      <button class="sheet zoom" type="button" data-src="media/cirkit-light-sensor.jpg" data-alt="Cirkit's light sensor project on iPad, with the light level reading 1036 lux." aria-label="Open the screenshot larger"><img src="media/cirkit-light-sensor.jpg" width="1400" height="965" alt="Cirkit on iPad: a virtual table on a carpet with a microcontroller wired to two bulbs, a light sensor and a battery pack. A panel reads Light level 1036 lux, and the tutorial says to switch off the lights in the room and watch the bulbs light up." loading="lazy"></button>
+      <figcaption>A light sensor that turns the bulbs on in the dark.</figcaption>
+    </figure>
+    <figure class="clip" style="margin-top:14px"><video class="inview" src="media/cirkit-demo.mp4" poster="media/cirkit-demo-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="92-second screen recording of Cirkit on iPad: the tutorial puts a virtual table on the floor, wires a battery, a microcontroller and bulbs, and runs a traffic light program on the bulbs"></video><figcaption>Building a circuit, then running a traffic light program on it.</figcaption></figure>
+  </div>
+  <footer class="pn">42</footer>
+</section>
+
+<section class="pg op" id="pg-s-hob" data-pn="43" data-chap="Hobbies">
+  <div class="in">
+    <p class="chn">Section</p>
+    <div>
+      <p class="yr">04</p>
+      <h2>Hobbies</h2>
+      <p class="osub">What I do away from robots and code</p>
+    </div>
+  </div>
+  <footer class="pn">43</footer>
+</section>
+
+<section class="pg" id="pg-s-hob2" data-pn="44" data-chap="Hobbies">
+  <header class="rh">Hobbies</header>
+  <div class="in">
+    <h3 class="ich">In this section</h3>
+    <ul class="ent">
+      <li><button type="button" data-go="pg-gaming" style="--c:#7a5af8"><span><small>Hobby</small><b>Gaming</b><i class="d">Valorant, Fortnite and RISK, with peak ranks of Diamond, Unreal and Expert.</i></span><em>45</em></button></li>
+      <li><button type="button" data-go="pg-art" style="--c:#7a5af8"><span><small>Hobby</small><b>Art</b><i class="d">Pencil and colored pencil drawings, mostly anime-style characters and portraits.</i></span><em>47</em></button></li>
+      <li><button type="button" data-go="pg-anime" style="--c:#7a5af8"><span><small>Hobby</small><b>Anime</b><i class="d">Around 500 shows watched. Favorite: That Time I Got Reincarnated as a Slime.</i></span><em>49</em></button></li>
+      <li><button type="button" data-go="pg-walk" style="--c:#7a5af8"><span><small>Hobby</small><b>Walking with music</b><i class="d">Long walks with my headphones on.</i></span><em>51</em></button></li>
+    </ul>
+  </div>
+  <footer class="pn">44</footer>
+</section>
+
+<section class="pg" id="pg-gaming" data-pn="45" data-chap="Hobbies">
+  <header class="rh">Hobbies</header>
+  <div class="in">
+    <p class="cat" style="--c:#7a5af8">Hobby</p>
+    <h3>Gaming</h3>
+    <p class="org">Shooters, battle royale and strategy</p>
+    <p class="intro">My main games, with the highest rank I've reached in each.</p>
+    <div class="ranks">
+      <div class="rk" style="--g:#e5484d"><small>Valorant</small><b>Diamond</b><span><i class="pips" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b></i>peak rank, 6th of 9</span></div>
+      <div class="rk" style="--g:#7a5af8"><small>Fortnite</small><b>Unreal</b><span><i class="pips" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></i>peak rank, the top of the ladder</span></div>
+      <div class="rk" style="--g:#c8920a"><small>RISK: Global Domination</small><b>Expert</b><span><i class="pips" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></i>peak rank, 4th of 6</span></div>
+    </div>
+    <h4 class="sub">Where it shows up in my work</h4>
+    <p style="margin:0 0 4px">Valorant is behind two of my projects.</p>
+    <div class="lnk"><button class="btn" type="button" data-go="pg-audio">Valorant Sound Radar</button><button class="btn" type="button" data-go="pg-dataset">Valorant audio dataset</button></div>
+  </div>
+  <footer class="pn">45</footer>
+</section>
+
+<section class="pg" id="pg-gaming2" data-pn="46" data-chap="Hobbies">
+  <header class="rh">Gaming</header>
+  <div class="in vcenter">
+    <h4 class="sub" style="margin-top:0">Where my peak ranks sit</h4>
+    <div class="ladder" style="--g:#e5484d"><p>Valorant</p><ol aria-label="Valorant ranks from lowest to highest. My peak is Diamond."><li class="r">Iron</li><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="me">Diamond</li><li>Ascendant</li><li>Immortal</li><li>Radiant</li></ol></div>
+    <div class="ladder" style="--g:#7a5af8"><p>Fortnite</p><ol aria-label="Fortnite ranks from lowest to highest. My peak is Unreal."><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="r">Diamond</li><li class="r">Elite</li><li class="r">Champion</li><li class="me">Unreal</li></ol></div>
+    <div class="ladder" style="--g:#c8920a"><p>RISK: Global Domination</p><ol aria-label="RISK: Global Domination ranks from lowest to highest. My peak is Expert."><li class="r">Novice</li><li class="r">Beginner</li><li class="r">Intermediate</li><li class="me">Expert</li><li>Master</li><li>Grand Master</li></ol></div>
+    <p class="lim">Each row runs from the lowest rank to the highest. My peak is filled in.</p>
+  </div>
+  <footer class="pn">46</footer>
+</section>
+
+<section class="pg" id="pg-art" data-pn="47" data-chap="Hobbies">
+  <header class="rh">Hobbies</header>
+  <div class="in">
+    <p class="cat" style="--c:#7a5af8">Hobby</p>
+    <h3>Art</h3>
+    <p class="org">Pencil and colored pencil</p>
+    <p class="intro">I draw anime-style characters and portraits, mostly in pencil in my sketchbook. Tap any drawing to see it larger.</p>
+    <figure class="artfeat">
+      <button class="sheet zoom" type="button" data-src="media/art-color.jpg" data-alt="Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar." aria-label="Open the colored pencil drawing larger"><img src="media/art-color.jpg" width="1077" height="1500" alt="Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar." loading="lazy"></button>
+      <figcaption style="text-align:center">Colored pencil in my sketchbook.</figcaption>
+    </figure>
+  </div>
+  <footer class="pn">47</footer>
+</section>
+
+<section class="pg" id="pg-art2" data-pn="48" data-chap="Hobbies">
+  <header class="rh">Art</header>
+  <div class="in">
+    <div class="artgrid">
+      <button class="sheet zoom" type="button" data-src="media/art-gun.jpg" data-alt="Pencil drawing of an anime-style young man with messy hair, grinning and pointing a revolver straight at the viewer, on lined notebook paper." aria-label="Open the pencil drawing of a young man with a revolver larger"><img src="media/art-gun.jpg" width="1100" height="1500" alt="Pencil drawing of an anime-style young man with messy hair, grinning and pointing a revolver straight at the viewer, on lined notebook paper." loading="lazy"></button>
+      <button class="sheet zoom" type="button" data-src="media/art-scene.jpg" data-alt="Pencil drawing of a boy in a long dark coat sitting on a stool, with a huge figure looming behind him in a wrecked building." aria-label="Open the pencil drawing of a boy on a stool larger"><img src="media/art-scene.jpg" width="1033" height="1500" alt="Pencil drawing of a boy in a long dark coat sitting on a stool, with a huge figure looming behind him in a wrecked building." loading="lazy"></button>
+      <button class="sheet zoom" type="button" data-src="media/art-portrait.jpg" data-alt="Pencil portrait of a young woman with long dark hair falling over one eye." aria-label="Open the pencil portrait larger"><img src="media/art-portrait.jpg" width="960" height="1280" alt="Pencil portrait of a young woman with long dark hair falling over one eye." loading="lazy"></button>
+      <button class="sheet zoom" type="button" data-src="media/art-back.jpg" data-alt="Pencil drawing of a woman seen from behind, with flowers in her hair bun and a draped top." aria-label="Open the pencil drawing of a woman from behind larger"><img src="media/art-back.jpg" width="960" height="1280" alt="Pencil drawing of a woman seen from behind, with flowers in her hair bun and a draped top." loading="lazy"></button>
+    </div>
+  </div>
+  <footer class="pn">48</footer>
+</section>
+
+<section class="pg" id="pg-anime" data-pn="49" data-chap="Hobbies">
+  <header class="rh">Hobbies</header>
+  <div class="in">
+    <p class="cat" style="--c:#7a5af8">Hobby</p>
+    <h3>Anime</h3>
+    <p class="org">Around 500 shows watched</p>
+    <p class="intro">My favorite kind of story is isekai, where someone ends up in another world and has to start over.</p>
+    <div class="stats" style="margin-top:18px"><div><b>~500</b><span>anime watched</span></div></div>
+    <h4 class="sub">Favorite genres</h4>
+    <div class="chips2 nx"><span>Isekai</span><span>Adventure</span><span>Romance</span><span>Fantasy</span></div>
+  </div>
+  <footer class="pn">49</footer>
+</section>
+
+<section class="pg" id="pg-anime2" data-pn="50" data-chap="Hobbies">
+  <header class="rh">Anime</header>
+  <div class="in vcenter">
+    <div class="fav">
+      <p class="fk">My favorite</p>
+      <p class="ft">That Time I Got Reincarnated as a Slime</p>
+      <p class="fs">Tensura, for short</p>
+      <p class="fd">An isekai about a man who is reborn in a fantasy world as a slime and slowly builds a nation of monsters around him.</p>
+    </div>
+  </div>
+  <footer class="pn">50</footer>
+</section>
+
+<section class="pg" id="pg-walk" data-pn="51" data-chap="Hobbies">
+  <header class="rh">Hobbies</header>
+  <div class="in">
+    <p class="cat" style="--c:#7a5af8">Hobby</p>
+    <h3>Walking with music</h3>
+    <p class="intro" style="margin-top:12px">Long walks with my headphones on and songs playing.</p>
+    <svg class="walkart" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+      <path d="M108 122a52 52 0 0 1 104 0" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+      <rect x="94" y="114" width="26" height="46" rx="11" fill="#141414"/><rect x="200" y="114" width="26" height="46" rx="11" fill="#141414"/>
+      <rect x="100" y="122" width="8" height="30" rx="4" fill="#f2a900"/><rect x="212" y="122" width="8" height="30" rx="4" fill="#f2a900"/>
+      <g fill="#141414"><circle cx="52" cy="128" r="9"/><rect x="57" y="90" width="4" height="38" rx="2"/><path d="M61 90c10 4 16 10 14 22-4-8-8-11-14-12z"/></g>
+      <g fill="#141414"><circle cx="258" cy="104" r="8"/><circle cx="288" cy="96" r="8"/><rect x="262" y="68" width="4" height="36" rx="2"/><rect x="292" y="60" width="4" height="36" rx="2"/><path d="M262 68l34-8v8l-34 8z"/></g>
+      <path d="M14 272C70 236 108 292 164 258S258 214 308 236" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 16"/>
+    </svg>
+  </div>
+  <footer class="pn">51</footer>
+</section>
+
+<section class="pg" id="pg-end" data-pn="52" data-chap="Hobbies">
+  <header class="rh">The end</header>
+  <div class="in vcenter">
+    <h2 class="big2">Thanks for reading</h2>
+    <p style="color:var(--mute);margin:12px 0 18px;font-size:16px;line-height:1.5">Want to talk about research, robots or anything in this book? I'd love to hear from you.</p>
+    <p class="mail"><a href="mailto:supulbaddegama@gmail.com">supulbaddegama@gmail.com</a></p>
+    <div class="cta" style="margin-top:14px">
+      <a class="btn" href="https://linkedin.com/in/supulbaddegama">LinkedIn</a>
+      <a class="btn" href="https://github.com/Supull">GitHub</a>
+      <button class="btn" type="button" data-go="pg-cover">Back to the cover</button>
+    </div>
+  </div>
+  <footer class="pn">52</footer>
+</section>
+
+<section class="pg cover back" id="pg-back" aria-label="Back cover">
+  <div class="cv">
+    <h2>That's the story so far.</h2>
+    <p>Supul Baddegama · supulbaddegama@gmail.com</p>
+    <p style="font-size:14px">© 2026 · Knoxville, Tennessee</p>
+    <button class="btn ink" type="button" data-go="pg-cover" style="margin-top:12px">Back to the cover</button>
+  </div>
+  <i class="strap" aria-hidden="true"></i>
+</section>
+
+</div>
+
+<div class="ctrl" aria-label="Page controls">
+  <button class="btn" type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl">Back</span></button>
+  <p id="where" aria-live="polite">Front cover</p>
+  <button class="btn" type="button" id="next" aria-label="Next page"><span class="tl">Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<style>
+#lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}#lb::backdrop{background:rgba(8,8,8,.86)}
+#lbImg{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto;border-radius:10px;background:#fff}
+#lbX{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;cursor:pointer;display:grid;place-items:center}#lbX svg{width:16px;height:16px}
+</style>
+<dialog id="lb" aria-label="Larger image"><img id="lbImg" alt=""><button type="button" id="lbX" aria-label="Close the larger image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></dialog>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const safe=(n,f)=>{try{f()}catch(e){console.error(n,e)}};
+const ease=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2;
+const root=document.documentElement;
+
+/* photo boxes: the photo shows first; the clip plays only on request, and stops when its page is turned away */
+safe('clips',()=>{for(const box of $$('.tvbox')){const v=$('video',box),b=$('.play',box);if(!v||!b)continue;const lab=$('span',b),off=lab.textContent;
+  const set=on=>{box.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));lab.textContent=on?'Back to the photo':off;if(on){v.currentTime=0;v.play().catch(()=>{})}else v.pause()};
+  b.addEventListener('click',e=>{e.stopPropagation();set(!box.classList.contains('on'))});
+  box.closest('.pg')?.addEventListener('pagevis',e=>{if(!e.detail&&box.classList.contains('on'))set(false)})}});
+
+/* media slots: click or drop a file to preview it (only on this screen, not saved) */
+safe('slots',()=>{for(const b of $$('.slot')){const ph=$('.ph',b);if(!ph)continue;const inp=document.createElement('input');inp.type='file';inp.accept='image/*,video/*';inp.hidden=true;b.append(inp);
+  const show=f=>{if(!f)return;const u=URL.createObjectURL(f);let m;if(f.type.startsWith('video')){m=document.createElement('video');Object.assign(m,{src:u,autoplay:true,muted:true,loop:true,playsInline:true,controls:true})}else{m=document.createElement('img');m.src=u;m.alt=$('b',ph).textContent}m.className='m';$('.m',b)?.remove();b.prepend(m);b.classList.add('has')};
+  ph.addEventListener('click',()=>inp.click());inp.addEventListener('change',()=>show(inp.files[0]));
+  b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('over')});b.addEventListener('dragleave',()=>b.classList.remove('over'));
+  b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('over');show(e.dataTransfer.files[0])})}});
+
+/* image pairs (SR-GAN before/after, ROS2Grapher views): switch by themselves while their page is open, until someone picks one */
+safe('flip',()=>{for(const set of $$('.flipset')){const imgs=$$('.flip img, .flip video',set),bs=$$('.fsw [data-f]',set);if(imgs.length<2)continue;const ms=+set.dataset.auto||0;let i=0,auto=!RM.matches&&ms>0,tm=0;
+  const fl=$('.flip',set),fit=set.classList.contains('fitar');const show=n=>{i=n;if(fit){const im=imgs[n],w=im.getAttribute('width'),h=im.getAttribute('height');if(w&&h)fl.style.aspectRatio=w+'/'+h}imgs.forEach((im,k)=>{im.classList.toggle('on',k===n);if(im.tagName==='VIDEO'){if(k===n){im.currentTime=0;im.play().catch(()=>{})}else im.pause()}});bs.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)))};
+  const halt=()=>{auto=false;clearInterval(tm)};
+  bs.forEach((b,k)=>b.addEventListener('click',()=>{halt();show(k)}));$$('.zoom',set).forEach(z=>z.addEventListener('click',halt));
+  if(fit)show(0);set.closest('.pg')?.addEventListener('pagevis',e=>{clearInterval(tm);if(!e.detail&&i>1)show(0);if(e.detail&&auto)tm=setInterval(()=>show(1-i),ms)})}});
+
+/* larger view for screenshots and the chart */
+safe('lightbox',()=>{const d=$('#lb'),im=$('#lbImg');if(!d||!im)return;
+  const open=(src,alt)=>{im.src=src;im.alt=alt||'';if(d.showModal)d.showModal();else d.setAttribute('open','')};
+  const close=()=>{if(d.close)d.close();else d.removeAttribute('open')};
+  $('#lbX').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});
+  document.addEventListener('click',e=>{const b=e.target.closest('.zoom');if(!b)return;const set=b.closest('.flipset'),img=set?$('.flip img.on',set):null;open(img?img.getAttribute('src'):b.dataset.src,img?img.alt:b.dataset.alt)})});
+
+/* the book: pages are leaves that turn around the spine; two pages side by side on wide screens, one at a time on narrow ones */
+safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.cast',book),faces=$$('#pages > .pg');if(!desk||!book||!lv||!faces.length)return;
+  root.classList.add('ready');
+  const W=600,H=800,TOT=52;
+  let mode='',leaves=[],ang=[],cur=0,k=1,raf=0,busyTill=0,lastTop=-1;const anims=new Map();
+  const idx=id=>faces.findIndex(f=>f.id===id);
+  const stateOf=fi=>mode==='spread'?Math.ceil(fi/2):fi;
+  const maxS=()=>mode==='spread'?leaves.length:leaves.length-1;
+  const shown=s=>(mode==='spread'?[2*s-1,2*s]:[s]).filter(i=>i>=0&&i<faces.length);
+  const deco=f=>{const s=document.createElement('i');s.className='sh';const g=document.createElement('i');g.className='gut';f.append(g,s);return f};
+
+  const build=m=>{const keep=leaves.length?shown(cur)[0]:0;mode=m;
+    root.classList.toggle('spread',m==='spread');root.classList.toggle('single',m==='single');
+    lv.textContent='';leaves=[];ang=[];anims.clear();
+    const n=m==='spread'?Math.ceil(faces.length/2):faces.length;
+    for(let i=0;i<n;i++){const L=document.createElement('div');L.className='leaf';
+      const fr=document.createElement('div');fr.className='face fr';const bk=document.createElement('div');bk.className='face bk';
+      const a=m==='spread'?faces[2*i]:faces[i],b=m==='spread'?faces[2*i+1]:null;
+      if(a)fr.append(a);if(b)bk.append(b);else bk.classList.add('blank');
+      L.append(deco(fr),deco(bk));lv.append(L);leaves.push(L);ang.push(0)}
+    cur=clamp(stateOf(keep),0,maxS());for(let i=0;i<n;i++)ang[i]=i<cur?-180:0;
+    fit();render();settle()};
+
+  const fit=()=>{const r=desk.getBoundingClientRect();
+    if(mode==='spread'){k=Math.min((r.width-270)/(2*W),(r.height-40)/H,1.25);book.style.width=2*W+'px';book.style.height=H+'px';book.style.margin=`${-H/2}px 0 0 ${-W}px`}
+    else{const w=Math.min(r.width-44,620),h=r.height-22;k=1;book.style.width=w+'px';book.style.height=h+'px';book.style.margin=`${-h/2}px 0 0 ${-w/2}px`}
+    place()};
+  const place=()=>{const end=mode==='spread'&&cur===leaves.length,start=mode==='spread'&&cur===0;
+    book.classList.toggle('closed0',start);book.classList.toggle('closed1',end);
+    const shift=start?-W/2:end?W/2:0;book.style.transform=`translateX(${(shift*k).toFixed(1)}px) scale(${k.toFixed(4)})`;
+    const n=leaves.length,turned=cur,left=n-cur;book.style.setProperty('--tl',Math.min(9,turned*.7).toFixed(1)+'px');book.style.setProperty('--tr',Math.min(9,left*.7).toFixed(1)+'px')};
+
+  /* draw every leaf at its current angle, with light and shadow that follow the turn */
+  const render=()=>{if(mode==='spread'){book.style.setProperty('--o0',clamp((-ang[0]-90)/90,0,1).toFixed(3));book.style.setProperty('--o1',clamp(1+ang[ang.length-1]/90,0,1).toFixed(3))}else{book.style.setProperty('--o0','0');book.style.setProperty('--o1','1')}
+    const ks=[...anims.keys()],lo=Math.min(cur-1,...ks)-1,hi=Math.max(cur,...ks)+1;let lead=-1,leadT=-1;
+    leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i>=lo&&i<=hi;L.style.visibility=on?'visible':'hidden';if(!on)return;
+      L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i;
+      const s=Math.sin(u*Math.PI),[fr,bk]=L.children;fr.lastChild.style.opacity=(.42*s).toFixed(3);bk.lastChild.style.opacity=(.42*s).toFixed(3);
+      const an=anims.get(i);if(an&&an.t0>leadT&&u>0&&u<1){lead=i;leadT=an.t0}});
+    if(lead<0||mode!=='spread'&&ang[lead]<-90){cast.style.opacity=0;return}
+    const a=ang[lead],u=-a/180,c=Math.cos(a*Math.PI/180),bw=book.clientWidth,spine=mode==='spread'?bw/2:0,pw=mode==='spread'?bw/2:bw,s=Math.sin(u*Math.PI);
+    if(u<.5){const x=spine+pw*c,w=Math.min(pw-pw*c,170);cast.style.left=x+'px';cast.style.width=Math.max(0,w)+'px';cast.style.background='linear-gradient(90deg,rgba(0,0,0,.34),transparent)'}
+    else{const x=spine+pw*c,w=Math.min(x,170);cast.style.left=(x-w)+'px';cast.style.width=Math.max(0,w)+'px';cast.style.background='linear-gradient(270deg,rgba(0,0,0,.34),transparent)'}
+    cast.style.opacity=(s*.9).toFixed(3)};
+
+  const tick=now=>{raf=0;for(const [i,a] of anims){if(now<a.t0)continue;const p=a.d?clamp((now-a.t0)/a.d,0,1):1;ang[i]=a.from+(a.to-a.from)*ease(p);if(p>=1)anims.delete(i)}
+    render();if(anims.size)raf=requestAnimationFrame(tick);else settle()};
+  const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+
+  /* after a turn: only the open pages can be used; clips on hidden pages stop */
+  const where=$('#where'),prev=$('#prev'),next=$('#next'),tabs=$$('.tabs [data-go], .chips [data-go]');
+  const settle=()=>{const vis=new Set(shown(cur));
+    faces.forEach((f,i)=>{const v=vis.has(i);if(f.inert===v){f.inert=!v;f.dispatchEvent(new CustomEvent('pagevis',{detail:v}))}
+      if(v)for(const vd of $$('video.inview',f)){if(!RM.matches)vd.play().catch(()=>{})}else for(const vd of $$('video',f))vd.pause()});
+    leaves.forEach((L,i)=>{const on=mode==='spread'?i===cur||i===cur-1:i===cur;L.style.visibility=on?'visible':'hidden'});cast.style.opacity=0};
+  const label=()=>{const v=shown(cur);if(v.length===1&&faces[v[0]].classList.contains('cover'))return v[0]===0?'Front cover':'Back cover';
+    const ns=v.map(i=>faces[i].dataset.pn).filter(Boolean),ch=[...new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean))].join(' · ');
+    return(ns.length>1?`Pages ${ns[0]}–${ns[1]}`:`Page ${ns[0]}`)+` of ${TOT}`+(ch?` · ${ch}`:'')};
+  const ui=()=>{where.textContent=label();prev.disabled=cur<=0;next.disabled=cur>=maxS();
+    const v=shown(cur),chs=new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean));
+    tabs.forEach(t=>{const f=faces[idx(t.dataset.go)];t.setAttribute('aria-current',String(!!f&&chs.has(f.dataset.chap)))})};
+
+  /* turn to a state: one leaf for a single step, a quick riffle for a jump */
+  const go=t=>{t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
+    if(fwd)for(let i=cur;i<t;i++)list.push(i);else for(let i=cur-1;i>=t;i--)list.push(i);
+    const many=list.length>1,d=RM.matches?0:many?Math.max(360,820-list.length*30):950,stag=many?Math.min(120,1100/list.length):0,now=performance.now();
+    list.forEach((i,j)=>anims.set(i,{from:ang[i],to:fwd?-180:0,t0:now+j*stag,d}));
+    cur=t;place();busyTill=now+(list.length-1)*stag+d;ui();
+    if(RM.matches){for(const i of list)ang[i]=fwd?-180:0;anims.clear();render();settle()}else run()};
+  const goId=id=>{const i=idx(id);if(i>=0)go(stateOf(i))};
+
+  const pick=()=>{const r=desk.getBoundingClientRect(),ks=Math.min((r.width-270)/(2*W),(r.height-40)/H);return innerWidth>=900&&ks>=.58?'spread':'single'};
+  build(pick());ui();
+  let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{const m=pick();if(m!==mode){build(m);ui()}else fit()})});
+
+  /* tour: turns a page every few seconds; Stop, Reset or any hand turn ends it */
+  const tb=$$('[data-tour]'),reset=$('#reset');let tourT=0,touring=false;
+  const setT=on=>{touring=on;tb.forEach(b=>{const l=$('.tl',b);if(l)l.textContent=on?'Stop':l.dataset.l;b.setAttribute('aria-pressed',String(on))});if(on)reset.hidden=false};
+  const stopTour=()=>{clearTimeout(tourT);if(touring)setT(false)};
+  const step=()=>{if(!touring)return;if(cur>=maxS()){setT(false);return}go(cur+1);tourT=setTimeout(step,mode==='spread'?3800:3000)};
+  tb.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(touring){stopTour();return}setT(true);if(cur>=maxS())go(0);tourT=setTimeout(step,cur===0?500:1100)}));
+  reset.addEventListener('click',()=>{stopTour();go(0);reset.hidden=true});
+
+  const hand=d=>{stopTour();go(cur+d)};
+  prev.addEventListener('click',()=>hand(-1));next.addEventListener('click',()=>hand(1));
+  $('.edge.p',book).addEventListener('click',()=>hand(-1));$('.edge.n',book).addEventListener('click',()=>hand(1));
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){stopTour();goId(b.dataset.go);if(b.dataset.go==='pg-cover')reset.hidden=true;return}
+    if(cur===0&&e.target.closest('#pg-cover')&&!e.target.closest('button,a')){stopTour();go(1)}});
+
+  /* wheel and trackpad: one gesture turns one page; a scrolling page inside scrolls first */
+  const canScroll=(el,dy)=>el&&el.scrollHeight>el.clientHeight+1&&(dy>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0);
+  let acc=0,lastW=0,needGap=false;
+  desk.addEventListener('wheel',e=>{if(e.ctrlKey)return;const dy=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+    if(mode==='single'&&canScroll(e.target.closest('.in'),dy))return;e.preventDefault();
+    const now=performance.now(),gap=now-lastW;lastW=now;if(needGap){if(gap<200)return;needGap=false}
+    if(gap>300)acc=0;acc+=dy;if(now<busyTill-420)return;
+    if(Math.abs(acc)>=45){hand(acc>0?1:-1);acc=0;needGap=true}},{passive:false});
+
+  /* keys: arrows, Page Up/Down, space, Home, End */
+  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,video,dialog')||e.altKey||e.ctrlKey||e.metaKey)return;if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a'))return;
+    const inner=$('.in',faces[shown(cur).pop()]||document);const map={ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1,' ':e.shiftKey?-1:1};
+    if(e.key==='Home'){e.preventDefault();stopTour();go(0);return}if(e.key==='End'){e.preventDefault();stopTour();go(maxS());return}
+    const d=map[e.key];if(!d)return;if(mode==='single'&&!['ArrowRight','ArrowLeft'].includes(e.key)&&canScroll(inner,d))return;
+    e.preventDefault();hand(d)});
+
+  /* touch: swipe sideways to turn */
+  let sx=0,sy=0,st=0,pid=null;
+  desk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;pid=e.pointerId;sx=e.clientX;sy=e.clientY;st=performance.now()});
+  desk.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy)&&performance.now()-st<900)hand(dx<0?1:-1)});
+  desk.addEventListener('pointercancel',()=>{pid=null});
+});
+}
+</script>
+</body>
+</html>
