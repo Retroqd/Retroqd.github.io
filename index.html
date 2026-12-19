@@ -20,7 +20,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e6e2d8,#11110f);--paper:light-dark(#fdfcf8,#21201d);--bg2:light-dark(#f2f0e8,#2a2925);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#5c5b57,#a8a6a0);--line:light-dark(#dcd8cd,#3a3834);--grid:light-dark(#0000000b,#ffffff0a);--arm:#f2a900;--board:light-dark(#f2a900,#d99a00);--disp:"Archivo",Inter,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:#e6e2d8;--paper:#fdfcf8;--bg2:#f2f0e8;--ink:#141414;--mute:#5c5b57;--line:#dcd8cd;--grid:#0000000b;--arm:#f2a900;--board:#f2a900;--disp:"Archivo",Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#11110f;--paper:#21201d;--bg2:#2a2925;--ink:#efeee9;--mute:#a8a6a0;--line:#3a3834;--grid:#ffffff0a;--board:#d99a00}}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#e6e2d8,#11110f);--paper:light-dark(#fdfcf8,#21201d);--bg2:light-dark(#f2f0e8,#2a2925);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#5c5b57,#a8a6a0);--line:light-dark(#dcd8cd,#3a3834);--grid:light-dark(#0000000b,#ffffff0a);--board:light-dark(#f2a900,#d99a00)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -58,7 +60,7 @@ html.ready.single .chips{display:flex;gap:6px;padding:8px max(3vw,10px) 0;overfl
 html.ready,html.ready body{height:100%;overflow:hidden}
 html.ready body{display:flex;flex-direction:column;height:100svh}
 #desk{position:relative;flex:1;overflow:hidden}
-html.ready #desk{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html.ready #desk{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 html.ready .pg .in{user-select:text;-webkit-user-select:text}
 #book{display:none;position:absolute;left:50%;top:50%;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
 html.ready #book{display:block}
@@ -125,7 +127,7 @@ html.ready #pages{display:none}
 .pg{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:30px 46px 24px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
 .rh{font-size:12.5px;color:var(--mute);padding-bottom:9px;margin-bottom:20px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 .in{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.single .in{overflow-y:auto;overscroll-behavior:contain;margin-right:-10px;padding-right:10px}
+.single .in{overflow:visible}
 .pn{flex:none;font:600 12.5px/1 Inter,sans-serif;color:var(--mute);padding-top:12px;text-align:right}
 .face.bk .pn{text-align:left}
 .single .pg{padding:22px 20px 16px}
@@ -181,7 +183,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
 .cvs{font-size:15px;margin:0 0 30px;color:#3b2b00}
 .btn.ink{border-color:#141414;color:#141414;align-self:flex-start}.btn.ink:hover{background:#141414;color:var(--arm)}
 .strap{position:absolute;top:0;bottom:0;right:46px;width:17px;background:linear-gradient(90deg,#161616,#3b3b3b 45%,#161616);box-shadow:-2px 0 5px rgba(0,0,0,.25)}
-.single .pg.cover{padding:48px 28px 36px}.single .cover h1{font-size:clamp(44px,13vw,64px)}.single .strap{right:22px;width:13px}
+.single .pg.cover{padding:48px 28px 36px}.single .cover h1{font-size:clamp(36px,12vw,64px)}.single .strap{right:22px;width:13px}
 </style><style>
 .kick{font-size:14.5px;color:var(--mute);margin:0 0 10px}
 .nm{font:800 50px/.95 var(--disp);letter-spacing:-.035em}
@@ -435,12 +437,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <figure>
       <div class="flipset fitar">
         <div class="flip chart">
-          <img class="on" src="media/velocity-dipole-sim.png" width="3400" height="940" alt="Four panels comparing robot paths around a moving obstacle. With the standard potential field the robot swings wide and passes in front, closest 18 cm. With the velocity dipole field it passes behind an equal-speed obstacle (closest 16 cm), behind a fast obstacle (closest 22 cm), and in front of a slow one (closest 18 cm).">
+          <img class="on" src="media/sim-six-panels.png" width="2312" height="1683" alt="Six panels comparing robot paths at the same push strength while one obstacle crosses at three speeds. Standard method, top row: with a slower obstacle it passes in front, closest 18 cm; at the same speed it passes in front, closest 12 cm; with a faster obstacle it passes behind, closest 9 cm. Velocity dipole, bottom row: in front of the slower obstacle, closest 18 cm; behind the same-speed obstacle, closest 16 cm; behind the faster obstacle, closest 22 cm.">
           <img src="media/sim-results-table.png" width="2000" height="1386" alt="Results from 2,000 random crossings, with obstacles moving at 0.3 to 2.5 times the robot's speed. Collisions: standard method at push 25, 75 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.1 cm. Time to goal: 21.8, 19.5 and 20.2 s. By obstacle speed, the velocity dipole had no collisions with slow or equal-speed obstacles and 2.1% with fast ones, against 6.6% and 12.1% for the standard method." loading="lazy">
         </div>
         <div class="fsw" role="group" aria-label="Simulation view"><button type="button" data-f="0" aria-pressed="true">Robot paths</button><button type="button" data-f="1" aria-pressed="false">2,000 crossings</button><button type="button" class="zoom">View larger</button></div>
       </div>
-      <figcaption>Robot paths: one moving obstacle at three speeds. 2,000 crossings: collisions, closest approach and time to goal for each method. Tap View larger to read either one.</figcaption>
+      <figcaption>Robot paths: the same three crossings at the same push, standard method on top and velocity dipole below. When the obstacle is as fast as the robot or faster, the dipole keeps a bigger gap: 16 vs 12 cm, and 22 vs 9 cm. 2,000 crossings: collisions, closest approach and time to goal for each method. Tap View larger to read either one.</figcaption>
     </figure>
   </div>
   <footer class="pn">10</footer>
@@ -584,7 +586,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <figcaption>ROS2Grapher on a demo workspace with 55 nodes: the whole graph, then a close-up of one topic. Links in orange were resolved by AI.</figcaption></figure>
     <h4 class="sub">Compared with the usual tools</h4>
     <table class="cmp">
-      <thead><tr><td></td><th scope="col">ROS2Grapher</th><th scope="col">rqt_graph</th><th scope="col">ros_network_viz</th></tr></thead>
+      <thead><tr><td></td><th scope="col">ROS2<wbr>Grapher</th><th scope="col">rqt_<wbr>graph</th><th scope="col">ros_<wbr>network_<wbr>viz</th></tr></thead>
       <tbody>
         <tr><th scope="row">Works without ROS 2 running</th><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">yes</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td></tr>
         <tr><th scope="row">Works on a cloned repo</th><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">yes</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td><td><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="vh">no</span></td></tr>
@@ -1141,6 +1143,61 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
 </style>
 <dialog id="lb" aria-label="Larger image"><img id="lbImg" alt=""><button type="button" id="lbX" aria-label="Close the larger image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></dialog>
 
+
+<style>
+/* ---- phones, tablets and computers ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (hover:none){.hl:hover{transform:none;box-shadow:0 1px 2px rgba(0,0,0,.05);border-color:var(--line)}}
+/* computers: Back, the page label and Next move into the top bar, so the book can be bigger */
+html.ready.spread .ctrl{position:fixed;top:0;left:50%;transform:translateX(-50%);height:58px;padding:0;gap:10px;z-index:31}
+html.ready.spread .ctrl .btn{flex:none;min-height:40px;padding:0 14px}
+html.ready.spread #where{flex:0 1 auto;max-width:300px}
+@media (max-width:1240px){html.ready.spread .ctrl .btn .tl{display:none}html.ready.spread .ctrl .btn{padding:0 12px}}
+@media (max-width:1080px){html.ready.spread #where{max-width:210px}html.ready.spread nav.top .btn .tl{display:none}html.ready.spread nav.top .btn{padding:0 13px}}
+/* phones: the section strip shows where it continues, and long pages show an arrow */
+html.ready.single .chips.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+html.ready.single .chips.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+html.ready.single .chips.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+/* phones: numbers, the comparison table and the big email fit the screen */
+.single .stats b{font-size:clamp(26px,8.2vw,40px)}
+.single .stats{gap:12px 24px}.single .stats.g3{gap:10px 12px}
+.single .cmp{font-size:12.5px}.single .cmp th,.single .cmp td{padding:6px 3px}.single .cmp tbody th{padding-left:0}
+.single .cmp thead th{width:21%;font-size:11.5px;line-height:1.2}
+.single .mail{font-size:clamp(14px,4.9vw,22px)}
+.facts a,.mail a{display:inline-block;padding:10px 0;margin:-10px 0}
+/* phones: normal page scrolling. The open page sits in the page flow and is flat; it only goes 3D while it turns */
+html.ready.single,html.ready.single body{height:auto;overflow:visible}
+html.ready.single body{display:block;min-height:100vh;min-height:100svh}
+html.ready.single #desk{flex:none;overflow:visible;padding:11px 0}
+html.ready.single #book{position:relative;left:auto;top:auto;margin:0 auto}
+html.ready.single #leaves{position:relative;inset:auto}
+.single #book.bkflat #leaves{perspective:none}
+.single .leaf.lfopen{position:relative;height:auto}
+.single .leaf.lfopen>.face.fr{position:relative;inset:auto}
+.single .leaf.lfopen .pg{height:auto;min-height:calc(100vh - var(--chrome,190px));min-height:calc(100svh - var(--chrome,190px))}
+.single .leaf.lfflat{transform:none!important;transform-style:flat}
+.single .leaf.lfflat>.face{-webkit-backface-visibility:visible;backface-visibility:visible}
+.single .leaf.lfflat>.face.bk{display:none}
+html.ready.single .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+/* phones: the cover keeps the photo and the name apart at any screen height */
+.single .pg.cover{padding:clamp(22px,5svh,44px) 48px clamp(20px,4svh,34px) 24px}
+.single .cvk{line-height:20px;margin:0}
+.single .cv .me{position:static;flex:none;align-self:flex-end;width:clamp(96px,min(38vw,19svh),176px);height:auto;aspect-ratio:1;margin:-38px 0 auto auto}
+.single .cover h1{margin:clamp(14px,3svh,22px) 0 12px;font-size:clamp(34px,min(12vw,6.6svh),64px)}
+.single .cvs{margin-bottom:clamp(16px,3.5svh,30px)}
+/* phones held sideways: a slimmer top bar, and Back and Next become round buttons beside the page */
+@media (max-height:500px) and (orientation:landscape){
+ html.ready.single nav.top{height:46px}
+ html.ready.single .chips{padding-top:5px}html.ready.single .chips button{min-height:34px;padding:0 12px;font-size:13px}
+ html.ready.single .ctrl{position:fixed;inset:0;display:block;padding:0;pointer-events:none;z-index:40;background:none;border:0}
+ html.ready.single .ctrl .btn{position:absolute;top:calc(50% + 42px);transform:translateY(-50%);width:48px;height:48px;min-height:0;padding:0;justify-content:center;border-radius:50%;background:var(--bg);pointer-events:auto;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+ html.ready.single .ctrl .btn .tl{display:none}
+ html.ready.single #prev{left:max(12px,env(safe-area-inset-left))}html.ready.single #next{right:max(12px,env(safe-area-inset-right))}
+ html.ready.single #where{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:400px){.single .rk{grid-template-columns:minmax(0,1fr)}.single .rk span{grid-column:1;grid-row:auto;display:flex;align-items:center;gap:10px;justify-items:start;text-align:left;max-width:none;margin-top:6px}}
+@media (max-height:360px) and (orientation:landscape){html.ready.single .chips{display:none}html.ready.single .ctrl .btn{top:calc(50% + 23px)}}
+</style>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1180,8 +1237,8 @@ safe('lightbox',()=>{const d=$('#lb'),im=$('#lbImg');if(!d||!im)return;
 /* the book: pages are leaves that turn around the spine; two pages side by side on wide screens, one at a time on narrow ones */
 safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.cast',book),faces=$$('#pages > .pg');if(!desk||!book||!lv||!faces.length)return;
   root.classList.add('ready');
-  const W=600,H=800,TOT=52;
-  let mode='',leaves=[],ang=[],cur=0,k=1,raf=0,busyTill=0,lastTop=-1;const anims=new Map();
+  const W=600,H=800,TOT=52,LS=matchMedia('(max-height:500px) and (orientation:landscape)'),COARSE=matchMedia('(pointer:coarse)');
+  let mode='',leaves=[],ang=[],cur=0,k=1,ox=0,raf=0,busyTill=0,lastTop=-1;const anims=new Map();
   const idx=id=>faces.findIndex(f=>f.id===id);
   const stateOf=fi=>mode==='spread'?Math.ceil(fi/2):fi;
   const maxS=()=>mode==='spread'?leaves.length:leaves.length-1;
@@ -1201,12 +1258,16 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     fit();render();settle()};
 
   const fit=()=>{const r=desk.getBoundingClientRect();
-    if(mode==='spread'){k=Math.min((r.width-270)/(2*W),(r.height-40)/H,1.25);book.style.width=2*W+'px';book.style.height=H+'px';book.style.margin=`${-H/2}px 0 0 ${-W}px`}
-    else{const w=Math.min(r.width-44,620),h=r.height-22;k=1;book.style.width=w+'px';book.style.height=h+'px';book.style.margin=`${-h/2}px 0 0 ${-w/2}px`}
-    place()};
+     if(mode==='spread'){const kw=(r.width-32)/(2*W+156),kh=(r.height-32)/H;k=Math.min(kw,kh,1.25);ox=-Math.max(0,16-((r.width-2*W*k)/2-137*k));book.style.width=2*W+'px';book.style.height=H+'px';book.style.margin=`${-H/2}px 0 0 ${-W}px`}
+     else{const w=Math.min(r.width-(LS.matches?136:44),620);k=1;ox=0;book.style.width=w+'px';book.style.height='';book.style.margin='';
+       /* phones: the page grows with its content and the browser scrolls the whole page; each page is at least one screen tall */
+       const nav=$('nav.top'),chips=$('.chips'),ctrl=$('.ctrl'),ch=getComputedStyle(chips).display==='none'?0:chips.offsetHeight,cb=LS.matches?0:ctrl.offsetHeight;
+       book.style.setProperty('--chrome',(nav.offsetHeight+ch+cb+22)+'px');document.body.style.paddingBottom=cb?cb+'px':''}
+     if(mode==='spread')document.body.style.paddingBottom='';
+     place()};
   const place=()=>{const end=mode==='spread'&&cur===leaves.length,start=mode==='spread'&&cur===0;
     book.classList.toggle('closed0',start);book.classList.toggle('closed1',end);
-    const shift=start?-W/2:end?W/2:0;book.style.transform=`translateX(${(shift*k).toFixed(1)}px) scale(${k.toFixed(4)})`;
+    const shift=start?-W/2:end?W/2:0;book.style.transform=`translateX(${(shift*k+ox).toFixed(1)}px) scale(${k.toFixed(4)})`;
     const n=leaves.length,turned=cur,left=n-cur;book.style.setProperty('--tl',Math.min(9,turned*.7).toFixed(1)+'px');book.style.setProperty('--tr',Math.min(9,left*.7).toFixed(1)+'px')};
 
   /* draw every leaf at its current angle, with light and shadow that follow the turn */
@@ -1231,16 +1292,22 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const settle=()=>{const vis=new Set(shown(cur));
     faces.forEach((f,i)=>{const v=vis.has(i);if(f.inert===v){f.inert=!v;f.dispatchEvent(new CustomEvent('pagevis',{detail:v}))}
       if(v)for(const vd of $$('video.inview',f)){if(!RM.matches)vd.play().catch(()=>{})}else for(const vd of $$('video',f))vd.pause()});
-    leaves.forEach((L,i)=>{const on=mode==='spread'?i===cur||i===cur-1:i===cur;L.style.visibility=on?'visible':'hidden'});cast.style.opacity=0};
-  const label=()=>{const v=shown(cur);if(v.length===1&&faces[v[0]].classList.contains('cover'))return v[0]===0?'Front cover':'Back cover';
+    leaves.forEach((L,i)=>{const on=mode==='spread'?i===cur||i===cur-1:i===cur;L.style.visibility=on?'visible':'hidden';const f=mode==='single'&&i===cur;L.classList.toggle('lfopen',f);L.classList.toggle('lfflat',f)});
+    book.classList.toggle('bkflat',mode==='single');cast.style.opacity=0};
+  const label=()=>{const v=shown(cur);if(v.length===1&&faces[v[0]].classList.contains('cover'))return v[0]===0?(mode==='single'&&COARSE.matches?'Front cover · swipe to turn':'Front cover'):'Back cover';
     const ns=v.map(i=>faces[i].dataset.pn).filter(Boolean),ch=[...new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean))].join(' · ');
     return(ns.length>1?`Pages ${ns[0]}–${ns[1]}`:`Page ${ns[0]}`)+` of ${TOT}`+(ch?` · ${ch}`:'')};
   const ui=()=>{where.textContent=label();prev.disabled=cur<=0;next.disabled=cur>=maxS();
     const v=shown(cur),chs=new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean));
-    tabs.forEach(t=>{const f=faces[idx(t.dataset.go)];t.setAttribute('aria-current',String(!!f&&chs.has(f.dataset.chap)))})};
+    tabs.forEach(t=>{const f=faces[idx(t.dataset.go)];t.setAttribute('aria-current',String(!!f&&chs.has(f.dataset.chap)))});
+       const cs=$('.chips'),a=cs&&mode==='single'&&$('.chips [aria-current=true]');
+       if(a&&cs.scrollWidth>cs.clientWidth){const cr=cs.getBoundingClientRect(),ar=a.getBoundingClientRect();cs.scrollTo({left:cs.scrollLeft+ar.left-cr.left-(cr.width-ar.width)/2,behavior:RM.matches?'auto':'smooth'})}edges()};
+     const edges=()=>{const cs=$('.chips');if(!cs)return;cs.classList.toggle('fl',cs.scrollLeft>2);cs.classList.toggle('fr',cs.scrollLeft+cs.clientWidth<cs.scrollWidth-2)};
+     $('.chips')?.addEventListener('scroll',edges,{passive:true});
 
   /* turn to a state: one leaf for a single step, a quick riffle for a jump */
   const go=t=>{t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
+    if(mode==='single'){book.classList.remove('bkflat');leaves.forEach(L=>L.classList.remove('lfflat'));const y=desk.getBoundingClientRect().top+scrollY;if(scrollY>y+1)scrollTo(0,y)}
     if(fwd)for(let i=cur;i<t;i++)list.push(i);else for(let i=cur-1;i>=t;i--)list.push(i);
     const many=list.length>1,d=RM.matches?0:many?Math.max(360,820-list.length*30):950,stag=many?Math.min(120,1100/list.length):0,now=performance.now();
     list.forEach((i,j)=>anims.set(i,{from:ang[i],to:fwd?-180:0,t0:now+j*stag,d}));
@@ -1248,7 +1315,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     if(RM.matches){for(const i of list)ang[i]=fwd?-180:0;anims.clear();render();settle()}else run()};
   const goId=id=>{const i=idx(id);if(i>=0)go(stateOf(i))};
 
-  const pick=()=>{const r=desk.getBoundingClientRect(),ks=Math.min((r.width-270)/(2*W),(r.height-40)/H);return innerWidth>=900&&ks>=.58?'spread':'single'};
+     const pick=()=>{const hh=$('nav.top')?.offsetHeight||58,ks=Math.min((innerWidth-32)/(2*W+156),(innerHeight-hh-32)/H);return innerWidth>=900&&ks>=.66?'spread':'single'};
   build(pick());ui();
   let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{const m=pick();if(m!==mode){build(m);ui()}else fit()})});
 
@@ -1270,7 +1337,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const canScroll=(el,dy)=>el&&el.scrollHeight>el.clientHeight+1&&(dy>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0);
   let acc=0,lastW=0,needGap=false;
   desk.addEventListener('wheel',e=>{if(e.ctrlKey)return;const dy=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
-    if(mode==='single'&&canScroll(e.target.closest('.in'),dy))return;e.preventDefault();
+    if(mode==='single')return;e.preventDefault();
     const now=performance.now(),gap=now-lastW;lastW=now;if(needGap){if(gap<200)return;needGap=false}
     if(gap>300)acc=0;acc+=dy;if(now<busyTill-420)return;
     if(Math.abs(acc)>=45){hand(acc>0?1:-1);acc=0;needGap=true}},{passive:false});
@@ -1279,7 +1346,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,video,dialog')||e.altKey||e.ctrlKey||e.metaKey)return;if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a'))return;
     const inner=$('.in',faces[shown(cur).pop()]||document);const map={ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1,ArrowDown:1,ArrowUp:-1,' ':e.shiftKey?-1:1};
     if(e.key==='Home'){e.preventDefault();stopTour();go(0);return}if(e.key==='End'){e.preventDefault();stopTour();go(maxS());return}
-    const d=map[e.key];if(!d)return;if(mode==='single'&&!['ArrowRight','ArrowLeft'].includes(e.key)&&canScroll(inner,d))return;
+    const d=map[e.key];if(!d)return;if(mode==='single'&&!['ArrowRight','ArrowLeft'].includes(e.key))return;
     e.preventDefault();hand(d)});
 
   /* touch: swipe sideways to turn */
