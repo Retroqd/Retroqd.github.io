@@ -391,12 +391,16 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat">Research</p>
     <h3>THEMIS humanoid robot</h3>
     <p class="org">Undergraduate Research Assistant · Department of Applied Engineering · Advisor: Dr. Gene Rible · Sep 2026 – present</p>
+    <p class="intro">I brought THEMIS, <b>UT Knoxville's first humanoid robot</b>, to basic walking. Now I'm teaching it to dodge things that move.</p>
+    <h4 class="sub">The problem</h4>
+    <p class="body">The standard method, a potential field, treats every obstacle as standing still. The robot reacts late to fast obstacles, over-reacts to slow ones and can dodge the wrong way.</p>
+    <h4 class="sub">How I'm solving it</h4>
     <ul class="pts">
-      <li>Brought THEMIS, <b>UT Knoxville's first humanoid robot</b>, to <b>basic walking</b> by assembling and initializing it.</li>
-      <li>Proposed bringing the velocity dipole field, a published velocity-aware obstacle avoidance method, from small robots to the <b>THEMIS humanoid</b>. <b>Dr. Rible accepted the proposal</b>, and I'm now implementing it with camera-based tracking.</li>
-      <li>Tested it on moving obstacles with a <b>Python proof-of-concept simulation</b> and a React/TypeScript demo: across <b>2,000 random crossings</b>, collisions fell to <b>1.2%</b>, from 3.8% with the standard method.</li>
+      <li>Adding the <b>velocity dipole field</b>, a push from the obstacle's motion: the robot passes <b>behind fast obstacles, in front of slow ones</b>.</li>
+      <li>The paper never gives that push's direction, so I <b>confirmed it with an author</b> and rebuilt it from the paper's figures.</li>
+      <li><b>Proposal accepted</b> by Dr. Rible in Nov 2026. Simulation and demo are done; next is the real robot and its <b>ZED cameras</b>.</li>
     </ul>
-    <div class="lnk" style="margin-top:18px"><button class="btn" type="button" data-go="pg-themis3">See the simulation</button></div>
+    <button type="button" class="nextp" data-go="pg-themis3">Turn the page for the simulation data: <b>1.2%</b> collisions in <b>2,000 crossings</b>, vs 3.8% for the standard method <span aria-hidden="true">→</span></button>
   </div>
   <footer class="pn">7<span> / 48</span></footer>
 </section>
@@ -426,16 +430,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="intro">A standard potential field only pushes the robot away. The velocity dipole also uses the obstacle's speed and direction, so in my simulation (not yet on a real robot) the robot passed behind fast obstacles and in front of slow ones, with about half the push.</p>
     <h4 class="sub">How I tested it</h4>
     <div class="stats g4"><div><b>2,000</b><span>crossings, the same for every method</span></div><div><b>0.3–2.5×</b><span>the robot's speed, random paths</span></div><div><b>8 cm</b><span>between centers is a collision</span></div><div><b>Every run</b><span>reached the goal, every method</span></div></div>
-    <ul class="figlist" data-folio data-folio-tint="var(--arm)" data-folio-title="Results" data-folio-sub="Velocity dipole simulation" data-folio-line="Video · 3 charts" data-folio-foot="THEMIS · UTK" data-folio-mark="Dipole">
-      <li data-code="Video · 12 s" data-short="The crossings" data-detail="Standard on top, dipole below" data-fit="cover" data-video="media/dipole_simulation.mp4"><button class="sheet zoom" type="button" data-src="media/dipole_simulation-poster.jpg" data-video="media/dipole_simulation.mp4" data-alt="Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9." aria-label="Play the crossings video larger"><img src="media/dipole_simulation-poster.jpg" width="1400" height="980" alt="Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9. The blue robot heads for a green star while an orange obstacle crosses its path." loading="lazy"></button>
-        <div class="fgd"><b>The crossings, animated</b><span class="fgt">Standard method on top, velocity dipole below, at twice the real speed. The dipole turns early and passes behind the obstacle.</span></div></li>
-      <li data-code="Chart 01" data-short="Robot paths" data-detail="Same push, three speeds"><button class="sheet zoom" type="button" data-full data-src="media/sim_six_panels.png" aria-label="Open the robot paths chart full size"><img src="media/sim_six_panels.png" width="2312" height="1853" alt="Six panels comparing robot paths at the same push strength, 9, while one obstacle crosses at three speeds. Standard method, top row: with a slower obstacle the robot passes in front, closest 18 cm; at the same speed it passes in front, closest 12 cm; with a faster obstacle it passes behind, closest 9 cm. Velocity dipole, bottom row: in front of the slower obstacle, closest 18 cm; behind the same-speed obstacle, closest 16 cm; behind the faster obstacle, closest 23 cm. A note says the standard method at the paper's push of 25 gives 26, 18 and 15 cm." loading="lazy"></button>
-        <div class="fgd"><b>Robot paths at the same push</b><span class="fgt">Both methods at push 9, with an obstacle slower than, as fast as, and twice as fast as the robot. When it is as fast or faster, the dipole keeps a bigger gap: 16 vs 12 cm, and 23 vs 9 cm.</span></div></li>
-      <li data-code="Chart 02" data-short="2,000 crossings" data-detail="Collisions and gaps"><button class="sheet zoom" type="button" data-full data-src="media/sim_results_table.png" aria-label="Open the 2,000 crossings table full size"><img src="media/sim_results_table.png" width="2800" height="2200" alt="Results from 2,000 random crossings, with obstacles at 0.3 to 2.5 times the robot's speed, the same cases for every method. Collisions: standard method at push 25, the paper's setting, 75 of 2,000 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.8 cm. Time to goal: 21.8, 19.5 and 19.7 s. By obstacle speed: no method collided with slow obstacles; at about equal speed only the standard method at push 9 did, 0.7%; with fast obstacles the standard method collided in 6.6% and 12.1% of runs, against 2.1% for the velocity dipole." loading="lazy"></button>
-        <div class="fgd"><b>2,000 random crossings</b><span class="fgt">Collisions, closest approach and time to goal for each method on the same 2,000 cases. The dipole had the fewest collisions.</span></div></li>
-      <li data-code="Chart 03" data-short="Push strength" data-detail="Push for a safe pass"><button class="sheet zoom" type="button" data-full data-src="media/sim_gain_chart.png" aria-label="Open the push strength chart full size"><img src="media/sim_gain_chart.png" width="2000" height="1320" alt="Line chart of the closest approach to the obstacle against push strength from 0 to 40, for an equal-speed crossing. The velocity dipole line stays above the standard method line. It reaches a 16 cm safe pass at a push of about 9, while the standard method needs about 18. A shaded band shows the other ellipse shapes tried for the dipole." loading="lazy"></button>
-        <div class="fgd"><b>Push needed for a safe pass</b><span class="fgt">To stay 16 cm from an equal-speed obstacle, the dipole needs a push of about 9 and the standard method about 18.</span></div></li>
-    </ul>
+    <div class="folio" data-folder="simulation"></div>
   </div>
   <footer class="pn">9<span> / 48</span></footer>
 </section>
@@ -464,12 +459,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="intro">I took a 3D-printed mat of 36 pressure sensors from unreliable readings to a consistent, shippable system. A Raspberry Pi reads the sensors, and an SR-GAN upscales the 6×6 grid to 32×32.</p>
     <ul class="pts">
       <li>Brought seated force totals from <b>1.5⁠–⁠2× a person's body weight</b> down to a realistic range by <b>recalibrating all 36 sensors</b>.</li>
-      <li>Restored missing parts of the pressure map by <b>finding and fixing a code bug</b> that set sensors to zero when they responded in the opposite direction.</li>
+      <li>Restored missing parts of the pressure map by <b>fixing a code bug</b> that zeroed sensors reading in the opposite direction.</li>
       <li>Got the mat to show the <b>correct body shape in 5 of 5 tests</b>, with a 0.96 match between frames.</li>
       <li>Turned a blurry blob into a <b>clear body shape</b> by testing <b>4 ways</b> of preparing data for the SR-GAN. Square-root scaling won.</li>
       <li>Load-tested the sensors at <b>5 weights, 11 N to 78 N</b>, measuring drift, recovery time and accuracy.</li>
       <li>Caught <b>loose wires and a short</b> before shipping with a <b>live Python/Flask dashboard</b> that shows every sensor in real time.</li>
-      <li>Delivered the mat to an <b>industry sponsor</b>, fully tested, with all code, backups, a change log and step-by-step setup instructions.</li>
+      <li>Delivered the mat to an <b>industry sponsor</b>, fully tested, with all code, backups, a change log and setup steps.</li>
     </ul>
     <p class="lim">The mat, its first code and the SR-GAN model were built by earlier students. My part was calibration, debugging, testing and shipping.</p>
   </div>
@@ -838,16 +833,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <h3>FIRST Global Challenge <a class="ext" href="https://first.global/press-releases/2024-first-global-challenge-award-winners/" title="2024 award winners on first.global" aria-label="2024 FIRST Global Challenge award winners, on first.global"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <p class="org">Lead Programmer · 2024</p>
     <div class="stats" style="margin-top:14px"><div><b>6th</b><span>of 193 countries, ranking score 104.36</span></div><div><b>Gold Medal</b><span>Zhang Heng Award for Engineering Design</span></div></div>
-    <ul class="figlist" data-folio data-folio-tint="#e0531f" data-folio-title="FIRST Global" data-folio-sub="Challenge 2024" data-folio-line="Team Sri Lanka · 6th of 193" data-folio-foot="Lead programmer" data-folio-mark="Athens">
-      <li data-code="Photo" data-short="Team Sri Lanka" data-detail="Medals around our robot" data-fit="cover" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/fg2024-team.jpg" aria-label="Open the team photo larger"><img src="media/fg2024-team.jpg" width="1280" height="960" alt="Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens" loading="lazy"></button>
-        <div class="fgd"><b>Team Sri Lanka</b><span class="fgt">Team Sri Lanka with our robot at the FIRST Global Challenge 2024 in Athens.</span></div></li>
-      <li data-code="Photo" data-short="Final rankings" data-detail="6th, ranking score 104.36"><button class="sheet zoom" type="button" data-full data-src="media/fg2024-rankings.jpg" aria-label="Open the final rankings full size"><img src="media/fg2024-rankings.jpg" width="1036" height="1148" alt="Final rankings table from the FIRST Global Challenge 2024: 1 Team Kazakhstan, 129.27; 2 Team United Arab Emirates, 121.64; 3 Team People's Republic of China, 118.18; 4 Team Greece, 112.73; 5 Team Romania, 112.45; 6 Team Sri Lanka, 104.36, highlighted; 7 Team Uzbekistan, 102.55." loading="lazy"></button>
-        <div class="fgd"><b>Final rankings</b><span class="fgt">The top of the final table, with Team Sri Lanka in 6th place highlighted.</span></div></li>
-      <li data-code="Video · 35 s" data-short="Lift test" data-detail="Panels open, four balls go up" data-fit="cover" data-video="media/fg2024-lift-test.mp4"><button class="sheet zoom" type="button" data-src="media/fg2024-lift-test-poster.jpg" data-video="media/fg2024-lift-test.mp4" data-alt="35-second test: the robot opens its white side panels, four balls are loaded into it by hand, and it lifts them high and lets them go" aria-label="Play the lift test larger"><img src="media/fg2024-lift-test-poster.jpg" width="960" height="540" alt="35-second test: the robot opens its white side panels, four balls are loaded into it by hand, and it lifts them high and lets them go" loading="lazy"></button>
-        <div class="fgd"><b>Lift test</b><span class="fgt">The panels open, four balls go in, and the lift raises them.</span></div></li>
-      <li data-code="Video · 40 s" data-short="Practice run" data-detail="Balls to the box, then up" data-fit="cover" data-video="media/fg2024-practice-40s.mp4"><button class="sheet zoom" type="button" data-src="media/fg2024-practice-poster.jpg" data-video="media/fg2024-practice-40s.mp4" data-alt="40-second practice run: the team drives the robot, which carries balls to the wooden box and lifts them to the top" aria-label="Play the practice run larger"><img src="media/fg2024-practice-poster.jpg" width="848" height="480" alt="40-second practice run: the team drives the robot, which carries balls to the wooden box and lifts them to the top" loading="lazy"></button>
-        <div class="fgd"><b>Practice run</b><span class="fgt">Driving balls to the box and lifting them to the top.</span></div></li>
-    </ul>
+    <div class="folio" data-folder="firstGlobal"></div>
   </div>
   <footer class="pn">31<span> / 48</span></footer>
 </section>
@@ -863,12 +849,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Placed <b>8th of 60+ teams</b>.</li>
       <li>Competed at the <b>South Asian Regionals in Goa, India</b>, reported by Education Times as the <b>first team from Sri Lanka</b> in the FIRST Tech Challenge.</li>
     </ul>
-    <ul class="figlist" data-folio data-folio-tint="#e0531f" data-folio-title="FIRST Tech" data-folio-sub="Challenge 2023–24" data-folio-line="Team 24868 · 8th of 60+" data-folio-foot="Lead programmer" data-folio-mark="Goa">
-      <li data-code="Photo" data-short="Our robot" data-detail="On the workbench" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/ftc2023-robot.jpg" aria-label="Open the robot photo larger"><img src="media/ftc2023-robot.jpg" width="1400" height="1050" alt="The FTC robot, built from slotted aluminum channels with a pair of angled arms and roller wheels, on a white workbench with screwdrivers and markers around it" loading="lazy"></button>
-        <div class="fgd"><b>Our robot</b><span class="fgt">Our FTC robot on the workbench.</span></div></li>
-      <li data-code="Article" data-short="Education Times" data-detail="First team from Sri Lanka" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/ftc-education-times.jpg" aria-label="Open the article photo larger"><img src="media/ftc-education-times.jpg" width="899" height="889" alt="Photo of an Education Times web page headlined Elizabeth Moir Team School Flies to Goa for FIRST Tech Challenge 2024, with a photo of three team members in blue Moir Robotics jerseys." loading="lazy"></button>
-        <div class="fgd"><b>Education Times</b><span class="fgt">The article on our team going to Goa for the FIRST Tech Challenge.</span></div></li>
-    </ul>
+    <div class="folio" data-folder="ftc"></div>
   </div>
   <footer class="pn">32<span> / 48</span></footer>
 </section>
@@ -896,14 +877,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat" style="--c:#e0531f">Team</p>
     <h3>Rover, LiDAR and SLAM</h3>
     <p class="org">Click or tap a picture or video to see it larger.</p>
-    <ul class="figlist" data-folio data-folio-tint="#e0531f" data-folio-title="Lunabotics" data-folio-sub="NASA competition" data-folio-line="14th of 47 teams" data-folio-foot="Control systems" data-folio-mark="Rover">
-      <li data-code="Photo" data-short="The rover" data-detail="In the sand pit, hopper full" data-fit="cover" data-pos="50% 62%" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/lunabotics-rover.jpg" aria-label="Open the rover photo larger"><img src="media/lunabotics-rover.jpg" width="1400" height="1400" alt="The team's tracked lunar rover in a sand pit on campus, with sand in its steel hopper and a brick university building behind it" loading="lazy"></button>
-        <div class="fgd"><b>The rover</b><span class="fgt">Our Lunabotics rover in the sand pit, with sand in its hopper.</span></div></li>
-      <li data-code="Photo" data-short="LiDAR in RViz" data-detail="The sensor and its 3D point cloud" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/lunabotics-lidar-desk.jpg" aria-label="Open the LiDAR photo larger"><img src="media/lunabotics-lidar-desk.jpg" width="1206" height="670" alt="A laptop showing a 3D LiDAR point cloud in RViz, with the LiDAR sensor on the desk beside it" loading="lazy"></button>
-        <div class="fgd"><b>LiDAR in RViz</b><span class="fgt">The LiDAR on the desk (left) and its 3D point cloud in RViz.</span></div></li>
-      <li data-code="Video · 6 s" data-short="Live scan" data-detail="Points updating in RViz" data-fit="cover" data-pos="50% 26%" data-video="media/lunabotics-lidar-full.mp4"><button class="sheet zoom" type="button" data-src="media/lunabotics-lidar-full-poster.jpg" data-video="media/lunabotics-lidar-full.mp4" data-alt="6-second phone video of a laptop screen: LiDAR scan points updating live in RViz" aria-label="Play the live scan video larger"><img src="media/lunabotics-lidar-full-poster.jpg" width="480" height="854" alt="6-second phone video of a laptop screen: LiDAR scan points updating live in RViz" loading="lazy"></button>
-        <div class="fgd"><b>Live scan</b><span class="fgt">The scan updating live in RViz, which the rover's mapping builds on.</span></div></li>
-    </ul>
+    <div class="folio" data-folder="lunabotics"></div>
   </div>
   <footer class="pn">34<span> / 48</span></footer>
 </section>
@@ -952,11 +926,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat" style="--c:#e0531f">Competition</p>
     <h3>SLRC: line-following crane robot</h3>
     <p class="org">Hackathon · 2023</p>
-    <p class="intro">An <b>Arduino crane robot</b> that placed <b>8th out of 100+ teams</b>. It had to follow the course on its own, find the box and lift it with its crane.</p>
+    <p class="intro">An <b>Arduino crane robot</b> that placed <b>8th out of 100+ teams</b>: it followed the course on its own, found the box and lifted it.</p>
     <h4 class="sub">How it found its way</h4>
     <ul class="pts">
       <li>Followed the white line with an <b>infrared (IR) sensor array</b>, calibrated to tell the line from the black mat.</li>
-      <li>Spotted <b>junctions and turns</b> from the IR pattern, and kept straight across the <b>dashed gaps</b> in the line.</li>
+      <li>Spotted <b>junctions and turns</b> from the IR pattern, and held course over the <b>dashed gaps</b>.</li>
       <li>Found the box with an <b>ultrasonic sensor</b> and used its distance reading to stop in the right spot.</li>
       <li><b>Nothing was hardcoded:</b> every turn, stop and lift came from live sensor readings, not preset timings.</li>
     </ul>
@@ -1045,7 +1019,6 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat" style="--c:#7a5af8">Hobby</p>
     <h3>Gaming</h3>
     <p class="org">Shooters, battle royale and strategy</p>
-    <p class="intro">My main games, with the highest rank I've reached in each.</p>
     <h4 class="sub">Where my peak ranks sit</h4>
     <div class="ladder" style="--g:#e5484d"><p>Valorant <span>peak Diamond, 6th of 9</span></p><ol aria-label="Valorant ranks from lowest to highest. My peak is Diamond."><li class="r">Iron</li><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="me">Diamond</li><li>Ascendant</li><li>Immortal</li><li>Radiant</li></ol></div>
     <div class="ladder" style="--g:#7a5af8"><p>Fortnite <span>peak Unreal, the top</span></p><ol aria-label="Fortnite ranks from lowest to highest. My peak is Unreal."><li class="r">Bronze</li><li class="r">Silver</li><li class="r">Gold</li><li class="r">Platinum</li><li class="r">Diamond</li><li class="r">Elite</li><li class="r">Champion</li><li class="me">Unreal</li></ol></div>
@@ -1064,18 +1037,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <h3>Art</h3>
     <p class="org">Pencil and colored pencil</p>
     <p class="intro">I draw anime-style characters and portraits, mostly in pencil in my sketchbook. Click or tap a drawing to see it larger.</p>
-    <ul class="figlist" data-folio data-folio-tint="#7a5af8" data-folio-ratio="1.3" data-folio-title="Sketchbook" data-folio-sub="Pencil and colored pencil" data-folio-line="5 drawings · anime style" data-folio-foot="Hobbies" data-folio-mark="Sketch">
-      <li data-code="Sketch 01" data-short="Colored pencil" data-detail="Peering through his fingers" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-color.jpg" aria-label="Open the colored pencil drawing larger"><img src="media/art-color.jpg" width="1077" height="1500" alt="Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar." loading="lazy"></button>
-        <div class="fgd"><b>Colored pencil</b><span class="fgt">A character with spiky gray hair peering through his fingers, in colored pencil.</span></div></li>
-      <li data-code="Sketch 02" data-short="The grin" data-detail="On lined notebook paper" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-gun.jpg" aria-label="Open the pencil drawing of a young man with a revolver larger"><img src="media/art-gun.jpg" width="1100" height="1500" alt="Pencil drawing of an anime-style young man with messy hair, grinning and pointing a revolver straight at the viewer, on lined notebook paper." loading="lazy"></button>
-        <div class="fgd"><b>The grin</b><span class="fgt">A young man grinning and pointing a revolver at the viewer, on lined notebook paper.</span></div></li>
-      <li data-code="Sketch 03" data-short="The stool" data-detail="A huge figure behind him" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-scene.jpg" aria-label="Open the pencil drawing of a boy on a stool larger"><img src="media/art-scene.jpg" width="1033" height="1500" alt="Pencil drawing of a boy in a long dark coat sitting on a stool, with a huge figure looming behind him in a wrecked building." loading="lazy"></button>
-        <div class="fgd"><b>The stool</b><span class="fgt">A boy in a long coat on a stool, with a huge figure looming behind him.</span></div></li>
-      <li data-code="Sketch 04" data-short="Portrait" data-detail="Hair over one eye" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-portrait.jpg" aria-label="Open the pencil portrait larger"><img src="media/art-portrait.jpg" width="960" height="1280" alt="Pencil portrait of a young woman with long dark hair falling over one eye." loading="lazy"></button>
-        <div class="fgd"><b>Portrait</b><span class="fgt">A young woman with long dark hair falling over one eye.</span></div></li>
-      <li data-code="Sketch 05" data-short="From behind" data-detail="Flowers in her hair" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/art-back.jpg" aria-label="Open the pencil drawing of a woman from behind larger"><img src="media/art-back.jpg" width="960" height="1280" alt="Pencil drawing of a woman seen from behind, with flowers in her hair bun and a draped top." loading="lazy"></button>
-        <div class="fgd"><b>From behind</b><span class="fgt">A woman seen from behind, with flowers in her hair bun.</span></div></li>
-    </ul>
+    <div class="folio" data-folder="art"></div>
   </div>
   <footer class="pn">44<span> / 48</span></footer>
 </section>
@@ -1114,12 +1076,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="org">Thushara Aluthge Music Academy</p>
     <p class="intro">I played the violin seriously for 8 years straight, and now I play it as a hobby. In September 2023 I passed the Trinity College London Grade 4 violin exam with Merit.</p>
     <div class="stats" style="margin-top:14px"><div><b>8 years</b><span>of serious playing</span></div><div><b>Grade 4</b><span>violin, Trinity College London</span></div><div><b>Merit</b><span>my result, 2023</span></div></div>
-    <ul class="figlist" data-folio data-folio-tint="#7a5af8" data-folio-title="Violin" data-folio-sub="Trinity College London" data-folio-line="Grade 4 · Merit · 2023" data-folio-foot="Hobbies" data-folio-mark="Merit">
-      <li data-code="Video · 1 min" data-short="Me playing" data-detail="Opens with sound" data-fit="cover" data-video="media/violin-playing.mp4"><button class="sheet zoom" type="button" data-src="media/violin-playing-poster.jpg" data-video="media/violin-playing.mp4" data-alt="About a minute of me playing the violin in a white shirt, with a music stand and a piano beside me" aria-label="Play the violin video larger, with sound"><img src="media/violin-playing-poster.jpg" width="960" height="544" alt="About a minute of me playing the violin in a white shirt, with a music stand and a piano beside me" loading="lazy"></button>
-        <div class="fgd"><b>Me playing</b><span class="fgt">About a minute of me playing the violin.</span></div></li>
-      <li data-code="Certificate" data-short="Grade 4, Merit" data-detail="Trinity College London, Sep 2023" data-zoom="fit"><button class="sheet zoom" type="button" data-src="media/violin-grade4.jpg" aria-label="Open the certificate larger"><img src="media/violin-grade4.jpg" width="1100" height="1496" alt="Trinity College London certificate awarding Supul Senuja Baddegama, student at Thushara Aluthge Music Academy, Grade 4 Violin, a Level 2 Certificate in Graded Examination in Music Performance, with Merit, dated September 2023." loading="lazy"></button>
-        <div class="fgd"><b>Grade 4 certificate</b><span class="fgt">Trinity College London, Grade 4 violin with Merit, September 2023.</span></div></li>
-    </ul>
+    <div class="folio" data-folder="violin"></div>
   </div>
   <footer class="pn">46<span> / 48</span></footer>
 </section>
@@ -1278,15 +1235,17 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 /* Results folder: a frosted plastic folder on a dark desk, rebuilt without React from the "Frosted Folder Lookbook" component on 21st.dev.
    It tilts toward the mouse; when its page opens, the binder clip comes off, the cover swings open and the charts slide out. */
 .has-folio>.figlist{display:none}
-.ffl-root{position:relative;overflow:hidden;width:100%;height:560px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line),inset 0 3px 14px var(--ffl-in);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate;flex:none;
+/* folders: --folder-color sets the color of every folder at once; one folder can have its own color in FOLDERS (in the script) */
+:root{--folder-color:#ffffff}
+.ffl-root{position:relative;overflow:visible;width:100%;height:560px;background:transparent;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate;flex:none;
   --ffl-c0:var(--ffl-tint);--ffl-sh:rgba(70,50,10,.34);--ffl-in:rgba(60,45,10,.10);--ffl-paper:#fdfcf8;--ffl-label:#fdfcf8}
 @media (prefers-color-scheme:dark){.ffl-root{--ffl-c0:color-mix(in srgb,var(--ffl-tint) 84%,#000);--ffl-sh:rgba(0,0,0,.62);--ffl-in:rgba(0,0,0,.5);--ffl-paper:#f4f1e8;--ffl-label:#ece7da}}
 @supports (color:light-dark(#000,#fff)){.ffl-root{--ffl-c0:light-dark(var(--ffl-tint),color-mix(in srgb,var(--ffl-tint) 84%,#000));--ffl-sh:light-dark(rgba(70,50,10,.34),rgba(0,0,0,.62));--ffl-in:light-dark(rgba(60,45,10,.10),rgba(0,0,0,.5));--ffl-paper:light-dark(#fdfcf8,#f4f1e8);--ffl-label:light-dark(#fdfcf8,#ece7da)}}
 .ffl-root img{max-width:none}
-.ffl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-c0) 16%,transparent),transparent 72%)}
+.ffl-glow{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-c0) 16%,transparent),transparent 72%)}
 .ffl-rig{position:absolute;inset:0;perspective:1900px}
 .ffl-shell{position:absolute;left:0;top:0;perspective:2600px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-c0) 80%,#000),color-mix(in srgb,var(--ffl-c0) 64%,#000) 55%,color-mix(in srgb,var(--ffl-c0) 72%,#000));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-c0) 52%,#000),0 34px 64px -28px var(--ffl-sh)}
+.ffl-back{position:absolute;inset:0;z-index:1;border-radius:3px 11px 11px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-c0) 80%,#000),color-mix(in srgb,var(--ffl-c0) 64%,#000) 55%,color-mix(in srgb,var(--ffl-c0) 72%,#000));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-c0) 66%,#000),0 34px 64px -28px var(--ffl-sh)}
 .ffl-tab{position:absolute;z-index:1;left:100%;top:52%;width:3.6%;height:25%;margin-left:-1px;border-radius:0 7px 7px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--ffl-c0) 88%,#fff),color-mix(in srgb,var(--ffl-c0) 82%,#000));box-shadow:inset -1px 0 0 color-mix(in srgb,var(--ffl-c0) 60%,#000)}
 .ffl-paper{position:absolute;z-index:1;border-radius:2px;background:linear-gradient(180deg,#f3efe4,#e6e0d1);box-shadow:0 0 0 1px rgba(60,45,15,.12),0 6px 16px -8px rgba(40,25,0,.45)}
 .ffl-ruled::after{content:"";position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(110,85,35,.13) 3.2% 3.5%)}
@@ -1303,11 +1262,11 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .ffl-tight .ffl-code{display:none}
 .ffl-det{grid-column:1/-1;font-size:.86em;color:#5c5b57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(40,30,10,.14),0 26px 44px -14px var(--ffl-sh)}
-.ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;background:linear-gradient(90deg,rgba(0,0,0,.13),transparent 7%,transparent 93%,rgba(0,0,0,.08)),linear-gradient(180deg,color-mix(in srgb,var(--ffl-c0) 84%,#fff),var(--ffl-c0) 32%,color-mix(in srgb,var(--ffl-c0) 90%,#000));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-c0) 62%,#000),inset 0 1px 0 rgba(255,255,255,.34)}
+.ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;background:linear-gradient(90deg,rgba(0,0,0,.13),transparent 7%,transparent 93%,rgba(0,0,0,.08)),linear-gradient(180deg,color-mix(in srgb,var(--ffl-c0) 84%,#fff),var(--ffl-c0) 32%,color-mix(in srgb,var(--ffl-c0) 90%,#000));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-c0) 72%,#000),inset 0 1px 0 rgba(255,255,255,.34)}
 .ffl-cover::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay;pointer-events:none}
 .ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(255,250,236,var(--ffl-fl,0)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx,50%) var(--ffl-ly,38%),rgba(255,249,232,.24),rgba(255,249,232,.05) 46%,transparent 70%)}
 .ffl-face{position:absolute;inset:0;transition:opacity .08s linear}
-.ffl-head{position:absolute;left:13.5%;top:27%;max-width:76%;display:grid;row-gap:.9em;padding:1.5em 1.7em 1.45em;background:var(--ffl-label);border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.14),0 5px 12px -5px rgba(0,0,0,.34);text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:#5c5b57}
+.ffl-head{position:absolute;left:13.5%;top:27%;max-width:76%;display:grid;row-gap:.9em;padding:1.5em 1.7em 1.45em;background:var(--ffl-label);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.14),0 5px 12px -5px rgba(0,0,0,.34);text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:#5c5b57}
 .ffl-head p{margin:0;white-space:nowrap}
 .ffl-head .ffl-title{margin:0 0 .25em;font-size:var(--ffl-t);font-weight:600;letter-spacing:.2em;color:#141414}
 .ffl-head .ffl-by{margin-top:.35em;padding-top:1em;border-top:1px solid rgba(20,20,20,.15);color:#141414}
@@ -1320,8 +1279,8 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .ffl-bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 .ffl-hint{position:absolute;left:0;right:0;margin:0 auto;width:max-content;height:26px;display:flex;align-items:center;gap:.9em;padding:0 14px;border:0;background:none;cursor:pointer;color:var(--mute);font:inherit;font-size:10px;line-height:1;letter-spacing:.3em;text-transform:uppercase;border-radius:999px;transition:color .25s}
 .ffl-hint:hover{color:var(--ink)}
-.ffl-hint:focus-visible{outline:1px solid var(--ffl-c0);outline-offset:2px}
-.ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ffl-c0);box-shadow:0 0 8px var(--ffl-c0)}
+.ffl-hint:focus-visible{outline:1px solid var(--arm);outline-offset:2px}
+.ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--arm);box-shadow:0 0 8px var(--arm)}
 @media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}
 </style>
 <style>
@@ -1330,6 +1289,10 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 </style>
 <style>
 .stats.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin:4px 0 0}.stats.g4 b{font-size:24px}.stats.g4 span{font-size:12.5px;line-height:1.35;max-width:none}
+</style>
+<style>
+.pg p.body{margin:0 0 4px;line-height:1.5}
+.pg .nextp{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;padding:10px 14px;border:0;border-left:3px solid var(--arm);background:color-mix(in srgb,var(--arm) 9%,transparent);border-radius:0 8px 8px 0;font:inherit;color:inherit;text-align:left;line-height:1.45;cursor:pointer;transition:background .2s}.pg .nextp:hover{background:color-mix(in srgb,var(--arm) 16%,transparent)}.pg .nextp:focus-visible{outline:2px solid var(--arm);outline-offset:2px}.pg .nextp span{font-weight:600;margin-left:4px}
 </style>
 <style id="laptop-ui">
 /* laptop: the shadow where the pages meet the spine is one fixed strip above the pages, so the middle keeps its dip while a page turns over it */
@@ -1353,7 +1316,7 @@ html.ready.spread .ctrl .btn:disabled{opacity:.3}
 html.ready.spread #where{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* velocity dipole pages on the laptop: the demo fills its page; charts sit in a list with text beside them */
-html.ready.spread .demopg .dframe{flex:1 1 auto;min-height:0;display:flex}
+html.ready.spread .demopg .dframe{flex:1 1 auto;min-height:0;display:flex;margin-bottom:4px}
 html.ready.spread .demopg .demo{flex:1 1 auto;height:auto;min-height:0}
 html.ready.spread .figlist{gap:14px}
 html.ready.spread .figlist li{display:grid;grid-template-columns:212px minmax(0,1fr);gap:16px;align-items:center}
@@ -1522,7 +1485,8 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .ent button{min-height:64px;padding:14px 0}
 .single .ent small{font-size:13.5px}.single .ent b{font-size:18px}.single .ent .d{font-size:15px;line-height:1.5}
 .single .rk small,.single .rk span{font-size:14.5px}
-.single .ladder li{font-size:14.5px;padding:7px 12px}
+.single .ladder li{font-size:13.5px;padding:6px 11px}
+html.ready.spread .ladder{margin-bottom:14px}
 .single .fav{padding:24px 22px 26px}.single .fav .ft{font-size:32px}.single .fav .fd{font-size:17px;line-height:1.55}
 .single .fsw{gap:8px;margin-top:14px}.single .fsw button{font-size:15px;min-height:46px}
 .single .fig66,.single .fig70,.single .fig84,.single .artfeat{width:100%}
@@ -1576,11 +1540,59 @@ html.ready.single #where{font-size:14px}
 }
 
 /* picture folders on phones: a fixed-height desk under the heading */
-.single .has-folio>.ffl-root{height:540px;margin-top:4px}
+.single .has-folio>.ffl-root{height:460px;margin-top:4px}
 .single .ffl-code{display:none}
 </style>
 <script>
 {
+/* ================================ FOLDERS ================================
+   Every folder in the book is set here, and a page shows one with <div class="folio" data-folder="NAME"></div>.
+   color   leave it out for the default white (--folder-color in the CSS changes every folder at once),
+           or give one folder its own color, e.g. color:'#7a5af8'
+   title, sub, line, foot   the words on the paper label;  mark   the word pressed into the cover
+   ratio   print height ÷ width (taller prints for portrait drawings); leave it out for square-ish prints
+   items   up to 6 prints, shown in this order. Move a print to another folder by moving its line.
+           pic: the picture (for a video, its still frame), w/h: its size in pixels,
+           name/tag/note: the caption, alt: what a screen reader says,
+           video: plays that video in the print, fill:true crops the picture to fill the print,
+           focus:'50% 30%' picks the part that stays in view, open:'fit' opens it fitted to the screen
+           (pictures otherwise open full width so small print can be read).
+   ========================================================================= */
+const FOLDERS={
+  simulation:{title:"Results",sub:"Velocity dipole simulation",line:"Video · 3 charts",foot:"THEMIS · UTK",mark:"Dipole",items:[
+    {video:"media/dipole_simulation.mp4",pic:"media/dipole_simulation-poster.jpg",w:1400,h:980,name:"The crossings",tag:"Video · 12 s",note:"Standard on top, dipole below",fill:true,alt:"Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9."},
+    {pic:"media/sim_six_panels.png",w:2312,h:1853,name:"Robot paths",tag:"Chart 01",note:"Same push, three speeds",alt:"Six panels comparing robot paths at the same push strength, 9, while one obstacle crosses at three speeds. Standard method, top row: with a slower obstacle the robot passes in front, closest 18 cm; at the same speed it passes in front, closest 12 cm; with a faster obstacle it passes behind, closest 9 cm. Velocity dipole, bottom row: in front of the slower obstacle, closest 18 cm; behind the same-speed obstacle, closest 16 cm; behind the faster obstacle, closest 23 cm. A note says the standard method at the paper's push of 25 gives 26, 18 and 15 cm."},
+    {pic:"media/sim_results_table.png",w:2800,h:2200,name:"2,000 crossings",tag:"Chart 02",note:"Collisions and gaps",alt:"Results from 2,000 random crossings, with obstacles at 0.3 to 2.5 times the robot's speed, the same cases for every method. Collisions: standard method at push 25, the paper's setting, 75 of 2,000 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.8 cm. Time to goal: 21.8, 19.5 and 19.7 s. By obstacle speed: no method collided with slow obstacles; at about equal speed only the standard method at push 9 did, 0.7%; with fast obstacles the standard method collided in 6.6% and 12.1% of runs, against 2.1% for the velocity dipole."},
+    {pic:"media/sim_gain_chart.png",w:2000,h:1320,name:"Push strength",tag:"Chart 03",note:"Push for a safe pass",alt:"Line chart of the closest approach to the obstacle against push strength from 0 to 40, for an equal-speed crossing. The velocity dipole line stays above the standard method line. It reaches a 16 cm safe pass at a push of about 9, while the standard method needs about 18. A shaded band shows the other ellipse shapes tried for the dipole."},
+  ]},
+  firstGlobal:{title:"FIRST Global",sub:"Challenge 2024",line:"Team Sri Lanka · 6th of 193",foot:"Lead programmer",mark:"Athens",items:[
+    {pic:"media/fg2024-team.jpg",w:1280,h:960,name:"Team Sri Lanka",tag:"Photo",note:"Medals around our robot",fill:true,open:"fit",alt:"Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens"},
+    {pic:"media/fg2024-rankings.jpg",w:1036,h:1148,name:"Final rankings",tag:"Photo",note:"6th, ranking score 104.36",alt:"Final rankings table from the FIRST Global Challenge 2024: 1 Team Kazakhstan, 129.27; 2 Team United Arab Emirates, 121.64; 3 Team People's Republic of China, 118.18; 4 Team Greece, 112.73; 5 Team Romania, 112.45; 6 Team Sri Lanka, 104.36, highlighted; 7 Team Uzbekistan, 102.55."},
+    {video:"media/fg2024-lift-test.mp4",pic:"media/fg2024-lift-test-poster.jpg",w:960,h:540,name:"Lift test",tag:"Video · 35 s",note:"Panels open, four balls go up",fill:true,alt:"35-second test: the robot opens its white side panels, four balls are loaded into it by hand, and it lifts them high and lets them go"},
+    {video:"media/fg2024-practice-40s.mp4",pic:"media/fg2024-practice-poster.jpg",w:848,h:480,name:"Practice run",tag:"Video · 40 s",note:"Balls to the box, then up",fill:true,alt:"40-second practice run: the team drives the robot, which carries balls to the wooden box and lifts them to the top"},
+  ]},
+  ftc:{title:"FIRST Tech",sub:"Challenge 2023–24",line:"Team 24868 · 8th of 60+",foot:"Lead programmer",mark:"Goa",items:[
+    {pic:"media/ftc2023-robot.jpg",w:1400,h:1050,name:"Our robot",tag:"Photo",note:"On the workbench",open:"fit",alt:"The FTC robot, built from slotted aluminum channels with a pair of angled arms and roller wheels, on a white workbench with screwdrivers and markers around it"},
+    {pic:"media/ftc-education-times.jpg",w:899,h:889,name:"Education Times",tag:"Article",note:"First team from Sri Lanka",open:"fit",alt:"Photo of an Education Times web page headlined Elizabeth Moir Team School Flies to Goa for FIRST Tech Challenge 2024, with a photo of three team members in blue Moir Robotics jerseys."},
+  ]},
+  lunabotics:{title:"Lunabotics",sub:"NASA competition",line:"14th of 47 teams",foot:"Control systems",mark:"Rover",items:[
+    {pic:"media/lunabotics-rover.jpg",w:1400,h:1400,name:"The rover",tag:"Photo",note:"In the sand pit, hopper full",fill:true,focus:"50% 62%",open:"fit",alt:"The team's tracked lunar rover in a sand pit on campus, with sand in its steel hopper and a brick university building behind it"},
+    {pic:"media/lunabotics-lidar-desk.jpg",w:1206,h:670,name:"LiDAR in RViz",tag:"Photo",note:"The sensor and its 3D point cloud",open:"fit",alt:"A laptop showing a 3D LiDAR point cloud in RViz, with the LiDAR sensor on the desk beside it"},
+    {video:"media/lunabotics-lidar-full.mp4",pic:"media/lunabotics-lidar-full-poster.jpg",w:480,h:854,name:"Live scan",tag:"Video · 6 s",note:"Points updating in RViz",fill:true,focus:"50% 26%",alt:"6-second phone video of a laptop screen: LiDAR scan points updating live in RViz"},
+  ]},
+  art:{title:"Sketchbook",sub:"Pencil and colored pencil",line:"5 drawings · anime style",foot:"Hobbies",mark:"Sketch",ratio:1.3,items:[
+    {pic:"media/art-color.jpg",w:1077,h:1500,name:"Colored pencil",tag:"Sketch 01",note:"Peering through his fingers",open:"fit",alt:"Colored pencil drawing of an anime-style character with spiky gray hair, peering through the fingers of both hands, in a gray and orange outfit with a mask at the collar."},
+    {pic:"media/art-gun.jpg",w:1100,h:1500,name:"The grin",tag:"Sketch 02",note:"On lined notebook paper",open:"fit",alt:"Pencil drawing of an anime-style young man with messy hair, grinning and pointing a revolver straight at the viewer, on lined notebook paper."},
+    {pic:"media/art-scene.jpg",w:1033,h:1500,name:"The stool",tag:"Sketch 03",note:"A huge figure behind him",open:"fit",alt:"Pencil drawing of a boy in a long dark coat sitting on a stool, with a huge figure looming behind him in a wrecked building."},
+    {pic:"media/art-portrait.jpg",w:960,h:1280,name:"Portrait",tag:"Sketch 04",note:"Hair over one eye",open:"fit",alt:"Pencil portrait of a young woman with long dark hair falling over one eye."},
+    {pic:"media/art-back.jpg",w:960,h:1280,name:"From behind",tag:"Sketch 05",note:"Flowers in her hair",open:"fit",alt:"Pencil drawing of a woman seen from behind, with flowers in her hair bun and a draped top."},
+  ]},
+  violin:{title:"Violin",sub:"Trinity College London",line:"Grade 4 · Merit · 2023",foot:"Hobbies",mark:"Merit",items:[
+    {video:"media/violin-playing.mp4",pic:"media/violin-playing-poster.jpg",w:960,h:544,name:"Me playing",tag:"Video · 1 min",note:"Opens with sound",fill:true,alt:"About a minute of me playing the violin in a white shirt, with a music stand and a piano beside me"},
+    {pic:"media/violin-grade4.jpg",w:1100,h:1496,name:"Grade 4, Merit",tag:"Certificate",note:"Trinity College London, Sep 2023",open:"fit",alt:"Trinity College London certificate awarding Supul Senuja Baddegama, student at Thushara Aluthge Music Academy, Grade 4 Violin, a Level 2 Certificate in Graded Examination in Music Performance, with Merit, dated September 2023."},
+  ]},
+};
+
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1652,18 +1664,19 @@ safe('semfill',()=>{const sem=$('.sem.prog');if(!sem)return;const pg=sem.closest
 
 /* picture folders: a frosted plastic folder (rebuilt from the "Frosted Folder Lookbook" idea on 21st.dev). It opens by itself
    when its page opens, so the charts show without a click; click a chart for full size, click the folder to close or reopen it. */
-safe('folio',()=>{let idx=0;for(const host of $$('.figlist[data-folio]'))mkFolio(host,idx++)});
+safe('folio',()=>{let idx=0;for(const host of $$('.folio[data-folder]'))mkFolio(host,idx++)});
 function mkFolio(host,idx){
-  const pg=host.closest('.pg'),inn=host.parentElement,cfg=host.dataset;if(!pg)return;
+  const pg=host.closest('.pg'),inn=host.parentElement,F=FOLDERS[host.dataset.folder];if(!pg||!F)return;
+  const cfg={folioTitle:F.title,folioSub:F.sub,folioLine:F.line,folioFoot:F.foot,folioMark:F.mark,folioRatio:F.ratio,folioTint:F.color};
   const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const items=[...host.children].slice(0,6).map((li,i)=>{const im=$('img',li),b=$('b',li);return{src:im.getAttribute('src'),alt:im.getAttribute('alt')||'',w:im.getAttribute('width'),h:im.getAttribute('height'),code:li.dataset.code||('Chart 0'+(i+1)),title:li.dataset.short||(b?b.textContent:''),detail:li.dataset.detail||'',fit:li.dataset.fit||'contain',video:li.dataset.video||'',screen:li.dataset.zoom==='fit',pos:li.dataset.pos||''}});
+  const items=(F.items||[]).slice(0,6).map(it=>({src:it.pic,alt:it.alt||'',w:it.w,h:it.h,code:it.tag||'',title:it.name||'',detail:it.note||'',fit:it.fill?'cover':'contain',video:it.video||'',screen:it.open==='fit',pos:it.focus||''}));
   const n=items.length;if(!n)return;
   const ASPECT=.75,SPINE=.07,HINT_H=26,PR=+(cfg.folioRatio||1.02),cl=v=>v<0?0:v>1?1:v;
   const PAPER=[{dx:.05,dy:-.04,w:.9,h:.955,r:-1.6},{dx:.062,dy:.004,w:.94,h:.93,r:1.1},{dx:.055,dy:.036,w:.86,h:.96,r:-.5}];
   const STACK=[{dx:-.02,r:-2.2},{dx:.025,r:1.4},{dx:-.01,r:-.8},{dx:.015,r:.6},{dx:-.005,r:1.8},{dx:.02,r:-1.2}],SPREAD=[-3,1.6,-1.4,2.8,-2.2,1.2];
   function layoutFor(W,H){
     const compact=W<700,g=compact?16:W<1100?40:56,vp=compact?18:28,cy=(H-vp-HINT_H)/2,areaH=cy*2-vp*2;
-    const fh=Math.max(120,Math.round(compact?Math.min(areaH/1.14,(W-g*2)/1.1/ASPECT):Math.min(areaH/1.3,H*.66,(W/2-g)/1.23/ASPECT))),fw=Math.round(fh*ASPECT);
+    const fh=Math.max(120,Math.round(compact?Math.min(areaH/1.14,(W-g*2)/1.1/ASPECT,(W-14)/1.9/ASPECT):Math.min(areaH/1.3,H*.66,(W/2-g)/1.23/ASPECT))),fw=Math.round(fh*ASPECT);
     const closed={x:W/2-fw/2,y:cy-fh/2},cols=compact?(n>=5?3:2):Math.max(1,n),rows=Math.ceil(n/cols),gap=Math.max(12,Math.round(fw*.06));
     const turn=Math.sin(((compact?1.5:3)*Math.PI)/180)*(PR/2);
     const pw=Math.floor(Math.min((W-g*2-gap*(cols-1))/(cols+turn*2),fw*.66,compact?(fh*1.1-gap*(rows-1))/rows/PR:fw)),ph=Math.round(pw*PR);
@@ -1689,7 +1702,7 @@ function mkFolio(host,idx){
     if(still){S.clip=goal;S.vk=0;for(let i=0;i<n;i++){S.prints[i]=goal;S.vp[i]=0}}
     return still}
   function pose(L,S,lift){
-    const angle=cl(S.cover)*180,cos=Math.cos(angle*Math.PI/180),leftEdge=L.compact?0:Math.min(0,SPINE*L.fw+(1-SPINE)*L.fw*cos);
+    const angle=cl(S.cover)*180,cos=Math.cos(angle*Math.PI/180),leftEdge=Math.min(0,SPINE*L.fw+(1-SPINE)*L.fw*cos);
     const bx=L.W/2-(leftEdge+L.fw)/2,by=L.closed.y,prints=[];
     for(let i=0;i<n;i++){const k=STACK[i%6],p=S.prints[i],pc=cl(p),hx=bx+L.fw*(.535+k.dx),hy=by+L.fh*(.04+i*.012)+L.ph/2-lift*(1-cl(S.cover*6))*(.06+.012*i)*L.fh,c=L.cards[i];
       const swing=Math.max(-5,Math.min(5,S.vp[i]*1.5))*(c.x<hx?1:-1);
@@ -1701,7 +1714,7 @@ function mkFolio(host,idx){
   /* build the folder */
   const U='fflx'+idx;
   const root=document.createElement('div');root.className='ffl-root';
-  root.style.setProperty('--ffl-tint',cfg.folioTint||'var(--arm)');
+  root.style.setProperty('--ffl-tint',cfg.folioTint||'var(--folder-color)');
   const papers=PAPER.map((k,i)=>'<div class="ffl-paper'+(i===PAPER.length-1?' ffl-ruled':'')+'" aria-hidden="true" style="left:'+((.5+k.dx-k.w/2)*100).toFixed(2)+'%;top:'+((.5+k.dy-k.h/2)*100).toFixed(2)+'%;width:'+(k.w*100).toFixed(2)+'%;height:'+(k.h*100).toFixed(2)+'%;transform:rotate('+k.r+'deg)"></div>').join('');
   const sheetsHtml=items.map(it=>(it.video
     ?'<button type="button" class="ffl-sheet zoom" data-src="'+esc(it.src)+'" data-video="'+esc(it.video)+'" data-alt="'+esc(it.alt)+'" aria-label="Play the '+esc(it.title)+' video larger" tabindex="-1" aria-hidden="true"><span class="ffl-in"><span class="ffl-photo vid"><video class="inview" src="'+esc(it.video)+'" poster="'+esc(it.src)+'"'+(it.pos?' style="object-position:'+esc(it.pos)+'"':'')+' muted loop playsinline preload="none" aria-hidden="true"></video></span>'
