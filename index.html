@@ -398,7 +398,6 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li><b>Dr. Rible accepted my proposal</b> in Nov 2026. The simulation and demo are done; next is the real robot, tracking obstacles with its <b>ZED stereo cameras</b>.</li>
       <li>The paper never gives the push's direction, so I <b>confirmed it with one of its authors</b> and rebuilt it from the paper's figures.</li>
     </ul>
-    <div class="stats g3" style="margin-top:16px"><div><b>1.2%</b><span>collisions in my simulation, vs 3.8% for the standard method</span></div><div><b>2,000</b><span>random crossings, the same for every method</span></div><div><b>½</b><span>the push strength needed for a safe pass</span></div></div>
   </div>
   <footer class="pn">7<span> / 50</span></footer>
 </section>
@@ -891,10 +890,20 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="org">Control Systems Team Member · Student Space Technology Association · Aug 2025 – present</p>
     <ul class="pts">
       <li>Cut setup time from <b>~1 hour to ~2.5 minutes</b> by building a containerized ROS 2 development environment with Docker.</li>
-      <li>Reduced SLAM bringup time by <b>~95%</b> by automating launch configurations for 4 navigation components.</li>
-      <li>Improved rover mapping via a <b>ROS 2 LiDAR SLAM pipeline</b> (slam_toolbox, custom PointCloud2-to-LaserScan node).</li>
       <li>Enabling behavior tree testing in simulation by developing a <b>Gazebo environment</b>, starting with a grid search pattern.</li>
       <li>Placed <b>14th out of 47</b> qualifying teams at NASA's Lunabotics Competition.</li>
+    </ul>
+    <h4 class="sub">My LiDAR SLAM setup <small>first pull request, merged Apr 2026</small></h4>
+    <ol class="flow">
+      <li><b>Unitree LiDAR</b><span>3D point cloud</span></li>
+      <li><b>cloud_to_scan</b><span>my node, 3D to 2D</span></li>
+      <li><b>slam_toolbox</b><span>matches scans</span></li>
+      <li><b>Map</b><span>updated every second</span></li>
+    </ol>
+    <ul class="pts">
+      <li>Wrote <b>cloud_to_scan</b> to flatten the 3D point cloud into a <b>360° scan</b>: 1° slices, nearest point in each.</li>
+      <li>One launch file starts all <b>4 parts</b> (LiDAR driver, my node, slam_toolbox, frames), cutting bringup time <b>~95%</b>.</li>
+      <li>Tuned slam_toolbox to use every scan, plus a second config to <b>localize on a saved map</b>.</li>
     </ul>
   </div>
   <footer class="pn">35<span> / 50</span></footer>
@@ -1331,6 +1340,7 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .methods p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
 .methods p.weak{color:var(--ink)}
 .methods p.weak i{font-style:normal;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e0531f;margin-right:7px}
+.pg h4.sub small{font:500 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute);margin-left:8px}
 .chips2.limits{margin:12px 0 4px}
 .pg h3+p.intro{margin-top:10px}
 .pg p.body+p.body{margin-top:10px}
