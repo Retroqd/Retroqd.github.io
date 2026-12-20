@@ -893,19 +893,20 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <ul class="pts">
       <li>Cut setup time from <b>~1 hour to ~2.5 minutes</b> by building a containerized ROS 2 development environment with Docker.</li>
       <li>Enabling behavior tree testing in simulation by developing a <b>Gazebo environment</b>, starting with a grid search pattern.</li>
-      <li>Placed <b>14th out of 47</b> qualifying teams at NASA's Lunabotics Competition.</li>
+      <li>Placed <b>14th out of 47</b> qualifying teams at the NASA competition.</li>
     </ul>
-    <h4 class="sub">My LiDAR SLAM setup <small>first pull request, merged Apr 2026</small></h4>
+    <h4 class="sub">My LiDAR SLAM setup <small>first pull request · 11 files · Apr 2026</small></h4>
     <ol class="flow">
-      <li><b>Unitree LiDAR</b><span>3D point cloud</span></li>
-      <li><b>cloud_to_scan</b><span>my node, 3D to 2D</span></li>
+      <li><b>Unitree</b><span>3D LiDAR</span></li>
+      <li><b>cloud_to_scan</b><span>flattens to 2D</span></li>
       <li><b>slam_toolbox</b><span>matches scans</span></li>
-      <li><b>Map</b><span>updated every second</span></li>
+      <li><b>Map</b><span>every second</span></li>
     </ol>
     <ul class="pts">
-      <li>Wrote <b>cloud_to_scan</b> to flatten the 3D point cloud into a <b>360° scan</b>: 1° slices, nearest point in each.</li>
-      <li>One launch file starts all <b>4 parts</b> (LiDAR driver, my node, slam_toolbox, frames), cutting bringup time <b>~95%</b>.</li>
-      <li>Tuned slam_toolbox to use every scan, plus a second config to <b>localize on a saved map</b>.</li>
+      <li>Wrote <b>cloud_to_scan</b> in Python: raw PointCloud2 bytes in, a <b>360° LaserScan</b> out, keeping the nearest point in each <b>1° slice</b>.</li>
+      <li>Created the <b>lunabot_bringup</b> ROS 2 package: one launch file starts all <b>4 parts</b>, cutting bringup time <b>~95%</b>.</li>
+      <li>Added a fixed <b>odom → base_link</b> frame so SLAM works from <b>LiDAR scans alone</b>, without wheel odometry.</li>
+      <li>Tuned slam_toolbox to use <b>every scan, even standing still</b>, plus a second config to <b>localize on a saved map</b>.</li>
     </ul>
   </div>
   <footer class="pn">35<span> / 50</span></footer>
@@ -1421,6 +1422,7 @@ html.ready.spread .edge::after{display:none}
 </style>
 
 <style id="phone-ui">
+.single .pg h4.sub small{display:block;margin:6px 0 0;line-height:1.3}
 .single .stats.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.single .stats.g4 b{font-size:26px}.single .stats.g4 span{font-size:14px}
 /* ===== PHONE UI: one page at a time (html.single): phones, tablets held upright and small windows.
    Every rule here starts with .single, so nothing in this block can change the laptop book. ===== */
