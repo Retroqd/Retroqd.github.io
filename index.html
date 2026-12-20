@@ -53,7 +53,7 @@ nav.top{position:relative;z-index:30;display:flex;align-items:center;gap:12px;he
   <button class="brand" type="button" data-go="pg-cover">Supul Baddegama</button>
   <button class="nl" type="button" data-go="pg-about">Contact</button>
   <button class="btn go" type="button" data-tour aria-label="Start or stop flipping through the book"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l5.5-5.5zM8.5 2.5v11L14 8z" fill="currentColor"/></svg><span class="tl" data-l="Flip through">Flip through</span></button>
-  <button class="btn" type="button" id="reset" hidden aria-label="Stop and close the book"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3.2 2.6v3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl">Reset</span></button>
+  <button class="btn" type="button" id="reset" hidden aria-label="Close the book and go back to the cover"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tl">Close book</span></button>
 </nav>
 
 <style>
@@ -128,6 +128,8 @@ html.ready #pages{display:none}
     <nav class="tabs" aria-label="Section tabs">
       <button type="button" data-go="pg-about">About me</button><button type="button" data-go="pg-s-exp">Experience</button><button type="button" data-go="pg-s-proj">Projects</button><button type="button" data-go="pg-s-comp">Competitions</button><button type="button" data-go="pg-s-hob">Hobbies</button>
     </nav>
+    <button class="closebk" type="button" aria-label="Close the book and go back to the cover"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Close</span></button>
+    <p class="cover-hint" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M38 20C26 20 14 16 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 13L5.5 5.5 13 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drag this corner with your cursor to open the book. You can turn every page this way, without the Next and Back buttons.</span></p>
   </div>
 
 <style>
@@ -1345,7 +1347,19 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .pg h3+p.intro{margin-top:10px}
 .pg p.body+p.body{margin-top:10px}
 </style>
+<style>
+.closebk,.cover-hint{display:none}
+</style>
 <style id="laptop-ui">
+html.ready.spread .closebk{all:unset;box-sizing:border-box;position:absolute;left:calc(100% + 6px + var(--tr,0px));top:4px;display:flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px;border-radius:0 9px 9px 0;background:var(--bg2);border:1px solid var(--line);border-left:0;font:600 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;box-shadow:2px 3px 8px -5px rgba(0,0,0,.3);transition:opacity .3s,color .2s}
+html.ready.spread .closebk svg{width:11px;height:11px}
+@media (hover:hover){html.ready.spread .closebk:hover{color:var(--ink)}}
+html.ready.spread .closebk:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+html.ready.spread #book.closed0 .closebk,html.ready.spread #book.closed1 .closebk{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html.ready.spread .cover-hint{display:flex;align-items:flex-start;gap:8px;position:absolute;left:calc(100% + 16px + var(--tr,0px));bottom:14px;width:calc(212px / var(--bk,1));margin:0;font:500 calc(12.5px / var(--bk,1))/1.45 Inter,system-ui,sans-serif;color:var(--mute);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none}
+html.ready.spread .cover-hint svg{flex:none;width:2.3em;height:1.4em;margin-top:.1em;transform:scaleY(-1)}
+html.ready.spread #book.closed0 .cover-hint{opacity:1;visibility:visible;transition:opacity .5s .3s,visibility 0s}
+@media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){html.ready.spread .cover-hint{display:none}}
 /* laptop: the shadow where the pages meet the spine is one fixed strip above the pages, so the middle keeps its dip while a page turns over it */
 html.ready.spread .spine{display:block;position:absolute;top:0;bottom:0;width:46px;z-index:3;pointer-events:none;transition:opacity .3s ease}
 html.ready.spread .spine.l{right:50%;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:var(--o0,1)}
@@ -1887,7 +1901,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
      place()};
   const place=()=>{const end=mode==='spread'&&cur===leaves.length,start=mode==='spread'&&cur===0;
     book.classList.toggle('closed0',start);book.classList.toggle('closed1',end);
-    const shift=start?-W/2:end?W/2:0;book.style.transform=`translateX(${(shift*k+ox).toFixed(1)}px) scale(${k.toFixed(4)})`;
+    const shift=start?-W/2:end?W/2:0;book.style.transform=`translateX(${(shift*k+ox).toFixed(1)}px) scale(${k.toFixed(4)})`;book.style.setProperty('--bk',k.toFixed(4));
     /* laptop: Back sits just left of the book and Next just right of it, at mid height */
     if(mode==='spread'){const r=desk.getBoundingClientRect(),cx=r.left+r.width/2+ox,ext=((start||end)?W/2:W)*k+18*k+16+26,c=$('.ctrl');
       c.style.setProperty('--lx',(cx-ext).toFixed(1)+'px');c.style.setProperty('--rx',(cx+ext).toFixed(1)+'px');c.style.setProperty('--cy',(r.top+r.height/2).toFixed(1)+'px')}
@@ -1931,6 +1945,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     const ns=v.map(i=>faces[i].dataset.pn).filter(Boolean),ch=[...new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean))].join(' · ');
     return(ns.length>1?`Pages ${ns[0]}–${ns[1]}`:`Page ${ns[0]}`)+` of ${TOT}`+(ch?` · ${ch}`:'')};
   const ui=()=>{where.textContent=label();prev.disabled=cur<=0;next.disabled=cur>=maxS();
+    {const rs=document.getElementById('reset');if(rs)rs.hidden=!(cur>0||rs.dataset.touring==='1')}
     const v=shown(cur),chs=new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean));
     tabs.forEach(t=>{const f=faces[idx(t.dataset.go)];t.setAttribute('aria-current',String(!!f&&chs.has(f.dataset.chap)))});
        const cs=$('.chips'),a=cs&&mode==='single'&&$('.chips [aria-current=true]');
@@ -1954,11 +1969,12 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
 
   /* tour: turns a page every few seconds; Stop, Reset or any hand turn ends it */
   const tb=$$('[data-tour]'),reset=$('#reset');let tourT=0,touring=false;
-  const setT=on=>{touring=on;tb.forEach(b=>{const l=$('.tl',b);if(l)l.textContent=on?'Stop':l.dataset.l;b.setAttribute('aria-pressed',String(on))});if(on)reset.hidden=false};
+  const setT=on=>{touring=on;reset.dataset.touring=on?'1':'';tb.forEach(b=>{const l=$('.tl',b);if(l)l.textContent=on?'Stop':l.dataset.l;b.setAttribute('aria-pressed',String(on))});if(on)reset.hidden=false};
   const stopTour=()=>{clearTimeout(tourT);if(touring)setT(false)};
   const step=()=>{if(!touring)return;if(cur>=maxS()){setT(false);return}go(cur+1);tourT=setTimeout(step,mode==='spread'?3800:3000)};
   tb.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(touring){stopTour();return}setT(true);if(cur>=maxS())go(0);tourT=setTimeout(step,cur===0?500:1100)}));
-  reset.addEventListener('click',()=>{stopTour();go(0);reset.hidden=true});
+  const closeBook=()=>{stopTour();go(0)};
+  reset.addEventListener('click',closeBook);$('.closebk',book).addEventListener('click',closeBook);
 
   const hand=d=>{stopTour();go(cur+d)};
   prev.addEventListener('click',()=>hand(-1));next.addEventListener('click',()=>hand(1));
