@@ -1169,7 +1169,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
             </div>
           </form>
           <div class="pp-sent" role="status" hidden>
-            <div class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="pp-mark" aria-hidden="true"><div class="pp-dots"><i></i><i></i><i></i></div><svg class="pp-tick" viewBox="0 0 24 24"><path d="M6.5 12.5l3.8 3.8 7.2-8.1"/></svg></div>
             <h3>Your letter took off</h3>
             <p>It should open in your email app, ready to send. If nothing opened, <a class="pp-open" href="mailto:supulbaddegama@gmail.com">open it here</a> or write to supulbaddegama@gmail.com.</p>
             <button type="button" class="pp-again">Write another</button>
@@ -1438,7 +1438,14 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .pp-sent h3{margin:0;font-family:Caveat,cursive;font-weight:600;font-size:42px;line-height:1}
 .pp-sent p{margin:0;font-size:16px;line-height:1.5;color:var(--mute);max-width:30ch}
 .pp-sent a{color:var(--ink);text-decoration-color:#f2a900;text-decoration-thickness:2px;text-underline-offset:3px}
+.pp-mark{display:grid;place-items:center;height:36px}
+.pp-mark>*{grid-area:1/1}
 .pp-dots{display:flex;gap:6px}
+.pp-tick{display:none;width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:50%;background:#f2a900;fill:none;stroke:#141414;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.pp-sent[data-result="sent"] .pp-dots{display:none}
+.pp-sent[data-result="sent"] .pp-tick{display:block;animation:pptick .5s cubic-bezier(.2,.9,.3,1.35) both}
+.pp-sent[data-result="failed"] .pp-mark{display:none}
+@keyframes pptick{from{opacity:0;transform:scale(.4)}}
 .pp-dots i{width:7px;height:7px;border-radius:50%;background:#f2a900;opacity:.3;animation:ppdot 1.4s ease-in-out infinite}
 .pp-dots i:nth-child(2){animation-delay:.15s}.pp-dots i:nth-child(3){animation-delay:.3s}
 @keyframes ppdot{40%{opacity:1;transform:translateY(-3px)}}
@@ -1446,7 +1453,7 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 @media (hover:hover){.pp-again:hover{background:#f2a900;color:#141414;box-shadow:inset 0 0 0 1.5px #f2a900}}
 .pp-again:focus-visible{outline:2px solid #b07d00;outline-offset:3px}
 .pp-sent[data-result="sending"] .pp-again{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.pp-paper[data-shake],.pp-sent,.pp-dots i{animation:none}}
+@media (prefers-reduced-motion:reduce){.pp-paper[data-shake],.pp-sent,.pp-dots i,.pp-sent[data-result="sent"] .pp-tick{animation:none}}
 </style>
 <style id="laptop-ui">
 html.ready.spread .pp-wrap{max-width:400px}
@@ -2041,7 +2048,8 @@ safe('paperplane',()=>{
     /* "Write another" stays hidden until FormSubmit answers (or a minute passes), so a late error can still show here */
     const wait=setTimeout(()=>{if(id===seq&&card.dataset.result==='sending')card.dataset.result='pending'},60000);
     sending.then(r=>{clearTimeout(wait);if(id!==seq)return;card.dataset.result=r.ok?'sent':'failed';card.dataset.msg=r.msg||'';
-      if(!r.ok)say("It didn't go through",'Sorry, something went wrong. ',link(mailto(d),'Send it from your email app'),' instead, or write to '+MAIL+'.')})};
+      if(r.ok)say('Your letter arrived','Thanks'+(d.name?', '+d.name:'')+". It's in my inbox now, and I'll reply to "+d.email+'.');
+      else say("It didn't go through",'Sorry, something went wrong. ',link(mailto(d),'Send it from your email app'),' instead, or write to '+MAIL+'.')})};
   form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
     const d={name:nm.value.trim(),email:em.value.trim(),message:msg.value.trim()};
     if(!d.message){err.textContent='Write a few words first.';shake();msg.focus();return}
