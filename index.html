@@ -457,9 +457,13 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat">Research</p>
     <h3 class="simt">Velocity dipole simulation <span class="devb">In development</span></h3>
     <p class="wip"><b>Work in progress:</b> this simulation is still being developed. I'm checking each equation against the original paper, and the direction of the velocity push is my own reconstruction, so the results below may change.</p>
-    <figure class="simvid">
-      <video controls muted loop playsinline preload="metadata" poster="media/dipole_forces_still.png" width="1920" height="1080" aria-label="34-second simulation, shown at 2× speed: a robot crosses the path of an obstacle that is slower than, equal to and then faster than the robot. Arrows on the robot show the goal pull, the standard push, the velocity push and their total; side panels show each push on its own, and a chart shows how strong each force is over time."><source src="media/dipole_forces.mp4" type="video/mp4"></video>
-      <figcaption>How the velocity dipole works: three forces add up to decide where the robot walks. With a slow obstacle the velocity push stays small and the standard push does most of the work. With a fast obstacle the velocity push takes over and starts steering early. Simulation, shown at 2× speed.</figcaption>
+    <figure class="simvids">
+      <figcaption>How the velocity dipole works: three forces (goal pull, standard push and velocity push) add up to decide where the robot walks. Each video shows the arrows on the robot, each push on its own, and how strong each force is over time. Simulation, shown at 2× speed.</figcaption>
+      <div class="v3">
+          <figure><video controls muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="11-second simulation at 2× speed: the obstacle moves at half the robot's speed. The velocity push stays weak and the standard push does most of the work."><source src="media/dipole_forces_slow.mp4#t=0.001" type="video/mp4"></video><figcaption><b>Slower obstacle:</b> the velocity push stays weak, so the standard push does most of the work.</figcaption></figure>
+          <figure><video controls muted loop playsinline preload="metadata" poster="media/dipole_forces_still.png" width="1920" height="1080" aria-label="11-second simulation at 2× speed: the obstacle moves at the robot's speed, and the velocity push steers the robot behind it."><source src="media/dipole_forces_equal.mp4" type="video/mp4"></video><figcaption><b>Same speed:</b> the velocity push steers the robot behind the obstacle.</figcaption></figure>
+          <figure><video controls muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="11-second simulation at 2× speed: the obstacle moves at twice the robot's speed. The velocity push is strongest and starts steering early."><source src="media/dipole_forces_fast.mp4#t=0.001" type="video/mp4"></video><figcaption><b>Faster obstacle:</b> the velocity push is strongest and starts steering early.</figcaption></figure>
+      </div>
     </figure>
     <div class="tryrow">
       <p class="tryit"><b>Try it:</b> drag the obstacle and goal, change the speeds, and use “Show a force everywhere on the map” to see each push on its own.</p>
@@ -1363,9 +1367,12 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .devb{display:inline-block;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid #e0ad2e;background:#fff3cf;color:#7a4f00;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;vertical-align:5px;white-space:nowrap}
 .wip{margin:12px 0 14px;padding:10px 13px;border:1px solid #efd58a;border-left:4px solid var(--arm);border-radius:4px 10px 10px 4px;background:#fff7dd;color:var(--ink);font-size:13.5px;line-height:1.45}
 @media (prefers-color-scheme:dark){.devb{border-color:#8a6a1d;background:#3a3020;color:#ffd977}.wip{border-color:#5a4a24;border-left-color:var(--arm);background:#2f2a1d}}
-.simvid{margin:0}
-.simvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:#fff}
-.simvid figcaption{font-size:13px}
+.simvids{margin:0}
+.simvids>figcaption{margin:0 0 10px;font-size:13px}
+.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v3 figure{margin:0;min-width:0}
+.v3 video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);background:#fff}
+.v3 figcaption{margin-top:6px;font-size:12.5px;line-height:1.4}
 .tryrow{display:flex;align-items:center;gap:14px;margin-top:14px}
 .tryit{margin:0;flex:1;font-size:14px;line-height:1.45}
 .tryrow .dfull{flex:none}
@@ -1454,7 +1461,8 @@ html.ready.spread .edge::after{display:none}
 <style id="phone-ui">
 .single .devb{vertical-align:6px}
 .single .wip,.single .tryit,.single .early p.body,.single .pstat{font-size:15px;line-height:1.5}
-.single .simvid figcaption{font-size:15px}
+.single .simvids>figcaption,.single .v3 figcaption{font-size:15px;line-height:1.5}
+.single .v3{grid-template-columns:minmax(0,1fr);gap:18px}
 .single .tryrow{flex-direction:column;align-items:flex-start;gap:12px}
 .single .early .eh{flex-wrap:wrap;row-gap:10px}
 .single .egal{width:100%}
