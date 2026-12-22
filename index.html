@@ -30,6 +30,9 @@
 @media (prefers-color-scheme:dark){:root{--bg:#11110f;--paper:#21201d;--bg2:#2a2925;--ink:#efeee9;--mute:#a8a6a0;--line:#3a3834;--grid:#ffffff0a;--board:#d99a00}}
 @supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#e6e2d8,#11110f);--paper:light-dark(#fdfcf8,#21201d);--bg2:light-dark(#f2f0e8,#2a2925);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#5c5b57,#a8a6a0);--line:light-dark(#dcd8cd,#3a3834);--grid:light-dark(#0000000b,#ffffff0a);--board:light-dark(#f2a900,#d99a00)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the book's pages are cream ruled paper, like the letter, in light and dark mode alike: only the desk and the controls around the book follow dark mode */
+:root{--rule:rgba(120,100,40,.16)}
+#leaves .face,#pages>.pg,.stk{color-scheme:light;--paper:#fffaee;--bg2:#f4eee0;--ink:#141414;--mute:#5c5b57;--line:#ddd5c3;--grid:#0000000b;color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.015em;margin:0}
@@ -82,7 +85,7 @@ html.ready #book{display:block}
 
 .face{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.bk{transform:rotateY(180deg)}
-.face.blank{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.face.blank{background-image:repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px);background-size:100% 100%;background-position:0 -9px}
 .face>.sh{position:absolute;inset:0;z-index:3;pointer-events:none;background:#000;opacity:0}
 .face>.gut{position:absolute;top:0;bottom:0;z-index:2;width:46px;pointer-events:none}
 .face.fr>.gut{left:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
@@ -133,7 +136,7 @@ html.ready #pages{display:none}
   </div>
 
 <style>
-.pg{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:30px 46px 24px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.pg{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:30px 46px 24px;background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px);background-size:100% 100%;background-position:0 -9px}
 .rh{font-size:12.5px;color:var(--mute);padding-bottom:9px;margin-bottom:20px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 .in{flex:1;display:flex;flex-direction:column;overflow:hidden}
 
@@ -1298,6 +1301,7 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
   --ffl-c0:var(--ffl-tint);--ffl-sh:rgba(70,50,10,.34);--ffl-in:rgba(60,45,10,.10);--ffl-paper:#fdfcf8;--ffl-label:#fdfcf8}
 @media (prefers-color-scheme:dark){.ffl-root{--ffl-c0:color-mix(in srgb,var(--ffl-tint) 84%,#000);--ffl-sh:rgba(0,0,0,.62);--ffl-in:rgba(0,0,0,.5);--ffl-paper:#f4f1e8;--ffl-label:#ece7da}}
 @supports (color:light-dark(#000,#fff)){.ffl-root{--ffl-c0:light-dark(var(--ffl-tint),color-mix(in srgb,var(--ffl-tint) 84%,#000));--ffl-sh:light-dark(rgba(70,50,10,.34),rgba(0,0,0,.62));--ffl-in:light-dark(rgba(60,45,10,.10),rgba(0,0,0,.5));--ffl-paper:light-dark(#fdfcf8,#f4f1e8);--ffl-label:light-dark(#fdfcf8,#ece7da)}}
+@media (prefers-color-scheme:dark){#leaves .ffl-root,#pages .ffl-root{--ffl-c0:var(--ffl-tint);--ffl-sh:rgba(70,50,10,.34);--ffl-in:rgba(60,45,10,.10);--ffl-paper:#fdfcf8;--ffl-label:#fdfcf8}}
 .ffl-root img{max-width:none}
 .ffl-glow{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 47%,color-mix(in srgb,var(--ffl-c0) 16%,transparent),transparent 72%)}
 .ffl-rig{position:absolute;inset:0;perspective:1900px}
@@ -1371,7 +1375,6 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 /* simulation pages: "In development" badge, work-in-progress note, forces video, try-it line, early check */
 .devb{display:inline-block;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid #e0ad2e;background:#fff3cf;color:#7a4f00;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;vertical-align:5px;white-space:nowrap}
 .wip{margin:12px 0 14px;padding:10px 13px;border:1px solid #efd58a;border-left:4px solid var(--arm);border-radius:4px 10px 10px 4px;background:#fff7dd;color:var(--ink);font-size:13.5px;line-height:1.45}
-@media (prefers-color-scheme:dark){.devb{border-color:#8a6a1d;background:#3a3020;color:#ffd977}.wip{border-color:#5a4a24;border-left-color:var(--arm);background:#2f2a1d}}
 .simcap{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
 .dover{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
 .dover svg{width:13px;height:13px}
@@ -1420,7 +1423,6 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .pp-tick,.pp-warn,.pp-fly{display:none;width:36px;height:36px;box-sizing:border-box;border-radius:50%}
 .pp-tick{padding:8px;background:#f2a900;fill:none;stroke:#141414;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .pp-warn{padding:7px;background:color-mix(in srgb,#c07000 16%,var(--paper));fill:none;stroke:#9a5b00;stroke-width:2.6;stroke-linecap:round}
-@media (prefers-color-scheme:dark){.pp-warn{stroke:#ffb547}}
 .pp-fly{padding:8px 9px 8px 7px;background:#141414;fill:#f2a900}
 .pp-sent[data-result="sent"] .pp-dots,.pp-sent[data-result="failed"] .pp-dots,.pp-sent[data-result="mail"] .pp-dots{display:none}
 .pp-sent[data-result="sent"] .pp-tick{display:block;animation:pptick .5s cubic-bezier(.2,.9,.3,1.35) both}
@@ -1437,7 +1439,6 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 /* page 50 is the letter paper itself. Contact (or a click on the page) tears it out along a ragged edge;
    the book then keeps the stub left in the binding and shows the inside of the back cover */
 .pg.lpg{padding:0;background:#fffaee;background-image:none;cursor:pointer;--endp:#e9dfc6}
-@media (prefers-color-scheme:dark){.pg.lpg{--endp:#191816}}
 .lpg .ppl{position:absolute;inset:0;pointer-events:none}
 .lpg .tend,.lpg .tstub{display:none}
 .pg.lpg.torn{cursor:default;background:var(--endp)}
@@ -2188,6 +2189,11 @@ safe('paperplane',()=>{
   label();
 });
 
+/* the book's pages stay cream in dark mode too, so an embedded demo is shown in its own light theme
+   (the demo switches on data-theme="light"; its code is not changed) */
+safe('demotheme',()=>{for(const f of $$('iframe')){const set=()=>{try{const d=f.contentDocument,r=d&&d.documentElement;if(!r||r.dataset.theme==='light')return;r.dataset.theme='light';f.contentWindow.dispatchEvent(new Event('resize'))}catch(_){}};
+  f.addEventListener('load',set);set()}});
+
 safe('signature',()=>{const sig=$('#pg-end .sig');if(!sig)return;const pg=sig.closest('.pg');
   pg.addEventListener('pagevis',e=>{if(e.detail){sig.classList.remove('wait','draw');void sig.getBoundingClientRect();sig.classList.add('draw')}else{sig.classList.remove('draw');sig.classList.add('wait')}})});
 
@@ -2308,7 +2314,7 @@ function mkFolio(host,idx){
     sheets.forEach(b=>{b.style.width=L.pw+'px';b.style.height=L.ph+'px'});
     const pcH=L.fh*.17;pclip.setAttribute('width',(pcH*24/94).toFixed(1));pclip.setAttribute('height',pcH.toFixed(1));pclip.style.top=(-pcH*.13).toFixed(1)+'px';
     bclip.setAttribute('width',L.bcW.toFixed(1));bclip.setAttribute('height',(L.bcW*64/120).toFixed(1));bclip.style.marginLeft=(L.fw-L.bcW*104/120).toFixed(1)+'px';bclip.style.marginTop=(L.fh*.415-L.bcW*32/120).toFixed(1)+'px';
-    hint.style.bottom=L.vp+'px';rig.style.visibility='visible';paint()}
+    hint.style.bottom=L.vp+'px';rig.style.visibility='';paint()}
   if(window.ResizeObserver)new ResizeObserver(layout).observe(root);else addEventListener('resize',layout);
   layout();
   root.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||mq.matches)return;const r=root.getBoundingClientRect();st.mx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));st.my=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));kick()});
@@ -2389,7 +2395,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const turning=i=>(ang[i]<0&&ang[i]>-180)||(!!drag&&drag.moved&&drag.i===i)||(finishing&&curlA.has(i));
   const render=()=>{if(mode==='spread'){const z=ang.length-1;book.style.setProperty('--o0',ang[0]<=-180&&!turning(0)?'1':'0');book.style.setProperty('--o1',ang[z]>=0&&!turning(z)?'1':'0')}else{book.style.setProperty('--o0','0');book.style.setProperty('--o1','1')}
     const ks=[...anims.keys(),...curlP.keys()],lo=Math.min(cur-1,...ks)-1,hi=Math.max(cur,...ks)+1;let lead=-1,leadT=-1,curling=false,under=null,underBg='';
-    leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i>=lo&&i<=hi;L.style.visibility=on?'visible':'hidden';if(!on){if(L.style.transformStyle){unCurl(L);L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i}return}
+    leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i>=lo&&i<=hi;L.style.visibility=on?'visible':'hidden';if(!on){if(L.style.transformStyle)unCurl(L);L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i;return}
       const [fr,bk]=L.children,an=anims.get(i),cq=curlP.get(i),back=cq?!!cq[2]:!!(an&&an.to===0),cp=mode==='spread'&&!RM.matches?(cq||(u>0&&u<1?cornerAt(u):null)):null,F=cp&&fold(cp[0],cp[1],back);
       if(F){curling=true;L.style.transform='none';L.style.transformStyle='flat';L.style.zIndex='auto';const fl=back?bk:fr,fp=back?fr:bk;
         fl.style.transform=F.flatT;fl.style.transformOrigin='0 0';fl.style.clipPath=F.flat;fl.style.zIndex=back?3000+i:3000-i;fl.lastChild.style.opacity='0';fl.lastChild.style.background='';
