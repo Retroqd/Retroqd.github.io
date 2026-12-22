@@ -191,17 +191,17 @@ summary { cursor: pointer; font-weight: 700; font-size: 15px; }
         <dt>Robot’s angle φ₀ around the obstacle</dt><dd id="rPhi"></dd>
         <dt>Fade dial q</dt><dd id="rQ"></dd>
         <dt>Goal pull</dt><dd id="rUg"></dd>
-        <dt>Classic push</dt><dd id="rUp"></dd>
-        <dt>Dipole push</dt><dd id="rUv"></dd>
+        <dt>Standard push</dt><dd id="rUp"></dd>
+        <dt>Velocity push</dt><dd id="rUv"></dd>
         <dt>Total push</dt><dd id="rU"></dd>
         <dt>Closest approach so far</dt><dd id="rMin"></dd>
         <dt>Time</dt><dd id="rT"></dd>
       </dl>
       <div class="legend" aria-label="Arrow colors on the robot">
         <span><span class="chip" style="background:var(--goal)"></span>Goal pull</span>
-        <span><span class="chip" style="background:var(--classic)"></span>Classic push</span>
-        <span><span class="chip" style="background:var(--dipole)"></span>Dipole push</span>
-        <span><span class="chip" style="background:var(--total)"></span>Total push</span>
+        <span><span class="chip" style="background:var(--classic)"></span>Standard push (straight away)</span>
+        <span><span class="chip" style="background:var(--dipole)"></span>Velocity push (uses obstacle motion)</span>
+        <span><span class="chip" style="background:var(--total)"></span>Total (where it walks)</span>
       </div>
       <p class="note">Long arrows are shortened so that big forces stay on screen. The numbers above are exact.</p>
     </section>
@@ -209,16 +209,16 @@ summary { cursor: pointer; font-weight: 700; font-size: 15px; }
     <details>
       <summary>Method settings</summary>
       <div class="rowbtn" style="margin-top:12px">
-        <button class="small" id="pClassic">Paper’s baseline: classic push only, k_f = 25</button>
-        <button class="small" id="pDipole">Paper’s method: dipole, k_f = 9</button>
+        <button class="small" id="pClassic">Standard push only, k_f = 25</button>
+        <button class="small" id="pDipole">Full method: all three forces, k_f = 9</button>
       </div>
-      <div class="check"><input type="checkbox" id="useDipole" checked><label for="useDipole" style="margin:0">Use the velocity dipole</label></div>
+      <div class="check"><input type="checkbox" id="useDipole" checked><label for="useDipole" style="margin:0">Use the velocity push</label></div>
       <div class="field">
-        <div class="top"><label for="kfC">Gain k_f, classic push</label><output id="kfCO"></output></div>
+        <div class="top"><label for="kfC">Strength k_f, standard push</label><output id="kfCO"></output></div>
         <input type="range" id="kfC" min="1" max="40" step="0.5" value="9">
       </div>
       <div class="field">
-        <div class="top"><label for="kfD">Gain k_f, dipole push</label><output id="kfDO"></output></div>
+        <div class="top"><label for="kfD">Strength k_f, velocity push</label><output id="kfDO"></output></div>
         <input type="range" id="kfD" min="1" max="40" step="0.5" value="9">
       </div>
       <div class="field">
@@ -230,7 +230,7 @@ summary { cursor: pointer; font-weight: 700; font-size: 15px; }
         <input type="range" id="bet" min="30" max="150" step="1" value="90">
       </div>
       <div class="field">
-        <label for="model">Dipole push direction</label>
+        <label for="model">Velocity push direction</label>
         <select id="model">
           <option value="ellipse">Ellipse tangent (default, matches the paper’s Fig. 4b)</option>
           <option value="rear_side">Back and sideways</option>
@@ -253,8 +253,8 @@ summary { cursor: pointer; font-weight: 700; font-size: 15px; }
       </div>
       <div class="check"><input type="checkbox" id="showForces" checked><label for="showForces" style="margin:0">Show push arrows on the robot</label></div>
       <div class="check"><input type="checkbox" id="showTrails" checked><label for="showTrails" style="margin:0">Show trails</label></div>
-      <div class="check"><input type="checkbox" id="showField"><label for="showField" style="margin:0">Show the push felt at each spot</label></div>
-      <p class="note">The paper gives no formula for the direction of the dipole push. “Ellipse tangent” is our reconstruction: the push follows the tangent of an ellipse stretched along the obstacle’s heading, as the paper’s author described. It passes behind an equal-speed obstacle, like the paper’s Figure 4b.</p>
+      <div class="field"><label for="fieldMode">Show a force everywhere on the map</label><select id="fieldMode"><option value="off">Off</option><option value="up">Standard push on its own</option><option value="uv">Velocity push on its own</option><option value="u">Total of all three</option></select></div>
+      <p class="note">The paper gives no formula for the direction of the velocity push. “Ellipse tangent” is our reconstruction: the push follows the tangent of an ellipse stretched along the obstacle’s heading, as the paper’s author described. It passes behind an equal-speed obstacle, like the paper’s Figure 4b.</p>
     </details>
     <p class="note">One unit is 8 cm, the paper’s test size. Circle sizes are for display only. Contact means closer than one unit. Equations 1 to 6 of the paper are used as written.</p>
   </aside>
@@ -333,7 +333,7 @@ const DEG = Math.PI / 180;
 
 const prm = { obsSpeed: 1, robSpeed: 1, goalSpeed: 0, kfClassic: 9, kfDipole: 9, gamma: 3, beta: Math.PI / 2,
               useDipole: true, model: 'ellipse', turnLimit: 0 };
-const view = { simSpeed: 3, showForces: true, showTrails: true, showField: false };
+const view = { simSpeed: 3, showForces: true, showTrails: true, fieldMode: 'off' };
 const S = { rob: {x: 0, y: -9, th: Math.PI / 2}, obs: {x: -9, y: 0, th: 0}, goal: {x: 0, y: 9, th: Math.PI / 2},
             t: 0, reached: false, dmin: Infinity };
 let start = null, running = false, trailR = [], trailO = [], trailG = [], dotsR = [], dotsO = [], lastDot = 0;
@@ -436,16 +436,18 @@ function draw() {
   ctx.fillText('5 units = 40 cm', cw - 14, ch - 30);
 
   // push felt at each spot
-  if (view.showField) {
+  if (view.fieldMode !== 'off') {
+    const key = view.fieldMode === 'up' ? 'Up' : view.fieldMode === 'uv' ? 'Uv' : 'U';
+    const fcol = key === 'Up' ? C.cl : key === 'Uv' ? C.di : C.muted;
     const step = 36;
     for (let px = step / 2; px < cw; px += step) for (let py = step / 2; py < ch; py += step) {
       const w = toW(px, py);
       if (Math.hypot(w[0] - S.obs.x, w[1] - S.obs.y) < 0.7) continue;
-      const f = forcesAt(w[0], w[1], S, prm), m = Math.hypot(f.U[0], f.U[1]);
-      if (m < 1e-9) continue;
-      const dx = f.U[0] / m, dy = -f.U[1] / m, len = 9 + 7 * Math.tanh(m / 3);
-      ctx.globalAlpha = 0.25 + 0.5 * Math.min(1, m / 4);
-      arrow(px - dx * len / 2, py - dy * len / 2, px + dx * len / 2, py + dy * len / 2, C.muted, 1.3, 5);
+      const f = forcesAt(w[0], w[1], S, prm), v = f[key], m = Math.hypot(v[0], v[1]);
+      if (m < 0.02) continue;
+      const dx = v[0] / m, dy = -v[1] / m, len = 6 + 12 * Math.tanh(m / 2);
+      ctx.globalAlpha = 0.3 + 0.6 * Math.min(1, m / 2);
+      arrow(px - dx * len / 2, py - dy * len / 2, px + dx * len / 2, py + dy * len / 2, fcol, 1.6, 6);
     }
     ctx.globalAlpha = 1;
   }
@@ -570,7 +572,7 @@ $('model').addEventListener('change', e => { prm.model = e.target.value; update(
 $('useDipole').addEventListener('change', e => { prm.useDipole = e.target.checked; update(); });
 $('showForces').addEventListener('change', e => { view.showForces = e.target.checked; update(); });
 $('showTrails').addEventListener('change', e => { view.showTrails = e.target.checked; update(); });
-$('showField').addEventListener('change', e => { view.showField = e.target.checked; update(); });
+$('fieldMode').addEventListener('change', e => { view.fieldMode = e.target.value; update(); });
 $('pClassic').addEventListener('click', () => { prm.useDipole = false; prm.kfClassic = 25; $('useDipole').checked = false; $('kfC').value = 25; syncOutputs(); update(); });
 $('pDipole').addEventListener('click', () => { prm.useDipole = true; prm.kfClassic = 9; prm.kfDipole = 9; $('useDipole').checked = true; $('kfC').value = 9; $('kfD').value = 9; syncOutputs(); update(); });
 window.addEventListener('keydown', e => {
