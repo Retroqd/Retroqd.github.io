@@ -243,11 +243,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
 .slam-fx{position:absolute;left:50%;top:40%;width:170%;height:auto;translate:-50% -50%;opacity:0;pointer-events:none;overflow:visible}
 #pg-fg .slam{top:62px;right:44px;width:80px}
 #pg-ros2 .slam{top:56px;right:44px;width:84px}
-.lidar{margin:8px 0 14px}
-.lidar canvas{display:block;width:100%;height:68px;border:1.5px solid var(--ink);border-radius:10px;background:#e7e0cf}
-.lidar figcaption{margin:5px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}
-.lidar figcaption b{color:var(--ink);font-weight:600}
-.lb-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.campus{margin:22px auto 4px;width:min(78%,300px);padding:8px 8px 0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 18px -10px rgba(60,40,0,.5);rotate:-2deg}
+.campus img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.campus figcaption{padding:7px 0 9px;text-align:center;font:600 19px/1 Caveat,"Segoe Print",cursive;color:#3d382c}
+.lidar-cap{margin:6px 0 16px;font-size:14px;line-height:1.45;color:var(--mute)}
+.lidar-cap b{color:var(--ink);font-weight:600}
+.lb-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:3}
 .lb-track{fill:none;stroke:#141414;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
 .lb-body{fill:#f2a900;stroke:#141414;stroke-width:1.6}
 .lb-wh,.lb-ir{fill:#141414}
@@ -764,6 +765,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Added walking, running, a bike, a first-person view, a campus map and a photo mode.</li>
     </ul>
     <div class="lnk"><a class="btn" href="https://retroqd.github.io/utk-simulator/">Play it</a><a class="btn" href="https://github.com/Retroqd/utk-simulator">GitHub</a></div>
+    <figure class="campus"><img src="media/utk-campus.jpg" alt="Ayres Hall's clock tower on the University of Tennessee campus, with autumn trees on the Hill" width="760" height="570" loading="lazy"><figcaption>the real campus</figcaption></figure>
   </div>
   <footer class="pn">23<span> / 50</span></footer>
 </section>
@@ -971,10 +973,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li>Placed <b>14th out of 47</b> qualifying teams at the NASA competition.</li>
     </ul>
     <h4 class="sub">My LiDAR SLAM setup <small>first pull request · 11 files · Apr 2026</small></h4>
-    <figure class="lidar">
-      <canvas aria-hidden="true"></canvas>
-      <figcaption>Unitree 3D LiDAR → <b>cloud_to_scan</b> (2D) → <b>slam_toolbox</b> → a new map every second</figcaption>
-    </figure>
+    <p class="lidar-cap">Unitree 3D LiDAR → <b>cloud_to_scan</b> (2D) → <b>slam_toolbox</b> → a new map every second</p>
     <ul class="pts">
       <li>Wrote <b>cloud_to_scan</b> in Python: raw PointCloud2 bytes in, a <b>360° LaserScan</b> out, keeping the nearest point in each <b>1° slice</b>.</li>
       <li>Created the <b>lunabot_bringup</b> ROS 2 package: one launch file starts all <b>4 parts</b>, cutting bringup time <b>~95%</b>.</li>
@@ -1479,6 +1478,8 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .orb-b{position:absolute;left:0;top:0;will-change:transform}
 .orb-b span{display:block;padding:8px 13px;border-radius:12px;background:color-mix(in srgb,#f2a900 13%,#fffaee);border:1px solid color-mix(in srgb,#f2a900 62%,transparent);box-shadow:0 2px 0 color-mix(in srgb,#f2a900 32%,transparent),0 7px 14px -9px rgba(60,40,0,.55);font:600 13.5px/1 Inter,system-ui,sans-serif;color:#141414;white-space:nowrap}
 .orb-b i{font-style:normal}
+#pg-ut .orb-b i{display:block}
+#pg-ut .orb-b span{text-align:center;line-height:1.18;font-size:12.5px;padding:7px 10px}
 .orb-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px;max-width:480px}
 .orb-hint{margin:14px 0 0;font-size:13.5px;line-height:1.4;color:var(--mute);text-align:center}
 .orb-pick button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 15px;border-radius:999px;font:600 13.5px/1 Inter,system-ui,sans-serif;color:#141414;box-shadow:inset 0 0 0 1.5px rgba(20,20,20,.82);transition:background .2s,box-shadow .2s}
@@ -1596,6 +1597,13 @@ html.tl-open,html.tl-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pp-paper[data-shake],#pg-end .pp-sent,.pp-dots i,.pp-sent[data-result="sent"] .pp-tick{animation:none}.tback,.tlayer.on .tback{transition:none}}
 </style>
 <style id="laptop-ui">
+html.ready.spread #pg-ut .orb{--orb-r:116px;margin:0 0 auto}
+html.ready.spread #pg-ut .orb-core{width:96px;height:96px;margin:-48px 0 0 -48px;gap:5px}
+html.ready.spread #pg-ut .orb-ico svg{width:24px;height:24px}
+html.ready.spread #pg-ut .orb-name{font-size:11.5px;max-width:78px}
+html.ready.spread #pg-ut .orb-pick{margin-top:14px}
+html.ready.spread #pg-ut .orb-hint{margin-top:9px}
+html.ready.spread #pg-utksim .campus{position:absolute;right:44px;bottom:46px;width:232px;margin:0;rotate:2.5deg}
 html.ready.spread .orb{--orb-r:160px;margin:12px 0 auto}
 html.ready.spread #pg-end:has(.pp-sent:not([hidden])) .endart{display:none}
 html.ready.spread .tryit::after{content:" →";font-weight:700}
@@ -1825,10 +1833,12 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .ent small{font-size:13.5px}.single .ent b{font-size:18px}.single .ent .d{font-size:15px;line-height:1.5}
 .single .rk small,.single .rk span{font-size:14.5px}
 .single .ladder li{font-size:13.5px;padding:6px 11px}
+.single #pg-ut .orb-core{width:74px;height:74px;margin:-37px 0 0 -37px;gap:3px}
+.single #pg-ut .orb-ico svg{width:18px;height:18px}
+.single #pg-ut .orb-name{font-size:9.5px;max-width:60px}
+.single #pg-ut .orb-b span{font-size:11.5px;padding:6px 9px}
 .single #pg-fg .slam{top:18px;right:16px;width:56px}
 .single #pg-ros2 .slam{top:16px;right:16px;width:58px}
-.single .lidar canvas{height:150px}
-.single .lidar figcaption{font-size:13px}
 .single .lb-track{stroke-width:4}
 .single .sn-big{margin:10px 4px 26px 2px}
 .single .sn-big .sn-face{padding:12px 22px 20px 20px}
@@ -2333,8 +2343,8 @@ safe('demotheme',()=>{for(const f of $$('iframe')){const set=()=>{try{const d=f.
 /* Skills in orbit (see the note with its styles): one area circles the center at a time and the areas take turns every few seconds;
    picking an area keeps it until the page is turned. The ring turns by moving the badges, so they stay upright.
    With reduced motion nothing turns or pops; the areas change only when picked. The full list stays in the page for screen readers. */
-safe('orbit',()=>{const pg=$('#pg-skills'),list=pg&&$('.skx',pg);if(!list)return;
-  const groups=$$('.skg',list).map(g=>({name:$('h3',g).textContent.trim(),icon:$('.skh i',g).innerHTML,items:$$('li',g).map(li=>li.textContent.trim())}));if(!groups.length)return;
+safe('orbit',()=>{const one=(pg,list)=>{
+  const groups=$$('.skg',list).map(g=>({name:$('h3,h5',g).textContent.trim(),icon:$('.skh i',g).innerHTML,items:$$('li',g).map(li=>li.textContent.trim())}));if(!groups.length)return;
   /* the badges are arranged so that the widest never sit side by side: of every order around the ring, take the one
      whose widest pair of neighbours is narrowest */
   const arrange=els=>{const n=els.length,w=els.map(e=>e.firstChild.offsetWidth);if(n<4)return els;let best=null,bv=1e9;const a=[...Array(n).keys()];
@@ -2342,18 +2352,21 @@ safe('orbit',()=>{const pg=$('#pg-skills'),list=pg&&$('.skx',pg);if(!list)return
       for(let i=k;i<n;i++){[a[k],a[i]]=[a[i],a[k]];go(k+1);[a[k],a[i]]=[a[i],a[k]]}};
     go(1);return best.map(i=>els[i])};
   const orb=document.createElement('div');orb.className='orb';
-  orb.innerHTML='<div class="orb-stage" aria-hidden="true"><svg class="orb-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><div class="orb-core"><span class="orb-ico"></span><b class="orb-name"></b></div><ul class="orb-items"></ul></div><div class="orb-pick" role="group" aria-label="Skill areas"></div><p class="orb-hint" aria-hidden="true">Select each area to see its skills</p>';
+  orb.innerHTML='<div class="orb-stage" aria-hidden="true"><svg class="orb-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><div class="orb-core"><span class="orb-ico"></span><b class="orb-name"></b></div><ul class="orb-items"></ul></div><div class="orb-pick" role="group" aria-label="Skill areas"></div><p class="orb-hint" aria-hidden="true">Select each area to see its '+(pg.id==='pg-ut'?'courses':'skills')+'</p>';
   list.before(orb);list.classList.add('vh');
   const stage=$('.orb-stage',orb),ring=$('.orb-ring',orb),core=$('.orb-core',orb),ico=$('.orb-ico',orb),nm=$('.orb-name',orb),ul=$('.orb-items',orb),pick=$('.orb-pick',orb);
   let cur=-1,items=[],theta=0,last=0,raf=0,visible=false,hover=false,manual=false,timer=0,dx=0,dy=0,tx=0,ty=0;
   const btns=groups.map((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.name;b.setAttribute('aria-pressed','false');
     b.addEventListener('click',()=>{manual=true;show(i)});pick.append(b);return b});
-  /* a long name is split into two lines, at the space nearest its middle, or before the dot of a one-word name such as
-     BehaviorTree.CPP; the laptop shows the two parts on one line, the phone stacks them */
-  const label=(sp,t)=>{const at=[...t.matchAll(/ /g)].map(m=>m.index).reduce((b,i)=>b<0||Math.abs(i-t.length/2)<Math.abs(b-t.length/2)?i:b,-1),dot=t.lastIndexOf('.');
-    const cut=at>0?at:dot>0&&dot<t.length-1?dot:-1;if(t.length<13||cut<0){sp.textContent=t;return}
-    const a=document.createElement('i'),b=document.createElement('i');a.textContent=t.slice(0,cut);
-    if(at>0){b.textContent=t.slice(cut+1);sp.append(a,' ',b)}else{b.textContent=t.slice(cut);sp.append(a,b)}};
+  /* a long name is split into lines: very long ones in three at the spaces nearest a third and two thirds, others in two
+     at the space nearest the middle, or before the dot of a one-word name such as BehaviorTree.CPP. The laptop shows the
+     skills on one line; the phone, and the coursework everywhere, stack the parts */
+  const label=(sp,t)=>{const sps=[...t.matchAll(/ /g)].map(m=>m.index),near=(f,from)=>sps.filter(i=>i>from).reduce((b,i)=>b<0||Math.abs(i-t.length*f)<Math.abs(b-t.length*f)?i:b,-1),dot=t.lastIndexOf('.');
+    let parts=null,join=' ';
+    if(t.length>=(document.documentElement.classList.contains('single')?18:26)&&sps.length>=2){const a=near(1/3,-1),b=near(2/3,a);if(a>0&&b>a)parts=[t.slice(0,a),t.slice(a+1,b),t.slice(b+1)]}
+    if(!parts&&t.length>=13){const c=near(.5,-1);if(c>0)parts=[t.slice(0,c),t.slice(c+1)];else if(dot>0&&dot<t.length-1){parts=[t.slice(0,dot),t.slice(dot)];join=''}}
+    if(!parts){sp.textContent=t;return}
+    parts.forEach((x,i)=>{if(i)sp.append(join);const e=document.createElement('i');e.textContent=x;sp.append(e)})};
   const radius=()=>parseFloat(getComputedStyle(orb).getPropertyValue('--orb-r'))||150;
   /* neighbours are spaced by their sizes, so that no two of them touch at any point of the turn, and what is left over is shared out
      equally; on a narrow page the ring shrinks until the widest badge stays inside the page */
@@ -2371,7 +2384,8 @@ safe('orbit',()=>{const pg=$('#pg-skills'),list=pg&&$('.skx',pg);if(!list)return
   /* badges pop in on a spring and out quickly, as in the original */
   const pop=(el,inn,delay)=>RM.matches||!el.animate?null:el.animate(inn?[{transform:'scale(0)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}]:[{transform:'scale(1)',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:inn?520:200,delay,easing:inn?'cubic-bezier(.3,1.45,.5,1)':'ease-in',fill:'both'});
   const schedule=()=>{clearTimeout(timer);if(!visible||manual||RM.matches)return;timer=setTimeout(()=>{if(hover){schedule();return}show((cur+1)%groups.length)},6500)};
-  const show=i=>{if(i===cur)return;cur=i;const g=groups[i];btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  let builtSingle=null;
+  const show=i=>{if(i===cur)return;cur=i;builtSingle=document.documentElement.classList.contains('single');const g=groups[i];btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
     for(const li of items){const a=pop(li.firstChild,false,0);if(a)a.finished.then(()=>li.remove(),()=>li.remove());else li.remove()}
     ico.innerHTML=g.icon;nm.textContent=g.name;if(!RM.matches&&core.animate)core.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.3,1.5,.5,1)'});
     items=arrange(g.items.map(t=>{const li=document.createElement('li');li.className='orb-b';const sp=document.createElement('span');label(sp,t);li.append(sp);ul.append(li);return li}));
@@ -2381,13 +2395,14 @@ safe('orbit',()=>{const pg=$('#pg-skills'),list=pg&&$('.skx',pg);if(!list)return
   const frame=now=>{raf=0;const dt=last?Math.min(64,now-last):16;last=now;if(!hover)theta+=dt*2*Math.PI/34000;dx+=(tx-dx)*.08;dy+=(ty-dy)*.08;place();if(visible&&!RM.matches)raf=requestAnimationFrame(frame)};
   stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hover=true;const r=stage.getBoundingClientRect(),k=12;tx=Math.max(-k,Math.min(k,(e.clientX-r.left-r.width/2)*.06));ty=Math.max(-k,Math.min(k,(e.clientY-r.top-r.height/2)*.06))});
   stage.addEventListener('pointerleave',()=>{hover=false;tx=ty=0});
-  pg.addEventListener('pagevis',e=>{visible=!!e.detail;if(visible){last=0;measure();place();items.forEach((li,k)=>pop(li.firstChild,true,90+k*70));
+  pg.addEventListener('pagevis',e=>{visible=!!e.detail;if(visible){if(builtSingle!==document.documentElement.classList.contains('single')){const c=cur;cur=-1;show(c)}last=0;measure();place();items.forEach((li,k)=>pop(li.firstChild,true,90+k*70));
       if(!RM.matches&&ring.animate)ring.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:520,easing:'cubic-bezier(.23,1,.32,1)'});
       if(!RM.matches&&!raf)raf=requestAnimationFrame(frame);schedule()}
     else{cancelAnimationFrame(raf);raf=0;clearTimeout(timer);manual=false;hover=false;tx=ty=dx=dy=0}});
   if(window.ResizeObserver)new ResizeObserver(()=>{measure();place()}).observe(stage);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();place()});
-  const first=groups.findIndex(g=>/robot/i.test(g.name));show(first<0?0:first)});
+  const first=groups.findIndex(g=>/robot/i.test(g.name));show(first<0?0:first)};
+  for(const list of $$('.skx')){const pg=list.closest('.pg');if(pg)one(pg,list)}});
 
 /* gaming: each time the page opens, a stick figure climbs each game's ladder of ranks from the ground and stops at my
    peak rank. There he gets tired and keeps trying to climb higher, and can't. On Fortnite my peak is the top rank, so
@@ -2517,119 +2532,48 @@ safe('sticky',()=>{const notes=$$('.snote');if(!notes.length)return;
     flap.addEventListener('pointerup',end);flap.addEventListener('pointercancel',end);
     n.addEventListener('click',()=>{if(skip){skip=false;return}if(RM.matches)return;v=260;go()})}});
 
-/* SLRC: a little line-following robot drives a black track that winds through the empty lines of the page. The track is
-   laid out from where the text actually sits, so the line keeps to the gaps between blocks and the margins; the robot,
-   which is wider than the line, may pass over a word for a moment. A new winding is picked on each visit. */
-safe('linebot',()=>{const pg=$('#pg-slrc');if(!pg)return;
-  const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
-  const svg=el('svg',{class:'lb-svg','aria-hidden':'true'});pg.append(svg);
-  const trk=el('path',{class:'lb-track'},svg),bot=el('g',{class:'lb-bot'},svg);
-  /* the robot from above, nose to the right: two wheels, a yellow body with its board, the IR sensor bar in front, the crane behind */
-  bot.innerHTML='<rect class="lb-wh" x="-8" y="-13.5" width="11" height="4.6" rx="1.6"/><rect class="lb-wh" x="-8" y="8.9" width="11" height="4.6" rx="1.6"/>'+
+/* SLRC: a small line-following track at the foot of the spread, running from page 39 across onto page 40, with a short
+   dashed stretch like the competition mat had. A little robot follows it round, weaving over the line as line followers
+   do. On a phone, where the two pages are apart, the loop sits at the foot of page 39. A new loop is drawn on each visit. */
+safe('linebot',()=>{const pA=$('#pg-slrc'),pB=$('#pg-slrc2');if(!pA)return;
+  const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e},f1=v=>v.toFixed(1);
+  const ROBOT='<rect class="lb-wh" x="-8" y="-13.5" width="11" height="4.6" rx="1.6"/><rect class="lb-wh" x="-8" y="8.9" width="11" height="4.6" rx="1.6"/>'+
     '<path class="lb-crane" d="M-6 0H-19M-19 -3.4V3.4"/><rect class="lb-body" x="-12.5" y="-9.5" width="23.5" height="19" rx="4.5"/>'+
     '<rect class="lb-board" x="-8.5" y="-5" width="10" height="10" rx="1.5"/><rect class="lb-ir" x="10.6" y="-8.5" width="4" height="17" rx="1.4"/>'+
     [-6,-3,0,3,6].map(y=>'<circle class="lb-led" cx="12.6" cy="'+y+'" r=".95"/>').join('');
-  let len=0,raf=0,vis=false,dist=0,last=0,key='',rnd=Math.random;
-  const f1=v=>v.toFixed(1);
-  /* lay the track: lanes in the side margins, runs across every full-width gap between blocks, a lane above the running head
-     and one under the page number; it zigzags down through the gaps and comes back up along the outer left lane */
-  const plan=()=>{const W=pg.offsetWidth,H=pg.offsetHeight,R=pg.getBoundingClientRect(),k=R.width/W;if(!W||!H||!k||Math.abs(R.height/H-k)>k*.02)return false;
-    const kk=W+'x'+H;if(kk===key)return true;
-    const cs=getComputedStyle(pg),padL=parseFloat(cs.paddingLeft)||40,padR=parseFloat(cs.paddingRight)||40,m=8,ink=[];
-    const put=(l,t,r,b)=>{if(r-l>.5&&b-t>.5)ink.push([(l-R.left)/k-m,(t-R.top)/k-m,(r-R.left)/k+m,(b-R.top)/k+m])};
-    const rg=document.createRange();
-    for(const e of $$('.rh,.pn,.in>*:not(ul),li',pg)){rg.selectNodeContents(e);const rs=[...rg.getClientRects()];if(rs.length)rs.forEach(r=>put(r.left,r.top,r.right,r.bottom));else{const r=e.getBoundingClientRect();put(r.left,r.top,r.right,r.bottom)}}
-    for(const li of $$('li',pg)){const r=li.getBoundingClientRect();put(r.left-18*k,r.top,r.left,r.top+22*k)}
-    const hd=$('.rh',pg);if(hd){const r=hd.getBoundingClientRect();put(r.left,r.top,r.right,r.bottom+6*k)}
-    const xLo=Math.max(5,padL*.27),xLi=padL*.7,xRi=W-padR*.7,xRo=W-Math.max(5,padR*.27),rad=Math.min(11,(xLi-xLo)*.95);
-    const free=y=>!ink.some(b=>y>=b[1]&&y<=b[3]&&b[2]>=xLi&&b[0]<=xRi);
-    const bands=[];let y0=null;for(let y=0;y<=H;y+=2){const f=free(y)&&y<H;if(f&&y0===null)y0=y;if(!f&&y0!==null){if(y-y0>=6)bands.push([y0,y-2]);y0=null}}
-    if(bands.length<2)return false;
-    const top=bands[0],bottom=bands[bands.length-1],runs=bands.slice(1,-1).filter(b=>b[1]-b[0]>=6);
-    const yT=Math.min((top[0]+top[1])/2,top[1]-2),yB=Math.max((bottom[0]+bottom[1])/2,bottom[0]+2);
-    /* a run across a gap, with one or two gentle bumps that stay inside the gap */
-    const wav=(xa,xb,b)=>{const yc=(b[0]+b[1])/2,A=Math.max(0,Math.min((b[1]-b[0])/2-3,9))*(.45+rnd()*.55),n=1+(rnd()<.5),ph=rnd()<.5?1:-1,o=[];
-      const a=xa+(xb-xa)*.12,z=xb-(xb-xa)*.12;for(let i=0;i<=24;i++){const t=i/24;o.push([a+(z-a)*t,yc+ph*A*Math.sin(Math.PI*n*t),0])}return o};
-    const P=[[xLo,yT,rad]];P.push(...wav(xLo,xRo,top).map(p=>[p[0],yT+(p[1]-(top[0]+top[1])/2)*.6,0]));P.push([xRo,yT,rad]);
-    let side=1;
-    for(const b of runs){const yc=(b[0]+b[1])/2;if(side>0){P.push([P.length===2+25?xRo:xRi,yc,rad]);P.push(...wav(xRi,xLi,b));P.push([xLi,yc,rad])}
-      else{P.push([xLi,yc,rad]);P.push(...wav(xLi,xRi,b));P.push([xRi,yc,rad])}side=-side}
-    if(side<0){P.push([xLi,yB,rad*.9]);P.push([xLo,yB,rad*.9])}else{P.push([runs.length?xRi:xRo,yB,rad]);P.push(...wav(xRi,xLo,bottom).map(p=>[p[0],yB+(p[1]-(bottom[0]+bottom[1])/2)*.6,0]));P.push([xLo,yB,rad])}
-    /* the lanes in the margins wander a little, like tape laid down by hand */
-    for(let i=P.length-1;i>0;i--){const a=P[i-1],b=P[i];if(a[2]>0&&b[2]>0&&Math.abs(a[0]-b[0])<1&&Math.abs(a[1]-b[1])>70){
-      const A=(2.5+rnd()*2.5)*(rnd()<.5?1:-1),nb=1+Math.floor(rnd()*2),w=[];for(let j=1;j<16;j++){const t=j/16,u=(t-.1)/.8;if(u<0||u>1)continue;w.push([a[0]+A*Math.sin(Math.PI*nb*u),a[1]+(b[1]-a[1])*t,0])}P.splice(i,0,...w)}}
-    /* rounded corners where the track turns from a lane into a run */
-    const n=P.length,pt=i=>P[(i+n)%n];let d='';
-    for(let i=0;i<=n;i++){const p=pt(i),r=p[2];if(r>0){const a=pt(i-1),c=pt(i+1),la=Math.hypot(p[0]-a[0],p[1]-a[1])||1,lc=Math.hypot(c[0]-p[0],c[1]-p[1])||1,ra=Math.min(r,la/2),rc=Math.min(r,lc/2);
-        const s=[p[0]-(p[0]-a[0])/la*ra,p[1]-(p[1]-a[1])/la*ra],e=[p[0]+(c[0]-p[0])/lc*rc,p[1]+(c[1]-p[1])/lc*rc];
-        d+=(i?'L':'M')+f1(s[0])+' '+f1(s[1])+'Q'+f1(p[0])+' '+f1(p[1])+' '+f1(e[0])+' '+f1(e[1])}
-      else d+=(i?'L':'M')+f1(p[0])+' '+f1(p[1])}
-    trk.setAttribute('d',d+'Z');len=trk.getTotalLength();key=kk;
-    bot.dataset.s=document.querySelector('.single')?'.8':'1.15';return true};
-  /* it drives at a steady speed and weaves a little from side to side over the line, as line followers do */
-  const place=()=>{if(!len)return;const s=+bot.dataset.s||1,a=trk.getPointAtLength(dist%len),b=trk.getPointAtLength((dist+5)%len);
-    let h=Math.atan2(b.y-a.y,b.x-a.x);const w=Math.sin(dist*.085)*1.3*s;h+=Math.cos(dist*.085)*.11;
-    bot.setAttribute('transform','translate('+f1(a.x-Math.sin(h)*w)+' '+f1(a.y+Math.cos(h)*w)+') rotate('+(h*180/Math.PI).toFixed(1)+') scale('+s+')')};
-  const frame=now=>{raf=0;if(!key&&!plan()){if(vis)raf=requestAnimationFrame(frame);return}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;dist+=dt*48;place();
-    if(vis&&!RM.matches)raf=requestAnimationFrame(frame)};
-  const start=()=>{last=0;if(!raf)raf=requestAnimationFrame(frame)};
-  pg.addEventListener('pagevis',e=>{vis=!!e.detail;if(vis){if(!len)key='';start()}else{cancelAnimationFrame(raf);raf=0}});
-  if(window.ResizeObserver)new ResizeObserver(()=>{key='';len=0;if(vis)start();else{if(plan())place()}}).observe(pg);
-  requestAnimationFrame(()=>{if(plan()){dist=len*.37;place()}})});
-
-/* Lunabotics: a rover drives a grid search pattern across a small arena while its LiDAR spins. Each scan clears the floor it
-   can see and marks what it hits, so the map builds up as it drives: grey is unexplored, paper is open floor, ink is rock
-   and wall. When the search is done the map fades and it starts again. With reduced motion the finished map is shown. */
-safe('lidar',()=>{const box=$('#pg-luna .lidar');if(!box)return;const pg=box.closest('.pg'),cv=$('canvas',box),cx=cv.getContext('2d');if(!cx)return;
-  const mem=document.createElement('canvas'),mx=mem.getContext('2d');
-  let W=0,H=0,S=1,rocks=[],path=[],plen=0,d=0,raf=0,vis=false,last=0,phase=0,phase1=0,fade=1,spin=0;
-  const RAYS=150;
-  /* the arena, in canvas pixels: walls round the edge, rocks of a few sizes, and one long boulder */
-  const layout=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return false;const r=cv.getBoundingClientRect(),k=r.width/w||1;
-    const s=Math.min(3,(window.devicePixelRatio||1)*k);if(w===W&&h===H&&s===S)return true;W=w;H=h;S=s;
-    for(const c of [cv,mem]){c.width=Math.round(W*S);c.height=Math.round(H*S)}
-    const R=Math.min(W,H*3.6)/100;
-    rocks=[[.16,.30,2.6],[.33,.74,3.4],[.52,.26,2.2],[.63,.70,2.9],[.80,.34,3.2],[.91,.78,2.1],[.44,.52,1.5],[.25,.55,1.3]].map(([x,y,s])=>({x:x*W,y:y*H,r:s*R}));
-    rocks.push({x:.71*W,y:.18*H,w:.07*W,h:.11*H});
-    /* lawnmower rows, with rounded turns at the ends */
-    const rows=(H<95?[.3,.72]:[.2,.5,.8]).map(f=>f*H),x0=.06*W,x1=.94*W,pts=[];
-    rows.forEach((y,i)=>{const a=i%2?x1:x0,b=i%2?x0:x1;for(let t=0;t<=1.0001;t+=.02)pts.push([a+(b-a)*t,y+Math.sin(t*Math.PI*3)*H*.03])});
-    path=pts;plen=0;for(let i=1;i<pts.length;i++)plen+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-    reset();return true};
-  const reset=()=>{d=0;phase=0;fade=1;mx.setTransform(S,0,0,S,0,0);mx.clearRect(0,0,W,H)};
-  const at=dist=>{let acc=0;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(acc+l>=dist){const t=(dist-acc)/l;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])]}acc+=l}
-    const a=path[path.length-2],b=path[path.length-1];return [b[0],b[1],Math.atan2(b[1]-a[1],b[0]-a[0])]};
-  /* one ray: the nearest of the walls, the rocks and the boulder */
-  const cast=(x,y,a,max)=>{const dx=Math.cos(a),dy=Math.sin(a);let t=max,hit=false;
-    const wall=(p,q,v)=>{if(Math.abs(v)<1e-6)return;const u=(p-q)/v;if(u>0&&u<t){t=u;hit=true}};
-    wall(3,x,dx);wall(W-3,x,dx);wall(3,y,dy);wall(H-3,y,dy);
-    for(const o of rocks){if(o.w){const tx1=(o.x-x)/dx,tx2=(o.x+o.w-x)/dx,ty1=(o.y-y)/dy,ty2=(o.y+o.h-y)/dy,tn=Math.max(Math.min(tx1,tx2),Math.min(ty1,ty2)),tf=Math.min(Math.max(tx1,tx2),Math.max(ty1,ty2));if(tf>=tn&&tn>0&&tn<t){t=tn;hit=true}continue}
-      const fx=x-o.x,fy=y-o.y,b=fx*dx+fy*dy,c=fx*fx+fy*fy-o.r*o.r,disc=b*b-c;if(disc>=0){const u=-b-Math.sqrt(disc);if(u>0&&u<t){t=u;hit=true}}}
-    return [x+dx*t,y+dy*t,hit]};
-  /* a scan clears the floor it sees on the map and marks each hit */
-  const scan=(x,y,store)=>{const max=Math.min(W,H)*1.15,pts=[];for(let i=0;i<RAYS;i++)pts.push(cast(x,y,i/RAYS*Math.PI*2+spin,max));
-    if(store){mx.fillStyle='#fffaee';mx.beginPath();pts.forEach((p,i)=>i?mx.lineTo(p[0],p[1]):mx.moveTo(p[0],p[1]));mx.closePath();mx.fill();
-      mx.fillStyle='#141414';for(const p of pts)if(p[2])mx.fillRect(Math.round(p[0]/2.4)*2.4-1.2,Math.round(p[1]/2.4)*2.4-1.2,2.4,2.4)}
-    return pts};
-  const rover=(x,y,h)=>{cx.save();cx.translate(x,y);cx.rotate(h);const u=Math.max(.75,Math.min(1.15,H/125));cx.scale(u,u);
-    cx.fillStyle='#141414';for(const [wx,wy] of [[-6,-7.5],[4,-7.5],[-6,5],[4,5]])cx.fillRect(wx,wy,5,2.6);
-    cx.fillStyle='#f2a900';cx.strokeStyle='#141414';cx.lineWidth=1.4;cx.beginPath();if(cx.roundRect)cx.roundRect(-9,-5.2,18,10.4,2.5);else cx.rect(-9,-5.2,18,10.4);cx.fill();cx.stroke();
-    cx.fillStyle='#141414';cx.beginPath();cx.arc(1,0,3.4,0,Math.PI*2);cx.fill();cx.strokeStyle='#fffaee';cx.lineWidth=1.1;cx.beginPath();cx.moveTo(1,0);cx.lineTo(1+Math.cos(spin*3-h)*3,Math.sin(spin*3-h)*3);cx.stroke();cx.restore()};
-  const draw=(x,y,h,pts)=>{cx.setTransform(S,0,0,S,0,0);cx.fillStyle='#e7e0cf';cx.fillRect(0,0,W,H);
-    cx.globalAlpha=fade;cx.drawImage(mem,0,0,W,H);
-    if(pts){cx.fillStyle='rgba(242,169,0,.16)';cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fill();
-      cx.strokeStyle='rgba(242,169,0,.55)';cx.lineWidth=.7;cx.beginPath();for(let i=0;i<pts.length;i+=6){cx.moveTo(x,y);cx.lineTo(pts[i][0],pts[i][1])}cx.stroke();
-      cx.fillStyle='#b07d00';for(const p of pts)if(p[2])cx.fillRect(p[0]-1,p[1]-1,2,2)}
-    cx.globalAlpha=1;rover(x,y,h)};
-  const frame=now=>{raf=0;if(!layout()){if(vis)raf=requestAnimationFrame(frame);return}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;spin+=dt*7;
-    let p;if(phase===0){d+=dt*Math.max(40,W/9);if(d>=plen){d=plen;phase=1;phase1=now}p=at(d)}
-    else{p=at(plen);const t=(now-phase1)/1000;if(t>2.4)fade=Math.max(0,1-(t-2.4)/.8);if(t>3.3)reset()}
-    const pts=phase===0?scan(p[0],p[1],true):scan(p[0],p[1],false);draw(p[0],p[1],p[2],pts);if(vis)raf=requestAnimationFrame(frame)};
-  /* reduced motion: run the whole search at once and show the finished map */
-  const still=()=>{if(!layout())return;reset();for(let q=0;q<=plen;q+=4){const p=at(q);spin+=.7;scan(p[0],p[1],true)}const p=at(plen);draw(p[0],p[1],p[2],null)};
-  pg.addEventListener('pagevis',e=>{vis=!!e.detail;if(vis){if(RM.matches){still();return}last=0;reset();if(!raf)raf=requestAnimationFrame(frame)}else{cancelAnimationFrame(raf);raf=0}});
-  if(window.ResizeObserver)new ResizeObserver(()=>{if(RM.matches){still();return}if(layout()&&!vis){const p=at(0);draw(p[0],p[1],p[2],null)}}).observe(cv);
-  requestAnimationFrame(()=>{if(RM.matches)still();else if(layout()){const p=at(0);draw(p[0],p[1],p[2],null)}})});
+  /* each page gets its own drawing of the same loop; page 40's is shifted left by a page width so the two line up */
+  const mk=pg=>{const svg=el('svg',{class:'lb-svg','aria-hidden':'true'});pg.append(svg);const g=el('g',{},svg);return {pg,svg,g,trk:el('path',{class:'lb-track'},g),bot:el('g',{class:'lb-bot'},g)}};
+  const parts=[mk(pA)].concat(pB?[mk(pB)]:[]);parts.forEach(p=>p.bot.innerHTML=ROBOT);
+  let len=0,raf=0,vis=new Set(),dist=0,last=0,key='',sc=1,ruler=parts[0].trk;
+  /* where the writing on a page ends, in the page's own pixels */
+  const foot=pg=>{const R=pg.getBoundingClientRect(),W=pg.offsetWidth,H=pg.offsetHeight,k=R.width/W;if(!W||!H||!k||Math.abs(R.height/H-k)>k*.02)return null;
+    let b=0;for(const e of $$('.in>*',pg)){const r=e.getBoundingClientRect();if(r.height)b=Math.max(b,(r.bottom-R.top)/k)}return {b,W,H}};
+  const plan=()=>{const spread=document.documentElement.classList.contains('spread')&&parts.length>1,a=foot(pA),b=parts.length>1?foot(pB):null;if(!a||(spread&&!b))return false;
+    const kk=(spread?'s':'p')+a.W+'x'+a.H+':'+Math.round(a.b)+(b?':'+b.W+'x'+b.H+':'+Math.round(b.b):'');if(kk===key)return true;
+    const room=f=>f?(f.H-14)-(f.b+16):-1,host=spread?0:(room(b)>room(a)?1:0),f=host?b:a;
+    const top=spread?Math.max(a.b,b.b)+16:f.b+16,bot=Math.min(f.H-14,top+74);
+    if(bot-top<34){parts.forEach(p=>{p.trk.removeAttribute('d');p.bot.style.display='none'});len=0;key=kk;return true}
+    const w=spread?Math.min(440,a.W*.74):Math.min(230,f.W*.66),x0=spread?a.W-w/2:(f.W-w)/2,x1=x0+w,cx=(x0+x1)/2,cy=(top+bot)/2,rx=w/2-10,ry=(bot-top)/2-8;
+    /* a lumpy, bean-like loop: points round an oval, each pulled in a little at random, one pulled in more */
+    const n=9,pinch=Math.floor(Math.random()*n),pts=[];
+    for(let i=0;i<n;i++){const t=(i+(Math.random()-.5)*.3)/n*Math.PI*2,q=i===pinch?.62:.82+Math.random()*.18;pts.push([cx+Math.cos(t)*rx*q,cy+Math.sin(t)*ry*(i===pinch?.45:q)])}
+    let d='M'+f1(pts[0][0])+' '+f1(pts[0][1]);
+    for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+      d+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+' '+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+' '+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+' '+f1(p2[1])}
+    parts.forEach((p,i)=>{p.trk.setAttribute('d',d+'Z');p.bot.style.display='';p.g.setAttribute('transform',spread&&i?'translate('+(-a.W)+' 0)':'');p.svg.style.display=spread||i===host?'':'none'});
+    ruler=parts[host].trk;len=ruler.getTotalLength();
+    /* a short dashed stretch, as on the real mat; the robot holds its course over the gaps */
+    const s0=len*(.2+Math.random()*.5);parts.forEach(p=>p.trk.setAttribute('stroke-dasharray',f1(s0)+' 6 9 6 9 6 9 6 '+f1(len)));
+    sc=spread?.85:.72;key=kk;return true};
+  const place=()=>{if(!len)return;const a=ruler.getPointAtLength(dist%len),b=ruler.getPointAtLength((dist+5)%len);
+    let h=Math.atan2(b.y-a.y,b.x-a.x);const w=Math.sin(dist*.09)*1.2*sc;h+=Math.cos(dist*.09)*.1;
+    const tf='translate('+f1(a.x-Math.sin(h)*w)+' '+f1(a.y+Math.cos(h)*w)+') rotate('+(h*180/Math.PI).toFixed(1)+') scale('+sc+')';parts.forEach(p=>p.bot.setAttribute('transform',tf))};
+  const frame=now=>{raf=0;if(!plan()){if(vis.size)raf=requestAnimationFrame(frame);return}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;dist+=dt*40;place();
+    if(vis.size&&!RM.matches)raf=requestAnimationFrame(frame)};
+  parts.forEach(p=>p.pg.addEventListener('pagevis',e=>{if(e.detail){if(!vis.size)key='';vis.add(p.pg);last=0;if(!raf)raf=requestAnimationFrame(frame)}
+    else{vis.delete(p.pg);if(!vis.size){cancelAnimationFrame(raf);raf=0}}}));
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{key='';if(vis.size){if(!raf)raf=requestAnimationFrame(frame)}else if(plan())place()});parts.forEach(p=>ro.observe(p.pg))}
+  requestAnimationFrame(()=>{if(plan()){dist=len*.3;place()}})});
 
 /* VolEats: each time the spread opens, a few tomatoes are thrown at the pages and splat in empty spots, where they stay.
    The spots are worked out from where the text, pictures and cards actually sit, so nothing important is covered.
