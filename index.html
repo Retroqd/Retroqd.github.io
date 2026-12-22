@@ -505,6 +505,68 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .au-safe{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 12px;font-size:13.5px;line-height:1.45}
 .au-safe i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#141414;color:#f2a900}
 .au-safe i svg{width:18px;height:18px}
+.cu-prob{margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.cu-fig{margin:0 0 12px}
+.cu-heads{display:grid;grid-template-columns:196fr 30fr 254fr;margin-bottom:5px;font:700 12px/1.2 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cu-heads span:last-child{color:var(--ink)}
+.cu-mock{display:block;width:100%;height:auto}
+.cu-notes{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;counter-reset:cu}
+.cu-notes li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:9px;row-gap:1px;counter-increment:cu}
+.cu-notes li::before{content:counter(cu);grid-row:1/3;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f2a900;box-shadow:inset 0 0 0 1.5px #141414;font:800 11px/1 var(--disp);color:#141414}
+.cu-notes b{font:700 14px/1.25 var(--disp)}
+.cu-notes span{font-size:12.5px;line-height:1.42;color:var(--mute)}
+.us-pitch{margin:0 0 4px;font-size:14.5px;line-height:1.5}
+.us-build{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:14px;align-items:center;margin:0 0 12px}
+.us-layers{list-style:none;margin:0;padding:0 18px 0 0;display:grid;gap:2px;position:relative}
+.us-layers::after{content:"";position:absolute;right:0;top:12px;bottom:12px;width:10px;border:2px solid #141414;border-left:0;border-radius:0 10px 10px 0}
+.us-layers li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}
+.us-slab{display:block;width:72px;height:auto}
+.us-layers p,.us-merge p{margin:0;display:grid;gap:0}
+.us-layers b{font:700 13.5px/1.25 var(--disp)}
+.us-layers span{font-size:12px;line-height:1.35;color:var(--mute)}
+.us-merge{display:grid;justify-items:center;text-align:center;gap:4px;position:relative}
+.us-merge::before{content:"";position:absolute;left:-14px;top:50%;width:12px;border-top:2px solid #141414}
+.us-py{padding:7px 10px;border-radius:10px;background:#141414;color:#fffaee}
+.us-py b{font:700 13px/1.2 var(--disp);color:#f2a900}
+.us-py span{font-size:10.5px;color:color-mix(in srgb,#fffaee 75%,#141414)}
+.us-down{width:2px;height:14px;background:#141414;position:relative}
+.us-down::after{content:"";position:absolute;left:-4px;bottom:-1px;width:6px;height:6px;border-right:2px solid #141414;border-bottom:2px solid #141414;transform:rotate(45deg)}
+.us-campus{display:block;width:96px;height:auto}
+.us-out b{font:700 13.5px/1.2 var(--disp)}
+.us-out span{font-size:11.5px;line-height:1.35;color:var(--mute)}
+.us-bar{list-style:none;margin:0;padding:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;border-radius:14px;background:#141414;box-shadow:0 3px 0 #f2a900}
+.us-bar li{display:grid;justify-items:center;gap:5px;padding:9px 4px 8px;border-radius:9px;background:#262626;text-align:center}
+.us-bar i{display:grid;place-items:center;width:30px;height:30px;color:#f2a900}
+.us-bar i svg{width:24px;height:24px}
+.us-bar span{font:600 11px/1.2 Inter,sans-serif;color:#fffaee}
+.us-phone{display:flex;align-items:center;gap:8px;margin:9px 0 10px;font-size:13.5px;color:var(--mute)}
+.us-phone i{display:grid;place-items:center;color:#141414}
+.us-phone svg{width:20px;height:20px}
+.ds-lead{margin:0 0 4px;font-size:15px;line-height:1.55}
+.ds-mark{background:linear-gradient(100deg,transparent 0 1%,color-mix(in srgb,#f2a900 55%,transparent) 2% 97%,transparent 99%);padding:1px 2px;border-radius:3px;color:inherit;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ds-fig{margin:0 0 10px}
+.ds-rec{display:block;width:100%;height:auto}
+.ds-fig figcaption{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+.ds-fig figcaption b{color:var(--ink)}
+.ds-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 4px}
+.ds-f{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:1px 10px;align-content:start;padding:10px 26px 11px 11px;border:1.5px solid var(--ink);border-radius:4px 16px 4px 4px;background:var(--paper)}
+.ds-f::after{content:"";position:absolute;top:-1.5px;right:-1.5px;width:16px;height:16px;border-radius:0 0 0 5px;background:linear-gradient(225deg,var(--paper) 0 48%,#141414 48% 54%,#f2a900 54%)}
+.ds-f i{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,#f2a900 24%,var(--paper));color:#8a5d00}
+.ds-f i svg{width:18px;height:18px}
+.ds-f b{font:700 14px/1.25 var(--disp)}
+.ds-f span{font-size:12.5px;line-height:1.4;color:var(--mute)}
+.ds-cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.ds-cls p{margin:0;display:grid;align-content:start;gap:1px;padding-left:9px;border-left:3px solid #f2a900}
+.ds-cls b{font:700 11px/1.3 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ds-cls span{font-size:13px;line-height:1.35}
+.ds-find{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ds-find li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center}
+.ds-find i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#141414;color:#f2a900}
+.ds-find i svg{width:16px;height:16px}
+.ds-find p{margin:0;display:grid;gap:1px}
+.ds-find b{font-size:14.5px;line-height:1.35;font-weight:600}
+.ds-find span{font-size:13px;color:var(--mute)}
+.ds-hot b{background:linear-gradient(transparent 58%,color-mix(in srgb,#f2a900 70%,transparent) 58% 92%,transparent 92%);padding:0 3px}
 .slam{position:absolute;z-index:4;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(60,40,0,.28));-webkit-tap-highlight-color:transparent}
 .slam-art{display:block;width:100%;height:auto;overflow:visible}
 .slam-fx{position:absolute;left:50%;top:40%;width:170%;height:auto;translate:-50% -50%;opacity:0;pointer-events:none;overflow:visible}
@@ -1015,16 +1077,21 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-utksim" data-pn="23" data-chap="Projects">
   <header class="rh">Projects</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#1b9aaa">Project</p>
     <h3>UT Knoxville Simulator</h3>
     <p class="org">Dec 2026 · open source, MIT license · three.js, Python</p>
-    <p class="intro">Walk, run or bike around a 1:1 3D model of the UT Knoxville campus, from the Hill and Neyland Stadium to the Strip and World's Fair Park. It runs in the browser on any computer or phone, with nothing to install.</p>
-    <ul class="pts">
-      <li>Built a <b>3D campus of 837 buildings, 3,058 roads and paths and 18 tour stops</b> in <b>three.js</b>, playable on desktop or on phones with an on-screen joystick.</li>
-      <li>Wrote a <b>13-script Python data pipeline</b> (numpy, laspy, pyproj, Pillow) that merges <b>OpenStreetMap</b> data, <b>USGS LiDAR</b> for terrain, building heights, trees and light poles, <b>aerial photos</b> and <b>bus routes</b> into one campus file.</li>
-      <li>Added walking, running, a bike, a first-person view, a campus map and a photo mode.</li>
-    </ul>
+    <p class="us-pitch">Walk, run or bike around a <b>1:1 3D model of the UT Knoxville campus</b>, from the Hill and Neyland Stadium to the Strip and World’s Fair Park. It runs in the browser on any computer or phone, with nothing to install.</p>
+    <h4 class="sub">How I built it: four kinds of open data, merged</h4>
+    <div class="us-build">
+      <ol class="us-layers"><li><svg class="us-slab" viewBox="0 0 84 50" aria-hidden="true"><defs><clipPath id="us-c1"><path d="M42 2 82 22 42 42 2 22Z"/></clipPath></defs><path d="M2 22 42 42V48L2 28Z" fill="#cfc6b4"/><path d="M42 42 82 22V28L42 48Z" fill="#cfc6b4"/><path d="M42 2 82 22 42 42 2 22Z" fill="#fffaee"/><g clip-path="url(#us-c1)"><path d="M10 20 74 26M30 6 54 40M16 30 60 10" stroke="#141414" stroke-width="2" fill="none"/><rect x="36" y="14" width="7" height="5" fill="#d8d1c2"/><rect x="46" y="24" width="7" height="5" fill="#d8d1c2"/><rect x="24" y="22" width="7" height="5" fill="#d8d1c2"/><rect x="52" y="16" width="7" height="5" fill="#d8d1c2"/><rect x="40" y="30" width="7" height="5" fill="#d8d1c2"/></g><path d="M42 2 82 22 42 42 2 22Z" fill="none" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg><p><b>OpenStreetMap</b><span>buildings, roads and shops</span></p></li><li><svg class="us-slab" viewBox="0 0 84 50" aria-hidden="true"><defs><clipPath id="us-c2"><path d="M42 2 82 22 42 42 2 22Z"/></clipPath></defs><path d="M2 22 42 42V48L2 28Z" fill="#000000"/><path d="M42 42 82 22V28L42 48Z" fill="#000000"/><path d="M42 2 82 22 42 42 2 22Z" fill="#141414"/><g clip-path="url(#us-c2)"><circle cx="14" cy="8" r="1.3" fill="#f2a900"/><circle cx="51" cy="31" r="1.3" fill="#f2a900"/><circle cx="28" cy="24" r="1.3" fill="#f2a900"/><circle cx="65" cy="17" r="1.3" fill="#f2a900"/><circle cx="42" cy="10" r="1.3" fill="#f2a900"/><circle cx="19" cy="33" r="1.3" fill="#f2a900"/><circle cx="56" cy="26" r="1.3" fill="#f2a900"/><circle cx="33" cy="19" r="1.3" fill="#f2a900"/><circle cx="70" cy="12" r="1.3" fill="#f2a900"/><circle cx="47" cy="35" r="1.3" fill="#f2a900"/><circle cx="24" cy="28" r="1.3" fill="#f2a900"/><circle cx="61" cy="21" r="1.3" fill="#f2a900"/><circle cx="38" cy="14" r="1.3" fill="#f2a900"/><circle cx="15" cy="37" r="1.3" fill="#f2a900"/><circle cx="52" cy="30" r="1.3" fill="#f2a900"/><circle cx="29" cy="23" r="1.3" fill="#f2a900"/><circle cx="66" cy="16" r="1.3" fill="#f2a900"/><circle cx="43" cy="9" r="1.3" fill="#f2a900"/><circle cx="20" cy="32" r="1.3" fill="#f2a900"/><circle cx="57" cy="25" r="1.3" fill="#f2a900"/><circle cx="34" cy="18" r="1.3" fill="#f2a900"/><circle cx="71" cy="11" r="1.3" fill="#f2a900"/><circle cx="48" cy="34" r="1.3" fill="#f2a900"/><circle cx="25" cy="27" r="1.3" fill="#f2a900"/><circle cx="62" cy="20" r="1.3" fill="#f2a900"/><circle cx="39" cy="13" r="1.3" fill="#f2a900"/><circle cx="16" cy="36" r="1.3" fill="#f2a900"/><circle cx="53" cy="29" r="1.3" fill="#f2a900"/><circle cx="30" cy="22" r="1.3" fill="#f2a900"/><circle cx="67" cy="15" r="1.3" fill="#f2a900"/><circle cx="44" cy="8" r="1.3" fill="#f2a900"/><circle cx="21" cy="31" r="1.3" fill="#f2a900"/><circle cx="58" cy="24" r="1.3" fill="#f2a900"/><circle cx="35" cy="17" r="1.3" fill="#f2a900"/><circle cx="72" cy="10" r="1.3" fill="#f2a900"/><circle cx="49" cy="33" r="1.3" fill="#f2a900"/><circle cx="26" cy="26" r="1.3" fill="#f2a900"/><circle cx="63" cy="19" r="1.3" fill="#f2a900"/><circle cx="40" cy="12" r="1.3" fill="#f2a900"/><circle cx="17" cy="35" r="1.3" fill="#f2a900"/><circle cx="54" cy="28" r="1.3" fill="#f2a900"/><circle cx="31" cy="21" r="1.3" fill="#f2a900"/><circle cx="68" cy="14" r="1.3" fill="#f2a900"/><circle cx="45" cy="37" r="1.3" fill="#f2a900"/><circle cx="22" cy="30" r="1.3" fill="#f2a900"/><circle cx="59" cy="23" r="1.3" fill="#f2a900"/></g><path d="M42 2 82 22 42 42 2 22Z" fill="none" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg><p><b>USGS 2016 LiDAR</b><span>terrain, building heights, trees and light poles</span></p></li><li><svg class="us-slab" viewBox="0 0 84 50" aria-hidden="true"><defs><clipPath id="us-c3"><path d="M42 2 82 22 42 42 2 22Z"/></clipPath></defs><path d="M2 22 42 42V48L2 28Z" fill="#b9a265"/><path d="M42 42 82 22V28L42 48Z" fill="#b9a265"/><path d="M42 2 82 22 42 42 2 22Z" fill="#e6d49c"/><g clip-path="url(#us-c3)"><path d="M2 22 42 2 60 11 20 31Z" fill="#d9c58a"/><path d="M30 34 70 14 82 22 42 42Z" fill="#c4ac63"/><circle cx="48" cy="20" r="6" fill="#a8914b"/><circle cx="28" cy="24" r="4" fill="#a8914b"/></g><path d="M42 2 82 22 42 42 2 22Z" fill="none" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg><p><b>USDA aerial photos</b><span>the ground</span></p></li><li><svg class="us-slab" viewBox="0 0 84 50" aria-hidden="true"><defs><clipPath id="us-c4"><path d="M42 2 82 22 42 42 2 22Z"/></clipPath></defs><path d="M2 22 42 42V48L2 28Z" fill="#cfc6b4"/><path d="M42 42 82 22V28L42 48Z" fill="#cfc6b4"/><path d="M42 2 82 22 42 42 2 22Z" fill="#fffaee"/><g clip-path="url(#us-c4)"><path d="M8 22 C26 12 34 34 50 22 S70 14 78 22" stroke="#f2a900" stroke-width="2.4" stroke-dasharray="4 3" fill="none"/><circle cx="20" cy="17" r="2.4" fill="#141414"/><circle cx="41" cy="26" r="2.4" fill="#141414"/><circle cx="62" cy="18" r="2.4" fill="#141414"/></g><path d="M42 2 82 22 42 42 2 22Z" fill="none" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg><p><b>Knoxville Area Transit</b><span>bus routes and stops</span></p></li></ol>
+      <div class="us-merge">
+        <p class="us-py"><b>13 Python scripts</b><span>numpy, laspy, pyproj, Pillow</span></p>
+        <span class="us-down" aria-hidden="true"></span>
+        <svg class="us-campus" viewBox="0 0 96 70" aria-hidden="true"><path d="M48 22 92 44 48 66 4 44Z" fill="#e6d49c" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/><path d="M30 40 L30 26 L40 21 L50 26 L50 40 L40 45Z" fill="#fffaee" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/><path d="M30 26 40 31 50 26M40 31V45" fill="none" stroke="#141414" stroke-width="1.1"/><path d="M54 46 L54 30 L62 26 L70 30 L70 46 L62 50Z" fill="#f2a900" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/><path d="M54 30 62 34 70 30M62 34V50" fill="none" stroke="#141414" stroke-width="1.1"/><path d="M41 52 L41 12 L46 9.5 L51 12 L51 52 L46 54.5Z" fill="#c9a266" stroke="#141414" stroke-width="1.1" stroke-linejoin="round"/><path d="M41 12 46 14.5 51 12M46 14.5V54.5" fill="none" stroke="#141414" stroke-width="1.1"/><circle cx="22" cy="46" r="4" fill="#7a8f3c"/><circle cx="74" cy="52" r="3.5" fill="#7a8f3c"/></svg>
+        <p class="us-out"><b>One campus file</b><span>drawn in the browser with three.js</span></p>
+      </div>
+    </div>
     <div class="lnk"><a class="btn" href="https://retroqd.github.io/utk-simulator/">Play it</a><a class="btn" href="https://github.com/Retroqd/utk-simulator">GitHub</a></div>
     <figure class="campus"><img src="media/utk-campus.jpg" alt="Ayres Hall's clock tower on the University of Tennessee campus, with autumn trees on the Hill" width="760" height="570" loading="lazy"><figcaption>the real campus</figcaption></figure>
   </div>
@@ -1036,13 +1103,9 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
   <div class="in">
     <figure class="clip"><video class="inview" src="media/utk-simulator.mp4" poster="media/utk-simulator-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="15-second clip of the UT Knoxville Simulator title screen, with the 3D campus of brick buildings, trees and roads slowly circling behind the menu"></video><figcaption>The title screen, with the 3D campus circling behind it.</figcaption></figure>
     <div class="stats g3"><div><b>837</b><span>buildings</span></div><div><b>3,058</b><span>roads and paths</span></div><div><b>18</b><span>tour stops</span></div></div>
-    <h4 class="sub">Built from open data</h4>
-    <dl class="cls course">
-      <div><dt>Map</dt><dd>OpenStreetMap buildings, roads and shops</dd></div>
-      <div><dt>Height</dt><dd>USGS 2016 LiDAR for terrain, building heights, trees and light poles</dd></div>
-      <div><dt>Ground</dt><dd>USDA aerial photos</dd></div>
-      <div><dt>Buses</dt><dd>Knoxville Area Transit routes and stops</dd></div>
-    </dl>
+    <h4 class="sub">What you can do</h4>
+    <ul class="us-bar"><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12.5" cy="4" r="2"/><path d="M12 7.5 10.5 13l2.5 2.5-.8 5.5M10.5 13l-3 4.5M12 7.5l3 2.8 2.8-.4M12 7.5 8.8 9.3 7.6 12"/></svg></i><span>Walk</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4" r="2"/><path d="M13.5 7.5 10 12l3.5 2.5-2 6M10 12l-4.5 1.5M13.5 7.5l3.5 3.5 3.5-.5M13.5 7.5 9 8 6.5 10.5"/></svg></i><span>Run</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16.5" r="3.8"/><circle cx="18" cy="16.5" r="3.8"/><path d="M6 16.5 10 9.5h6l2 7M10 9.5l3.2 7H6M9 6.5h3M16 9.5 15 6.5h2.5"/></svg></i><span>Bike</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></i><span>First-person view</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></i><span>Campus map</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7 10 4.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.6"/></svg></i><span>Photo mode</span></li></ul>
+    <p class="us-phone"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><circle cx="12" cy="15" r="2.6"/><path d="M10.5 5.5h3"/></svg></i>On phones, an on-screen joystick.</p>
     <p class="lim">An unofficial fan project, not affiliated with or endorsed by the University of Tennessee.</p>
   </div>
   <footer class="pn">24<span> / 50</span></footer>
@@ -1086,27 +1149,19 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-dataset" data-pn="27" data-chap="Projects">
   <header class="rh">Projects</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#1b9aaa">Project</p>
     <h3>Valorant audio dataset <a class="ext" href="https://www.kaggle.com/datasets/retroqd/valorant-audio-dataset" title="The dataset on Kaggle" aria-label="Valorant audio dataset on Kaggle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
     <p class="org">2026 · public on Kaggle under CC0</p>
-    <p class="intro">3,509 labeled half-second clips from live Valorant gameplay, across 23 sound classes. To my knowledge, it's the first public dataset of Valorant audio organized by weapon.</p>
-    <ul class="pts">
-      <li>Recorded every clip with <b>my own Python tool</b>: it keeps the last half second of game audio through <b>WASAPI loopback</b>, with no microphone, and saves a labeled clip when I press a key.</li>
-      <li>Published a <b>features table</b> for every clip (energy, frequency bands, spectral shape, attack and decay, left/right balance) and a notebook with <b>9 charts, ANOVA, a t-test and PCA</b>.</li>
-    </ul>
-    <h4 class="sub">Sound classes, by group</h4>
-    <dl class="cls">
-      <div><dt>Movement</dt><dd>footstep, jump</dd></div>
-      <div><dt>Other</dt><dd>silence, gunshot</dd></div>
-      <div><dt>Sidearms</dt><dd>classic, shorty, frenzy, ghost, sheriff</dd></div>
-      <div><dt>SMGs</dt><dd>stinger, spectre</dd></div>
-      <div><dt>Shotguns</dt><dd>bucky, judge</dd></div>
-      <div><dt>Rifles</dt><dd>bulldog, guardian, phantom, vandal, outlaw</dd></div>
-      <div><dt>Snipers</dt><dd>marshal, operator</dd></div>
-      <div><dt>Machine guns</dt><dd>ares, odin</dd></div>
-      <div><dt>Melee</dt><dd>knife</dd></div>
-    </dl>
+    <p class="ds-lead"><b>3,509</b> labeled half-second clips from live Valorant gameplay, across <b>23</b> sound classes. <mark class="ds-mark">To my knowledge, it’s the first public dataset of Valorant audio organized by weapon.</mark></p>
+    <h4 class="sub">How I recorded it, with my own Python tool</h4>
+    <figure class="ds-fig"><svg class="ds-rec" viewBox="0 0 480 88" role="img" aria-label="Game audio scrolls by; the tool keeps the last half second; a key press saves it as a labeled clip."><rect x="229" y="10" width="78" height="68" rx="9" fill="#f2a900" fill-opacity=".22" stroke="#f2a900" stroke-width="1.6"/><rect x="4" y="41" width="2.4" height="6" rx="1.2" fill="#d8d1c2"/><rect x="8" y="32.93" width="2.4" height="22.14" rx="1.2" fill="#d8d1c2"/><rect x="12" y="33.82" width="2.4" height="20.36" rx="1.2" fill="#d8d1c2"/><rect x="16" y="34.61" width="2.4" height="18.78" rx="1.2" fill="#d8d1c2"/><rect x="20" y="30.26" width="2.4" height="27.48" rx="1.2" fill="#d8d1c2"/><rect x="24" y="31.63" width="2.4" height="24.74" rx="1.2" fill="#d8d1c2"/><rect x="28" y="40.27" width="2.4" height="7.46" rx="1.2" fill="#d8d1c2"/><rect x="32" y="38.76" width="2.4" height="10.48" rx="1.2" fill="#d8d1c2"/><rect x="36" y="40.18" width="2.4" height="7.64" rx="1.2" fill="#d8d1c2"/><rect x="40" y="39.86" width="2.4" height="8.28" rx="1.2" fill="#d8d1c2"/><rect x="44" y="36.58" width="2.4" height="14.84" rx="1.2" fill="#d8d1c2"/><rect x="48" y="39.81" width="2.4" height="8.37" rx="1.2" fill="#d8d1c2"/><rect x="52" y="32.7" width="2.4" height="22.6" rx="1.2" fill="#d8d1c2"/><rect x="56" y="34.24" width="2.4" height="19.51" rx="1.2" fill="#d8d1c2"/><rect x="60" y="36.58" width="2.4" height="14.83" rx="1.2" fill="#d8d1c2"/><rect x="64" y="33.32" width="2.4" height="21.35" rx="1.2" fill="#d8d1c2"/><rect x="68" y="34.8" width="2.4" height="18.39" rx="1.2" fill="#d8d1c2"/><rect x="72" y="37.6" width="2.4" height="12.79" rx="1.2" fill="#d8d1c2"/><rect x="76" y="32.57" width="2.4" height="22.87" rx="1.2" fill="#d8d1c2"/><rect x="80" y="34.35" width="2.4" height="19.31" rx="1.2" fill="#d8d1c2"/><rect x="84" y="31.93" width="2.4" height="24.14" rx="1.2" fill="#d8d1c2"/><rect x="88" y="27.57" width="2.4" height="32.86" rx="1.2" fill="#d8d1c2"/><rect x="92" y="32.34" width="2.4" height="23.32" rx="1.2" fill="#d8d1c2"/><rect x="96" y="40.57" width="2.4" height="6.87" rx="1.2" fill="#d8d1c2"/><rect x="100" y="40.97" width="2.4" height="6.05" rx="1.2" fill="#d8d1c2"/><rect x="104" y="40.13" width="2.4" height="7.74" rx="1.2" fill="#d8d1c2"/><rect x="108" y="36.64" width="2.4" height="14.73" rx="1.2" fill="#d8d1c2"/><rect x="112" y="35" width="2.4" height="17.99" rx="1.2" fill="#d8d1c2"/><rect x="116" y="39.75" width="2.4" height="8.5" rx="1.2" fill="#d8d1c2"/><rect x="120" y="35.58" width="2.4" height="16.84" rx="1.2" fill="#d8d1c2"/><rect x="124" y="38.44" width="2.4" height="11.12" rx="1.2" fill="#d8d1c2"/><rect x="128" y="37.47" width="2.4" height="13.06" rx="1.2" fill="#d8d1c2"/><rect x="132" y="33.33" width="2.4" height="21.34" rx="1.2" fill="#d8d1c2"/><rect x="136" y="37.69" width="2.4" height="12.63" rx="1.2" fill="#d8d1c2"/><rect x="140" y="35.32" width="2.4" height="17.36" rx="1.2" fill="#d8d1c2"/><rect x="144" y="33.67" width="2.4" height="20.66" rx="1.2" fill="#d8d1c2"/><rect x="148" y="34.49" width="2.4" height="19.02" rx="1.2" fill="#d8d1c2"/><rect x="152" y="29.29" width="2.4" height="29.41" rx="1.2" fill="#d8d1c2"/><rect x="156" y="26.89" width="2.4" height="34.21" rx="1.2" fill="#d8d1c2"/><rect x="160" y="34.27" width="2.4" height="19.46" rx="1.2" fill="#d8d1c2"/><rect x="164" y="40.36" width="2.4" height="7.28" rx="1.2" fill="#d8d1c2"/><rect x="168" y="39.5" width="2.4" height="8.99" rx="1.2" fill="#d8d1c2"/><rect x="172" y="39.94" width="2.4" height="8.13" rx="1.2" fill="#d8d1c2"/><rect x="176" y="33.14" width="2.4" height="21.71" rx="1.2" fill="#d8d1c2"/><rect x="180" y="34.23" width="2.4" height="19.53" rx="1.2" fill="#d8d1c2"/><rect x="184" y="40.61" width="2.4" height="6.79" rx="1.2" fill="#d8d1c2"/><rect x="188" y="39.72" width="2.4" height="8.57" rx="1.2" fill="#d8d1c2"/><rect x="192" y="40.24" width="2.4" height="7.52" rx="1.2" fill="#d8d1c2"/><rect x="196" y="37.35" width="2.4" height="13.31" rx="1.2" fill="#d8d1c2"/><rect x="200" y="34.14" width="2.4" height="19.72" rx="1.2" fill="#d8d1c2"/><rect x="204" y="40.68" width="2.4" height="6.64" rx="1.2" fill="#d8d1c2"/><rect x="208" y="34.9" width="2.4" height="18.2" rx="1.2" fill="#d8d1c2"/><rect x="212" y="35.75" width="2.4" height="16.5" rx="1.2" fill="#d8d1c2"/><rect x="216" y="34.12" width="2.4" height="19.76" rx="1.2" fill="#d8d1c2"/><rect x="220" y="27.6" width="2.4" height="32.8" rx="1.2" fill="#d8d1c2"/><rect x="224" y="28.36" width="2.4" height="31.28" rx="1.2" fill="#d8d1c2"/><rect x="228" y="31.56" width="2.4" height="24.88" rx="1.2" fill="#d8d1c2"/><rect x="232" y="34.66" width="2.4" height="18.69" rx="1.2" fill="#d8d1c2"/><rect x="236" y="34.29" width="2.4" height="19.43" rx="1.2" fill="#141414"/><rect x="240" y="31.58" width="2.4" height="24.85" rx="1.2" fill="#141414"/><rect x="244" y="25.37" width="2.4" height="37.27" rx="1.2" fill="#141414"/><rect x="248" y="29.09" width="2.4" height="29.82" rx="1.2" fill="#141414"/><rect x="252" y="34.39" width="2.4" height="19.21" rx="1.2" fill="#141414"/><rect x="256" y="32.89" width="2.4" height="22.22" rx="1.2" fill="#141414"/><rect x="260" y="38.54" width="2.4" height="10.92" rx="1.2" fill="#141414"/><rect x="264" y="36.66" width="2.4" height="14.68" rx="1.2" fill="#141414"/><rect x="268" y="35.7" width="2.4" height="16.61" rx="1.2" fill="#141414"/><rect x="272" y="39.25" width="2.4" height="9.5" rx="1.2" fill="#141414"/><rect x="276" y="36.52" width="2.4" height="14.96" rx="1.2" fill="#141414"/><rect x="280" y="38.09" width="2.4" height="11.81" rx="1.2" fill="#141414"/><rect x="284" y="33.47" width="2.4" height="21.06" rx="1.2" fill="#141414"/><rect x="288" y="27.56" width="2.4" height="32.89" rx="1.2" fill="#141414"/><rect x="292" y="31.46" width="2.4" height="25.09" rx="1.2" fill="#141414"/><rect x="296" y="38.38" width="2.4" height="11.24" rx="1.2" fill="#141414"/><rect x="300" y="38.79" width="2.4" height="10.42" rx="1.2" fill="#141414"/><rect x="304" y="40.6" width="2.4" height="6.81" rx="1.2" fill="#141414"/><text x="268" y="9" dominant-baseline="auto" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" fill="#141414">last 0.5 s</text><text x="4" y="86" text-anchor="start" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8a8780">game audio via WASAPI loopback, no microphone</text><path d="M314 44H334M329 39 335 44 329 49" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="340" y="24" width="42" height="40" rx="8" fill="#d8d1c2"/><rect x="340" y="20" width="42" height="38" rx="8" fill="#fffaee" stroke="#141414" stroke-width="1.6"/><path d="M361 31v12M356 38l5 5 5-5" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="361" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8a8780">I press a key</text><path d="M388 44H404M399 39 405 44 399 49" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M412 14h40l12 12v46a4 4 0 0 1-4 4h-48a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fffaee" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><path d="M452 14v12h12" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><rect x="418" y="37" width="2.2" height="6" rx="1.1" fill="#141414"/><rect x="422" y="34" width="2.2" height="12" rx="1.1" fill="#141414"/><rect x="426" y="31" width="2.2" height="18" rx="1.1" fill="#141414"/><rect x="430" y="35" width="2.2" height="10" rx="1.1" fill="#141414"/><rect x="434" y="32" width="2.2" height="16" rx="1.1" fill="#141414"/><rect x="438" y="36" width="2.2" height="8" rx="1.1" fill="#141414"/><rect x="442" y="38" width="2.2" height="4" rx="1.1" fill="#141414"/><rect x="446" y="35.5" width="2.2" height="9" rx="1.1" fill="#141414"/><rect x="450" y="33" width="2.2" height="14" rx="1.1" fill="#141414"/><rect x="416" y="54" width="42" height="13" rx="6.5" fill="#f2a900"/><text x="437" y="63.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="800" fill="#141414">footstep</text><text x="437" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8a8780">a labeled clip</text></svg></figure>
+    <div class="ds-files">
+      <div class="ds-f"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/></svg></i><b>Features table</b><span>for every clip: energy, frequency bands, spectral shape, attack and decay, left/right balance</span></div>
+      <div class="ds-f"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M4 16.5a3 3 0 0 1 3-3h11"/><path d="M8 8h6M8 10.8h4"/></svg></i><b>Analysis notebook</b><span>9 charts, ANOVA, a t-test and PCA</span></div>
+    </div>
+    <h4 class="sub">23 sound classes, by group</h4>
+    <div class="ds-cls"><p><b>Movement</b><span>footstep, jump</span></p><p><b>Other</b><span>silence, gunshot</span></p><p><b>Sidearms</b><span>classic, shorty, frenzy, ghost, sheriff</span></p><p><b>SMGs</b><span>stinger, spectre</span></p><p><b>Shotguns</b><span>bucky, judge</span></p><p><b>Rifles</b><span>bulldog, guardian, phantom, vandal, outlaw</span></p><p><b>Snipers</b><span>marshal, operator</span></p><p><b>Machine guns</b><span>ares, odin</span></p><p><b>Melee</b><span>knife</span></p></div>
   </div>
   <footer class="pn">27<span> / 50</span></footer>
 </section>
@@ -1119,12 +1174,12 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
       <figcaption>From my analysis notebook (tap to enlarge): each sound's share of energy across 5 frequency bands, 14 of the 23 classes shown.</figcaption>
     </figure>
     <h4 class="sub">What the analysis shows</h4>
-    <ul class="pts">
-      <li>Every feature differs significantly across classes (ANOVA, p &lt; 0.001).</li>
-      <li>Footsteps, jumps and some suppressed weapons still overlap heavily, which is why simple frequency thresholds failed.</li>
-      <li><b>LMGs and shotguns</b> are the loudest; the <b>knife</b> is the quietest.</li>
+    <ul class="ds-find">
+      <li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M9.5 20V5M15 20v-6M20.5 20V8"/></svg></i><p><b>Every feature differs significantly across classes</b><span>ANOVA, p &lt; 0.001</span></p></li>
+      <li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><p><b>Footsteps, jumps and some suppressed weapons still overlap heavily</b><span>which is why simple frequency thresholds failed</span></p></li>
+      <li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></i><p><b>LMGs and shotguns are the loudest; the knife is the quietest</b></p></li>
     </ul>
-    <div class="stats" style="margin-top:14px"><div><b>3,509</b><span>labeled clips</span></div><div><b>23</b><span>sound classes</span></div><div><b>60+</b><span>downloads on Kaggle</span></div></div>
+    <div class="stats" style="margin-top:14px"><div><b>3,509</b><span>labeled clips</span></div><div><b>23</b><span>sound classes</span></div><div class="ds-hot"><b>60+</b><span>downloads on Kaggle</span></div></div>
     <p class="lim">Limits: all clips come from the practice range, with one player, one machine and one audio setup.</p>
   </div>
   <footer class="pn">28<span> / 50</span></footer>
@@ -1132,17 +1187,16 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-colcon" data-pn="29" data-chap="Projects">
   <header class="rh">Projects</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#1b9aaa">Project</p>
     <h3>colcon-ui</h3>
     <p class="org">Mar 2026 · open source, MIT license · Python, HTML</p>
-    <p class="intro">colcon build turns a ROS 2 workspace build into a wall of terminal text, and when a package fails you scroll through hundreds of lines to find out why. colcon-ui shows the build as a live web dashboard instead.</p>
-    <ul class="pts">
-      <li>Built a <b>live dashboard</b> that shows every package as building, done, failed or aborted, with progress bars and a color-coded log.</li>
-      <li>Surfaced <b>CMake and C++ compiler errors automatically</b> by parsing colcon's output line by line, so there's no scrolling to find them.</li>
-      <li>Added <b>one-click rebuilds</b> of only the failed packages, using <span class="nw">--packages-select</span>.</li>
-      <li>Kept every open tab <b>in sync over a websocket</b>, and brought back the last build after a page refresh.</li>
-    </ul>
+    <p class="cu-prob"><b>The problem:</b> colcon build turns a ROS 2 workspace build into a wall of terminal text, and when a package fails you scroll through hundreds of lines to find out why. <b>colcon-ui shows the build as a live web dashboard instead.</b></p>
+    <figure class="cu-fig">
+      <div class="cu-heads" aria-hidden="true"><span>Before: the terminal</span><span></span><span>After: colcon-ui</span></div>
+      <svg class="cu-mock" viewBox="0 0 480 200" role="img" aria-label="Before: colcon build in a terminal, grey lines with one red error line lost among them. After: colcon-ui, every package with a status (done, building, failed, aborted), the C++ error pulled into its own box, and a Rebuild failed button."><rect x="0" y="2" width="196" height="196" rx="10" fill="#141414"/><rect x="12" y="16" width="150" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="27.4" width="122" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="38.8" width="168" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="50.2" width="96" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="61.6" width="140" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="73" width="160" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="84.4" width="110" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="95.8" width="172" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="107.2" width="128" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="118.6" width="150" height="4.6" rx="2.3" fill="#d2541e"/><rect x="12" y="130" width="84" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="141.4" width="162" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="152.8" width="118" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="164.2" width="146" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="12" y="175.6" width="100" height="4.6" rx="2.3" fill="#4a4a4a"/><rect x="184" y="12" width="4" height="176" rx="2" fill="#2b2b2b"/><rect x="184" y="16" width="4" height="26" rx="2" fill="#777"/><text x="12" y="192" text-anchor="start" font-family="Inter,sans-serif" font-size="10" fill="#a49f94">the error is in here somewhere</text><path d="M202 100H218M213 94 219 100 213 106" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="226" y="2" width="254" height="196" rx="10" fill="#ffffff" stroke="#141414" stroke-width="1.5"/><text x="240" y="21" text-anchor="start" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" fill="#141414">colcon-ui</text><g fill="none" stroke="#141414" stroke-width="1.3"><rect x="430" y="11" width="14" height="10" rx="2"/><rect x="448" y="11" width="14" height="10" rx="2"/></g><path d="M226 30H480" stroke="#d8d1c2" stroke-width="1"/><rect x="240" y="43" width="64" height="6" rx="3" fill="#d8d1c2"/><rect x="404" y="40" width="62" height="13" rx="6.5" fill="#141414"/><text x="435" y="49.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="700" fill="#fffaee">✓ done</text><rect x="240" y="61" width="52" height="6" rx="3" fill="#d8d1c2"/><rect x="314" y="62" width="50" height="4" rx="2" fill="#d8d1c2"/><rect x="314" y="62" width="31" height="4" rx="2" fill="#f2a900"/><rect x="404" y="58" width="62" height="13" rx="6.5" fill="#f2a900"/><text x="435" y="67.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="700" fill="#141414">building</text><rect x="240" y="79" width="58" height="6" rx="3" fill="#d8d1c2"/><rect x="404" y="76" width="62" height="13" rx="6.5" fill="#d2541e"/><text x="435" y="85.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">✗ failed</text><rect x="240" y="97" width="46" height="6" rx="3" fill="#d8d1c2"/><rect x="404" y="94" width="62" height="13" rx="6.5" fill="#d8d1c2"/><text x="435" y="103.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="700" fill="#5c574e">aborted</text><rect x="240" y="114" width="226" height="40" rx="6" fill="#fdf0ea" stroke="#d2541e" stroke-width="1.4"/><text x="249" y="128" text-anchor="start" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" fill="#d2541e">error in bad_cpp</text><text x="249" y="144" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8.4" fill="#141414">main.cpp:2:13: error: invalid conversion</text><rect x="240" y="164" width="104" height="22" rx="6" fill="#141414"/><text x="292" y="178.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.6" font-weight="700" fill="#fffaee">Rebuild failed</text><g transform="translate(226 67)"><circle r="8.5" fill="#f2a900" stroke="#141414" stroke-width="1.5"/><text y="3.6" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="10.5" fill="#141414">1</text></g><g transform="translate(226 134)"><circle r="8.5" fill="#f2a900" stroke="#141414" stroke-width="1.5"/><text y="3.6" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="10.5" fill="#141414">2</text></g><g transform="translate(226 175)"><circle r="8.5" fill="#f2a900" stroke="#141414" stroke-width="1.5"/><text y="3.6" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="10.5" fill="#141414">3</text></g><g transform="translate(470 30)"><circle r="8.5" fill="#f2a900" stroke="#141414" stroke-width="1.5"/><text y="3.6" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="10.5" fill="#141414">4</text></g></svg>
+    </figure>
+    <ol class="cu-notes"><li><b>Every package, live</b><span>building, done, failed or aborted, with progress bars and a color-coded log</span></li><li><b>Errors pulled out for you</b><span>CMake and C++ compiler errors, parsed from colcon’s output line by line, so there’s no scrolling</span></li><li><b>One-click rebuild</b><span>of only the failed packages, using <span class="nw">--packages-select</span></span></li><li><b>Every tab in sync</b><span>over a websocket, and the last build comes back after a page refresh</span></li></ol>
     <div class="lnk"><a class="btn" href="https://github.com/Retroqd/colcon-ui">GitHub</a></div>
   </div>
   <footer class="pn">29<span> / 50</span></footer>
@@ -2192,6 +2246,35 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .au-w b{font-size:16px}
 .single .au-w>span:last-child{font-size:14.5px}
 .single .au-safe{font-size:15px}
+.single .cu-prob{font-size:15.5px}
+.single .cu-heads{font-size:10.5px}
+.single .cu-notes{grid-template-columns:minmax(0,1fr)}
+.single .cu-notes b{font-size:16px}
+.single .cu-notes span{font-size:14.5px}
+.single .us-pitch{font-size:15.5px}
+.single .us-build{grid-template-columns:minmax(0,1fr);gap:8px}
+.single .us-layers{padding:0}
+.single .us-layers::after{display:none}
+.single .us-layers li{grid-template-columns:80px minmax(0,1fr)}
+.single .us-slab{width:80px}
+.single .us-layers b{font-size:15.5px}
+.single .us-layers span{font-size:14px}
+.single .us-merge{grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:10px}
+.single .us-merge::before{display:none}
+.single .us-down{width:14px;height:2px}
+.single .us-down::after{left:auto;right:-1px;bottom:-3px;transform:rotate(-45deg)}
+.single .us-out{grid-column:1/-1}
+.single .us-bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.single .us-bar span{font-size:12.5px}
+.single .us-phone{font-size:15px}
+.single .ds-lead{font-size:15.5px}
+.single .ds-files{grid-template-columns:minmax(0,1fr)}
+.single .ds-f b{font-size:15.5px}
+.single .ds-f span{font-size:14px}
+.single .ds-cls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.single .ds-cls span{font-size:14.5px}
+.single .ds-find b{font-size:15.5px}
+.single .ds-find span{font-size:14px}
 .single #pg-fg .slam{top:18px;right:16px;width:56px}
 .single #pg-ros2 .slam{top:16px;right:16px;width:58px}
 .single .lb-track{stroke-width:4}
