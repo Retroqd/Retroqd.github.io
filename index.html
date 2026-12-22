@@ -2020,29 +2020,28 @@ safe('paperplane',()=>{
     const sr=se.getBoundingClientRect(),k=sr.width/se.offsetWidth,ir=$('svg',se).getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(se.lastChild);const tr=rg.getBoundingClientRect();
     se.style.transform=old;
     return {icon:{x:(ir.left-sr.left)/k,y:(ir.top-sr.top)/k,w:ir.width/k},text:{x:(tr.left+tr.width/2-sr.left)/k,y:(tr.top+tr.height/2-sr.top)/k}}};
-  let busy=false;
+  let busy=false,seq=0;
   /* on the live site, letters go straight to my inbox through FormSubmit (formsubmit.co);
      previews and copies elsewhere open the visitor's email app instead, so they never send */
   const LIVE=/(^|\.)retroqd\.github\.io$/i.test(location.hostname),hp=$('.pp-hp',form);
   const deliver=d=>{if(hp&&hp.value)return Promise.resolve({ok:true,msg:'bot'});
-    /* FormSubmit can take about 30 s to answer, so wait up to a minute before giving up */
-    const ac=window.AbortController?new AbortController():null,limit=setTimeout(()=>ac&&ac.abort(),60000);
-    return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:ac?ac.signal:undefined,
+    /* FormSubmit can take a minute or more to answer, but it delivers even when it answers late,
+       so the visitor is thanked at once and only an actual error changes the card (see finish) */
+    return fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({name:d.name||'(no name)',email:d.email,message:d.message,_replyto:d.email,_subject:'A letter from '+(d.name||'your portfolio'),_template:'box',_captcha:'false'})})
-      .then(r=>r.json().then(j=>({ok:r.ok&&String(j.success)==='true',msg:j.message||''}),()=>({ok:false,msg:'HTTP '+r.status})),e=>({ok:false,late:!!e&&e.name==='AbortError',msg:String(e)}))
-      .finally(()=>clearTimeout(limit))};
+      .then(r=>r.json().then(j=>({ok:r.ok&&String(j.success)==='true',msg:j.message||''}),()=>({ok:r.ok,msg:'HTTP '+r.status})),e=>({ok:false,msg:String(e)}))};
   const h3=$('h3',card),cp=$('p',card);
   const say=(title,...parts)=>{h3.textContent=title;cp.replaceChildren(...parts)};
   const link=(href,text)=>{const a=document.createElement('a');a.href=href;a.textContent=text;return a};
   const finish=(d,sending)=>{busy=false;btn.disabled=false;form.style.visibility='';form.hidden=true;card.hidden=false;
     if(!sending){say('Your letter took off','It should open in your email app, ready to send. If nothing opened, ',link(mailto(d),'open it here'),' or write to '+MAIL+'.');
       const a=link(mailto(d),'');document.body.append(a);a.click();a.remove();return}
-    card.dataset.result='sending';say('Sending your letter…','');
-    const slow=setTimeout(()=>{if(card.dataset.result==='sending')say('Sending your letter…','The mail service is slow right now. It can take up to a minute, so please keep this page open.')},6000);
-    sending.then(r=>{clearTimeout(slow);card.dataset.result=r.ok?'sent':r.late?'timeout':'failed';card.dataset.msg=r.msg||'';
-      if(r.ok)say('Your letter is on its way','Thanks'+(d.name?', '+d.name:'')+". It's in my inbox now, and I'll reply to "+d.email+'.');
-      else if(r.late)say('This is taking too long','Your letter may not have arrived. To be safe, ',link(mailto(d),'send it from your email app'),' or write to '+MAIL+'.');
-      else say("It didn't go through",'Sorry, something went wrong. ',link(mailto(d),'Send it from your email app'),' instead, or write to '+MAIL+'.')})};
+    const id=++seq;card.dataset.result='sending';card.dataset.msg='';
+    say('Your letter is on its way','Thanks'+(d.name?', '+d.name:'')+". It'll be in my inbox shortly, and I'll reply to "+d.email+'.');
+    /* "Write another" stays hidden until FormSubmit answers (or a minute passes), so a late error can still show here */
+    const wait=setTimeout(()=>{if(id===seq&&card.dataset.result==='sending')card.dataset.result='pending'},60000);
+    sending.then(r=>{clearTimeout(wait);if(id!==seq)return;card.dataset.result=r.ok?'sent':'failed';card.dataset.msg=r.msg||'';
+      if(!r.ok)say("It didn't go through",'Sorry, something went wrong. ',link(mailto(d),'Send it from your email app'),' instead, or write to '+MAIL+'.')})};
   form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
     const d={name:nm.value.trim(),email:em.value.trim(),message:msg.value.trim()};
     if(!d.message){err.textContent='Write a few words first.';shake();msg.focus();return}
