@@ -542,23 +542,27 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .us-phone{display:flex;align-items:center;gap:8px;margin:9px 0 10px;font-size:13.5px;color:var(--mute)}
 .us-phone i{display:grid;place-items:center;color:#141414}
 .us-phone svg{width:20px;height:20px}
-.ds-lead{margin:0 0 4px;font-size:15px;line-height:1.55}
+.ds-lead{margin:0 0 8px;font-size:15px;line-height:1.6}
 .ds-mark{background:linear-gradient(100deg,transparent 0 1%,color-mix(in srgb,#f2a900 55%,transparent) 2% 97%,transparent 99%);padding:1px 2px;border-radius:3px;color:inherit;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ds-fig{margin:0 0 10px}
+.ds-fig{margin:6px 0 4px}
 .ds-rec{display:block;width:100%;height:auto}
 .ds-fig figcaption{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
 .ds-fig figcaption b{color:var(--ink)}
-.ds-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 4px}
+.ds-files{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.ds-nb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 12px;align-items:start;margin:0}
+.ds-nb figcaption{grid-column:1/-1;margin-top:2px}
+.ds-nb .ds-f{padding:9px 24px 10px 10px}
+.ds-nb .ds-f span{font-size:12px}
 .ds-f{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:1px 10px;align-content:start;padding:10px 26px 11px 11px;border:1.5px solid var(--ink);border-radius:4px 16px 4px 4px;background:var(--paper)}
 .ds-f::after{content:"";position:absolute;top:-1.5px;right:-1.5px;width:16px;height:16px;border-radius:0 0 0 5px;background:linear-gradient(225deg,var(--paper) 0 48%,#141414 48% 54%,#f2a900 54%)}
 .ds-f i{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,#f2a900 24%,var(--paper));color:#8a5d00}
 .ds-f i svg{width:18px;height:18px}
 .ds-f b{font:700 14px/1.25 var(--disp)}
 .ds-f span{font-size:12.5px;line-height:1.4;color:var(--mute)}
-.ds-cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.ds-cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;margin-top:4px}
 .ds-cls p{margin:0;display:grid;align-content:start;gap:1px;padding-left:9px;border-left:3px solid #f2a900}
 .ds-cls b{font:700 11px/1.3 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.ds-cls span{font-size:13px;line-height:1.35}
+.ds-cls span{font-size:13.5px;line-height:1.45}
 .ds-find{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ds-find li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center}
 .ds-find i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#141414;color:#f2a900}
@@ -566,7 +570,87 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .ds-find p{margin:0;display:grid;gap:1px}
 .ds-find b{font-size:14.5px;line-height:1.35;font-weight:600}
 .ds-find span{font-size:13px;color:var(--mute)}
-.ds-hot b{background:linear-gradient(transparent 58%,color-mix(in srgb,#f2a900 70%,transparent) 58% 92%,transparent 92%);padding:0 3px}
+.ds-hot b{justify-self:start;background:linear-gradient(transparent 58%,color-mix(in srgb,#f2a900 70%,transparent) 58% 92%,transparent 92%);padding:0 3px}
+.lu-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;margin:6px 0 8px}
+.lu-rank,.lu-race{padding:10px 12px 11px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+.lu-rank p{margin:0 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+.lu-rank b{font:800 30px/1 var(--disp);letter-spacing:-.02em}
+.lu-rank span{font-size:12px;line-height:1.3;color:var(--mute)}
+.lu-dots{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.lu-dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,#141414 14%,var(--paper))}
+.lu-dots i.us{background:#f2a900;box-shadow:0 0 0 2px #141414}
+.lu-race>b{display:block;margin-bottom:6px;font:700 13px/1.25 var(--disp)}
+.lu-bar{margin:0 0 5px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.lu-bar span{grid-column:1/-1;font-size:11px;color:var(--mute)}
+.lu-bar i{display:block;height:10px;width:var(--w);border-radius:5px;background:#d8d1c2}
+.lu-bar.now i{background:#f2a900;box-shadow:0 0 0 1.5px #141414;min-width:8px}
+.lu-bar em{font-style:normal;font:800 14px/1 var(--disp)}
+.lu-bar.now em{color:#141414}
+.lu-next{margin:0 0 4px;font-size:13px;line-height:1.45;color:var(--mute)}
+.lu-next span{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:999px;border:1.5px dashed #f2a900;font:700 10.5px/1.5 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a5d00}
+.lu-fig{margin:0 0 10px}
+.lu-pipe{display:block;width:100%;height:auto}
+.lu-fig figcaption{display:grid;grid-template-columns:100fr 72fr 184fr 124fr;gap:8px;margin-top:5px;font-size:11.5px;line-height:1.35;color:var(--mute)}
+.lu-fig figcaption span:nth-child(1){grid-column:1}
+.lu-fig figcaption span:nth-child(2){grid-column:2/4;text-align:center;padding:0 6px}
+.lu-fig figcaption span:nth-child(3){grid-column:4;text-align:center}
+.lu-fig figcaption b{display:block;font:700 12.5px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.lu-spec{margin:0;padding:10px 14px;border-radius:12px;background:#141414;color:#fffaee;display:grid;gap:7px}
+.lu-spec div{display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px;align-items:baseline}
+.lu-spec dt{font:700 12px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#f2a900}
+.lu-spec dd{margin:0;font-size:12.5px;line-height:1.42;color:color-mix(in srgb,#fffaee 88%,#141414)}
+.ve-lead{margin:0 0 2px;font-size:14.5px;line-height:1.5;max-width:30em}
+.ve-fig{margin:0 0 12px}
+.ve-plate{display:block;width:100%;height:auto}
+.ve-fig figcaption{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+.ve-board{margin:0 0 12px;padding:10px 16px 12px;border-radius:12px;background:#22201c;color:#fffaee;box-shadow:inset 0 0 0 4px #3a352c,0 2px 0 #141414}
+.ve-chalk{margin:0 0 6px;font:600 22px/1 Caveat,"Segoe Print",cursive;color:#f2a900}
+.ve-board ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.ve-board li{display:grid;gap:0;padding-left:10px;border-left:2px dotted color-mix(in srgb,#fffaee 45%,transparent)}
+.ve-board b{font:700 13.5px/1.3 var(--disp);color:#fffaee}
+.ve-board span{font-size:12px;line-height:1.35;color:color-mix(in srgb,#fffaee 72%,#22201c)}
+#pg-voleats .slam{top:56px;right:44px;width:80px}
+.sl-ticket{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin:8px 0 4px;padding:10px 16px;border:1.5px dashed #141414;border-radius:12px;background:color-mix(in srgb,#f2a900 14%,var(--paper))}
+.sl-place{margin:0;display:grid;justify-items:center;padding-right:16px;border-right:1.5px dashed #141414}
+.sl-place b{font:800 36px/1 var(--disp);letter-spacing:-.02em}
+.sl-place span{font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.sl-what{margin:0;font-size:14px;line-height:1.45}
+.sl-scenes{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sl-scenes li{display:grid;align-content:start;gap:2px}
+.sl-scene{display:block;width:100%;height:auto;margin-bottom:4px}
+.sl-scenes b{font:700 13px/1.25 var(--disp)}
+.sl-scenes span{font-size:11.5px;line-height:1.38;color:var(--mute)}
+.sl-rule{margin:0 0 4px;padding:8px 12px;border-left:4px solid #141414;background:color-mix(in srgb,#141414 6%,var(--paper));border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.45}
+.sl-elec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.sl-elec li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:start}
+.sl-elec i{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#141414;color:#f2a900}
+.sl-elec i svg{width:15px;height:15px}
+.sl-elec p{margin:0;font-size:12.5px;line-height:1.42;color:var(--mute)}
+.sl-elec b{color:var(--ink);font-weight:700}
+.ck-lead{margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.ck-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 12px}
+.ck-two figure{margin:0;display:grid;align-content:start;gap:6px}
+.ck-k{margin:0 0 6px;font:700 11.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a5d00}
+.ck-two .ck-k{margin:0}
+.ck-circ{display:block;width:100%;height:auto}
+.ck-two figcaption{font-size:12.5px;line-height:1.45;color:var(--mute)}
+.ck-two figcaption b{color:var(--ink)}
+.ck-blocks{padding:12px;border-radius:14px;background:color-mix(in srgb,#141414 5%,var(--paper));border:1.5px dashed color-mix(in srgb,#141414 40%,var(--paper));aspect-ratio:240/172;box-sizing:border-box;display:grid;align-content:center}
+.ck-b{position:relative;border-radius:7px;font:700 11.5px/1.2 Inter,sans-serif}
+.ck-b>span{display:block;padding:5px 9px}
+.ck-b i{font-style:normal;padding:1px 6px;border-radius:999px;background:#fffaee;color:#141414}
+.ck-loop{background:#f2a900;color:#141414;padding-bottom:9px}
+.ck-in{margin:0 0 0 14px;display:grid;gap:4px}
+.ck-if{background:#141414;color:#fffaee;padding-bottom:6px;margin-right:8px}
+.ck-if .ck-in{margin-right:6px}
+.ck-else{display:block;padding:3px 9px 2px;font:700 10.5px/1 Inter,sans-serif;color:#f2a900}
+.ck-port{background:#fffaee;color:#141414;box-shadow:inset 0 0 0 1.5px #141414}
+.ck-wait{background:#d8d1c2;color:#141414;margin-right:8px}
+.ck-b::before{content:"";position:absolute;left:12px;top:-3px;width:12px;height:5px;border-radius:0 0 4px 4px;background:inherit}
+.ck-learn{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ck-learn li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font:700 13px/1.25 var(--disp)}
+.ck-learn i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:7px;background:color-mix(in srgb,#f2a900 26%,var(--paper));color:#8a5d00}
+.ck-learn svg{width:16px;height:16px}
 .slam{position:absolute;z-index:4;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(60,40,0,.28));-webkit-tap-highlight-color:transparent}
 .slam-art{display:block;width:100%;height:auto;overflow:visible}
 .slam-fx{position:absolute;left:50%;top:40%;width:170%;height:auto;translate:-50% -50%;opacity:0;pointer-events:none;overflow:visible}
@@ -577,13 +661,6 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .campus figcaption{padding:7px 0 9px;text-align:center;font:600 19px/1 Caveat,"Segoe Print",cursive;color:#3d382c}
 .lidar-cap{margin:6px 0 16px;font-size:14px;line-height:1.45;color:var(--mute)}
 .lidar-cap b{color:var(--ink);font-weight:600}
-.lb-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:3}
-.lb-track{fill:none;stroke:#141414;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
-.lb-body{fill:#f2a900;stroke:#141414;stroke-width:1.6}
-.lb-wh,.lb-ir{fill:#141414}
-.lb-board{fill:none;stroke:#141414;stroke-width:1.2}
-.lb-led{fill:#fffaee}
-.lb-crane{fill:none;stroke:#141414;stroke-width:2.2;stroke-linecap:round}
 .tm-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 .tm-splat{pointer-events:visiblePainted;cursor:pointer}
 .tm-red{fill:#d8321f}
@@ -1156,10 +1233,6 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
     <p class="ds-lead"><b>3,509</b> labeled half-second clips from live Valorant gameplay, across <b>23</b> sound classes. <mark class="ds-mark">To my knowledge, it’s the first public dataset of Valorant audio organized by weapon.</mark></p>
     <h4 class="sub">How I recorded it, with my own Python tool</h4>
     <figure class="ds-fig"><svg class="ds-rec" viewBox="0 0 480 88" role="img" aria-label="Game audio scrolls by; the tool keeps the last half second; a key press saves it as a labeled clip."><rect x="229" y="10" width="78" height="68" rx="9" fill="#f2a900" fill-opacity=".22" stroke="#f2a900" stroke-width="1.6"/><rect x="4" y="41" width="2.4" height="6" rx="1.2" fill="#d8d1c2"/><rect x="8" y="32.93" width="2.4" height="22.14" rx="1.2" fill="#d8d1c2"/><rect x="12" y="33.82" width="2.4" height="20.36" rx="1.2" fill="#d8d1c2"/><rect x="16" y="34.61" width="2.4" height="18.78" rx="1.2" fill="#d8d1c2"/><rect x="20" y="30.26" width="2.4" height="27.48" rx="1.2" fill="#d8d1c2"/><rect x="24" y="31.63" width="2.4" height="24.74" rx="1.2" fill="#d8d1c2"/><rect x="28" y="40.27" width="2.4" height="7.46" rx="1.2" fill="#d8d1c2"/><rect x="32" y="38.76" width="2.4" height="10.48" rx="1.2" fill="#d8d1c2"/><rect x="36" y="40.18" width="2.4" height="7.64" rx="1.2" fill="#d8d1c2"/><rect x="40" y="39.86" width="2.4" height="8.28" rx="1.2" fill="#d8d1c2"/><rect x="44" y="36.58" width="2.4" height="14.84" rx="1.2" fill="#d8d1c2"/><rect x="48" y="39.81" width="2.4" height="8.37" rx="1.2" fill="#d8d1c2"/><rect x="52" y="32.7" width="2.4" height="22.6" rx="1.2" fill="#d8d1c2"/><rect x="56" y="34.24" width="2.4" height="19.51" rx="1.2" fill="#d8d1c2"/><rect x="60" y="36.58" width="2.4" height="14.83" rx="1.2" fill="#d8d1c2"/><rect x="64" y="33.32" width="2.4" height="21.35" rx="1.2" fill="#d8d1c2"/><rect x="68" y="34.8" width="2.4" height="18.39" rx="1.2" fill="#d8d1c2"/><rect x="72" y="37.6" width="2.4" height="12.79" rx="1.2" fill="#d8d1c2"/><rect x="76" y="32.57" width="2.4" height="22.87" rx="1.2" fill="#d8d1c2"/><rect x="80" y="34.35" width="2.4" height="19.31" rx="1.2" fill="#d8d1c2"/><rect x="84" y="31.93" width="2.4" height="24.14" rx="1.2" fill="#d8d1c2"/><rect x="88" y="27.57" width="2.4" height="32.86" rx="1.2" fill="#d8d1c2"/><rect x="92" y="32.34" width="2.4" height="23.32" rx="1.2" fill="#d8d1c2"/><rect x="96" y="40.57" width="2.4" height="6.87" rx="1.2" fill="#d8d1c2"/><rect x="100" y="40.97" width="2.4" height="6.05" rx="1.2" fill="#d8d1c2"/><rect x="104" y="40.13" width="2.4" height="7.74" rx="1.2" fill="#d8d1c2"/><rect x="108" y="36.64" width="2.4" height="14.73" rx="1.2" fill="#d8d1c2"/><rect x="112" y="35" width="2.4" height="17.99" rx="1.2" fill="#d8d1c2"/><rect x="116" y="39.75" width="2.4" height="8.5" rx="1.2" fill="#d8d1c2"/><rect x="120" y="35.58" width="2.4" height="16.84" rx="1.2" fill="#d8d1c2"/><rect x="124" y="38.44" width="2.4" height="11.12" rx="1.2" fill="#d8d1c2"/><rect x="128" y="37.47" width="2.4" height="13.06" rx="1.2" fill="#d8d1c2"/><rect x="132" y="33.33" width="2.4" height="21.34" rx="1.2" fill="#d8d1c2"/><rect x="136" y="37.69" width="2.4" height="12.63" rx="1.2" fill="#d8d1c2"/><rect x="140" y="35.32" width="2.4" height="17.36" rx="1.2" fill="#d8d1c2"/><rect x="144" y="33.67" width="2.4" height="20.66" rx="1.2" fill="#d8d1c2"/><rect x="148" y="34.49" width="2.4" height="19.02" rx="1.2" fill="#d8d1c2"/><rect x="152" y="29.29" width="2.4" height="29.41" rx="1.2" fill="#d8d1c2"/><rect x="156" y="26.89" width="2.4" height="34.21" rx="1.2" fill="#d8d1c2"/><rect x="160" y="34.27" width="2.4" height="19.46" rx="1.2" fill="#d8d1c2"/><rect x="164" y="40.36" width="2.4" height="7.28" rx="1.2" fill="#d8d1c2"/><rect x="168" y="39.5" width="2.4" height="8.99" rx="1.2" fill="#d8d1c2"/><rect x="172" y="39.94" width="2.4" height="8.13" rx="1.2" fill="#d8d1c2"/><rect x="176" y="33.14" width="2.4" height="21.71" rx="1.2" fill="#d8d1c2"/><rect x="180" y="34.23" width="2.4" height="19.53" rx="1.2" fill="#d8d1c2"/><rect x="184" y="40.61" width="2.4" height="6.79" rx="1.2" fill="#d8d1c2"/><rect x="188" y="39.72" width="2.4" height="8.57" rx="1.2" fill="#d8d1c2"/><rect x="192" y="40.24" width="2.4" height="7.52" rx="1.2" fill="#d8d1c2"/><rect x="196" y="37.35" width="2.4" height="13.31" rx="1.2" fill="#d8d1c2"/><rect x="200" y="34.14" width="2.4" height="19.72" rx="1.2" fill="#d8d1c2"/><rect x="204" y="40.68" width="2.4" height="6.64" rx="1.2" fill="#d8d1c2"/><rect x="208" y="34.9" width="2.4" height="18.2" rx="1.2" fill="#d8d1c2"/><rect x="212" y="35.75" width="2.4" height="16.5" rx="1.2" fill="#d8d1c2"/><rect x="216" y="34.12" width="2.4" height="19.76" rx="1.2" fill="#d8d1c2"/><rect x="220" y="27.6" width="2.4" height="32.8" rx="1.2" fill="#d8d1c2"/><rect x="224" y="28.36" width="2.4" height="31.28" rx="1.2" fill="#d8d1c2"/><rect x="228" y="31.56" width="2.4" height="24.88" rx="1.2" fill="#d8d1c2"/><rect x="232" y="34.66" width="2.4" height="18.69" rx="1.2" fill="#d8d1c2"/><rect x="236" y="34.29" width="2.4" height="19.43" rx="1.2" fill="#141414"/><rect x="240" y="31.58" width="2.4" height="24.85" rx="1.2" fill="#141414"/><rect x="244" y="25.37" width="2.4" height="37.27" rx="1.2" fill="#141414"/><rect x="248" y="29.09" width="2.4" height="29.82" rx="1.2" fill="#141414"/><rect x="252" y="34.39" width="2.4" height="19.21" rx="1.2" fill="#141414"/><rect x="256" y="32.89" width="2.4" height="22.22" rx="1.2" fill="#141414"/><rect x="260" y="38.54" width="2.4" height="10.92" rx="1.2" fill="#141414"/><rect x="264" y="36.66" width="2.4" height="14.68" rx="1.2" fill="#141414"/><rect x="268" y="35.7" width="2.4" height="16.61" rx="1.2" fill="#141414"/><rect x="272" y="39.25" width="2.4" height="9.5" rx="1.2" fill="#141414"/><rect x="276" y="36.52" width="2.4" height="14.96" rx="1.2" fill="#141414"/><rect x="280" y="38.09" width="2.4" height="11.81" rx="1.2" fill="#141414"/><rect x="284" y="33.47" width="2.4" height="21.06" rx="1.2" fill="#141414"/><rect x="288" y="27.56" width="2.4" height="32.89" rx="1.2" fill="#141414"/><rect x="292" y="31.46" width="2.4" height="25.09" rx="1.2" fill="#141414"/><rect x="296" y="38.38" width="2.4" height="11.24" rx="1.2" fill="#141414"/><rect x="300" y="38.79" width="2.4" height="10.42" rx="1.2" fill="#141414"/><rect x="304" y="40.6" width="2.4" height="6.81" rx="1.2" fill="#141414"/><text x="268" y="9" dominant-baseline="auto" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" fill="#141414">last 0.5 s</text><text x="4" y="86" text-anchor="start" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8a8780">game audio via WASAPI loopback, no microphone</text><path d="M314 44H334M329 39 335 44 329 49" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="340" y="24" width="42" height="40" rx="8" fill="#d8d1c2"/><rect x="340" y="20" width="42" height="38" rx="8" fill="#fffaee" stroke="#141414" stroke-width="1.6"/><path d="M361 31v12M356 38l5 5 5-5" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="361" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8a8780">I press a key</text><path d="M388 44H404M399 39 405 44 399 49" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M412 14h40l12 12v46a4 4 0 0 1-4 4h-48a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fffaee" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><path d="M452 14v12h12" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><rect x="418" y="37" width="2.2" height="6" rx="1.1" fill="#141414"/><rect x="422" y="34" width="2.2" height="12" rx="1.1" fill="#141414"/><rect x="426" y="31" width="2.2" height="18" rx="1.1" fill="#141414"/><rect x="430" y="35" width="2.2" height="10" rx="1.1" fill="#141414"/><rect x="434" y="32" width="2.2" height="16" rx="1.1" fill="#141414"/><rect x="438" y="36" width="2.2" height="8" rx="1.1" fill="#141414"/><rect x="442" y="38" width="2.2" height="4" rx="1.1" fill="#141414"/><rect x="446" y="35.5" width="2.2" height="9" rx="1.1" fill="#141414"/><rect x="450" y="33" width="2.2" height="14" rx="1.1" fill="#141414"/><rect x="416" y="54" width="42" height="13" rx="6.5" fill="#f2a900"/><text x="437" y="63.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="800" fill="#141414">footstep</text><text x="437" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8a8780">a labeled clip</text></svg></figure>
-    <div class="ds-files">
-      <div class="ds-f"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/></svg></i><b>Features table</b><span>for every clip: energy, frequency bands, spectral shape, attack and decay, left/right balance</span></div>
-      <div class="ds-f"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M4 16.5a3 3 0 0 1 3-3h11"/><path d="M8 8h6M8 10.8h4"/></svg></i><b>Analysis notebook</b><span>9 charts, ANOVA, a t-test and PCA</span></div>
-    </div>
     <h4 class="sub">23 sound classes, by group</h4>
     <div class="ds-cls"><p><b>Movement</b><span>footstep, jump</span></p><p><b>Other</b><span>silence, gunshot</span></p><p><b>Sidearms</b><span>classic, shorty, frenzy, ghost, sheriff</span></p><p><b>SMGs</b><span>stinger, spectre</span></p><p><b>Shotguns</b><span>bucky, judge</span></p><p><b>Rifles</b><span>bulldog, guardian, phantom, vandal, outlaw</span></p><p><b>Snipers</b><span>marshal, operator</span></p><p><b>Machine guns</b><span>ares, odin</span></p><p><b>Melee</b><span>knife</span></p></div>
   </div>
@@ -1169,8 +1242,12 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 <section class="pg" id="pg-dataset2" data-pn="28" data-chap="Projects">
   <header class="rh">Valorant audio dataset</header>
   <div class="in">
-    <figure>
+    <figure class="ds-nb">
       <button class="sheet zoom" type="button" data-src="media/valorant-band-heatmap.png" data-alt="Frequency band heatmap for 14 Valorant sound classes across 5 bands." aria-label="Open the heatmap larger"><img src="media/valorant-band-heatmap.png" width="1100" height="599" alt="Heatmap of 14 sound classes, from classic and footstep to odin, outlaw and phantom, across 5 frequency bands. The second band holds the most energy for every class shown, from 0.45 for knife to 0.71 for jump." loading="lazy"></button>
+    <div class="ds-files">
+      <div class="ds-f"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/></svg></i><b>Features table</b><span>for every clip: energy, frequency bands, spectral shape, attack and decay, left/right balance</span></div>
+      <div class="ds-f"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M4 16.5a3 3 0 0 1 3-3h11"/><path d="M8 8h6M8 10.8h4"/></svg></i><b>Analysis notebook</b><span>9 charts, ANOVA, a t-test and PCA</span></div>
+    </div>
       <figcaption>From my analysis notebook (tap to enlarge): each sound's share of energy across 5 frequency bands, 14 of the 23 classes shown.</figcaption>
     </figure>
     <h4 class="sub">What the analysis shows</h4>
@@ -1280,23 +1357,23 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-luna" data-pn="35" data-chap="Competitions">
   <header class="rh">Competitions</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#e0531f">Team</p>
     <h3>NASA Lunabotics</h3>
     <p class="org">Control Systems Team Member · Student Space Technology Association · Aug 2025 – present</p>
-    <ul class="pts">
-      <li>Cut setup time from <b>~1 hour to ~2.5 minutes</b> by building a containerized ROS 2 development environment with Docker.</li>
-      <li>Enabling behavior tree testing in simulation by developing a <b>Gazebo environment</b>, starting with a grid search pattern.</li>
-      <li>Placed <b>14th out of 47</b> qualifying teams at the NASA competition.</li>
-    </ul>
+    <div class="lu-top">
+      <div class="lu-rank"><p><b>14th</b><span>of 47 qualifying teams at the NASA competition</span></p><div class="lu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="us"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="lu-race"><b>Setting up the ROS 2 dev environment</b>
+        <p class="lu-bar was"><span>before</span><i style="--w:100%"></i><em>~1 hour</em></p>
+        <p class="lu-bar now"><span>with my Docker setup</span><i style="--w:4.2%"></i><em>~2.5 min</em></p>
+      </div>
+    </div>
+    <p class="lu-next"><span>In progress</span>A Gazebo world for testing behavior trees in simulation, starting with a grid search pattern.</p>
     <h4 class="sub">My LiDAR SLAM setup <small>first pull request · 11 files · Apr 2026</small></h4>
-    <p class="lidar-cap">Unitree 3D LiDAR → <b>cloud_to_scan</b> (2D) → <b>slam_toolbox</b> → a new map every second</p>
-    <ul class="pts">
-      <li>Wrote <b>cloud_to_scan</b> in Python: raw PointCloud2 bytes in, a <b>360° LaserScan</b> out, keeping the nearest point in each <b>1° slice</b>.</li>
-      <li>Created the <b>lunabot_bringup</b> ROS 2 package: one launch file starts all <b>4 parts</b>, cutting bringup time <b>~95%</b>.</li>
-      <li>Added a fixed <b>odom → base_link</b> frame so SLAM works from <b>LiDAR scans alone</b>, without wheel odometry.</li>
-      <li>Tuned slam_toolbox to use <b>every scan, even standing still</b>, plus a second config to <b>localize on a saved map</b>.</li>
-    </ul>
+    <figure class="lu-fig"><svg class="lu-pipe" viewBox="0 0 480 92" aria-hidden="true"><rect x="4" y="4" width="92" height="84" rx="10" fill="#141414"/><circle cx="57.2" cy="56" r="1.5" fill="#fffaee"/><circle cx="31.9" cy="50.07" r="1.5" fill="#f2a900"/><circle cx="50.95" cy="35.56" r="1.5" fill="#f2a900"/><circle cx="58.54" cy="45.53" r="1.5" fill="#fffaee"/><circle cx="18.54" cy="45.56" r="1.5" fill="#f2a900"/><circle cx="58.64" cy="31.73" r="1.5" fill="#f2a900"/><circle cx="41.57" cy="55.7" r="1.5" fill="#fffaee"/><circle cx="30.28" cy="36.95" r="1.5" fill="#f2a900"/><circle cx="67.5" cy="43.32" r="1.5" fill="#f2a900"/><circle cx="17.28" cy="55.21" r="1.5" fill="#fffaee"/><circle cx="54.68" cy="28.99" r="1.5" fill="#f2a900"/><circle cx="56.89" cy="58.08" r="1.5" fill="#f2a900"/><circle cx="37.98" cy="51.3" r="1.5" fill="#fffaee"/><circle cx="71.52" cy="38.38" r="1.5" fill="#f2a900"/><circle cx="27.24" cy="64.53" r="1.5" fill="#f2a900"/><circle cx="45.21" cy="27.75" r="1.5" fill="#fffaee"/><circle cx="72.94" cy="55.74" r="1.5" fill="#f2a900"/><circle cx="33.07" cy="55.41" r="1.5" fill="#f2a900"/><circle cx="67.22" cy="32.53" r="1.5" fill="#fffaee"/><circle cx="47.71" cy="55.95" r="1.5" fill="#f2a900"/><circle cx="32.93" cy="29.69" r="1.5" fill="#f2a900"/><circle cx="83.42" cy="48.93" r="1.5" fill="#fffaee"/><circle cx="33.12" cy="61.18" r="1.5" fill="#f2a900"/><circle cx="54.14" cy="28.44" r="1.5" fill="#f2a900"/><circle cx="55.14" cy="57.65" r="1.5" fill="#fffaee"/><circle cx="22.62" cy="35.45" r="1.5" fill="#f2a900"/><circle cx="56.25" cy="46.06" r="1.5" fill="#f2a900"/><circle cx="40.09" cy="44.74" r="1.5" fill="#fffaee"/><circle cx="35.45" cy="28.63" r="1.5" fill="#f2a900"/><circle cx="63.49" cy="56.63" r="1.5" fill="#f2a900"/><circle cx="19.32" cy="44.04" r="1.5" fill="#fffaee"/><circle cx="54.52" cy="43.82" r="1.5" fill="#f2a900"/><circle cx="53.05" cy="47.86" r="1.5" fill="#f2a900"/><circle cx="17.27" cy="34.35" r="1.5" fill="#fffaee"/><circle cx="68.56" cy="52.86" r="1.5" fill="#f2a900"/><circle cx="26.19" cy="53.07" r="1.5" fill="#f2a900"/><circle cx="47.52" cy="42.3" r="1.5" fill="#fffaee"/><circle cx="68.06" cy="46.85" r="1.5" fill="#f2a900"/><circle cx="36.52" cy="45.69" r="1.5" fill="#f2a900"/><circle cx="66.67" cy="47.68" r="1.5" fill="#fffaee"/><circle cx="42.81" cy="59.42" r="1.5" fill="#f2a900"/><circle cx="36.94" cy="43.29" r="1.5" fill="#f2a900"/><circle cx="79.37" cy="41.47" r="1.5" fill="#fffaee"/><circle cx="34.99" cy="50.53" r="1.5" fill="#f2a900"/><circle cx="56.49" cy="43.44" r="1.5" fill="#f2a900"/><circle cx="52.31" cy="47.5" r="1.5" fill="#fffaee"/><circle cx="26.8" cy="47.73" r="1.5" fill="#f2a900"/><circle cx="81.56" cy="33.24" r="1.5" fill="#f2a900"/><circle cx="39.44" cy="55.79" r="1.5" fill="#fffaee"/><circle cx="40.06" cy="20.64" r="1.5" fill="#f2a900"/><circle cx="59.62" cy="47.56" r="1.5" fill="#f2a900"/><circle cx="21.95" cy="55.18" r="1.5" fill="#fffaee"/><circle cx="53.6" cy="36.51" r="1.5" fill="#f2a900"/><circle cx="49.91" cy="59.41" r="1.5" fill="#f2a900"/><circle cx="22.54" cy="24.87" r="1.5" fill="#fffaee"/><circle cx="65.25" cy="44.98" r="1.5" fill="#f2a900"/><circle cx="26.01" cy="63.69" r="1.5" fill="#f2a900"/><circle cx="49.06" cy="34.97" r="1.5" fill="#fffaee"/><circle cx="63.49" cy="59.57" r="1.5" fill="#f2a900"/><circle cx="10.59" cy="33.94" r="1.5" fill="#f2a900"/><circle cx="65.39" cy="40.63" r="1.5" fill="#fffaee"/><circle cx="39.59" cy="70.43" r="1.5" fill="#f2a900"/><circle cx="40.46" cy="35.2" r="1.5" fill="#f2a900"/><circle cx="75.1" cy="55.59" r="1.5" fill="#fffaee"/><circle cx="37.42" cy="40.15" r="1.5" fill="#f2a900"/><circle cx="57.98" cy="36.48" r="1.5" fill="#f2a900"/><circle cx="59.45" cy="72.73" r="1.5" fill="#fffaee"/><circle cx="30.95" cy="38.42" r="1.5" fill="#f2a900"/><circle cx="79.35" cy="48.48" r="1.5" fill="#f2a900"/><circle cx="39.59" cy="44.91" r="1.5" fill="#fffaee"/><path d="M104 46H158M152 40 159 46 152 52" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="240" cy="46" r="40" fill="#141414"/><path d="M260 46L266 46" stroke="#f2a900" stroke-width="1.3"/><path d="M259.7 49.47L268.56 51.04" stroke="#f2a900" stroke-width="1.3"/><path d="M258.79 52.84L269.31 56.67" stroke="#f2a900" stroke-width="1.3"/><path d="M257.32 56L267.71 62" stroke="#f2a900" stroke-width="1.3"/><path d="M255.32 58.86L263.9 66.05" stroke="#f2a900" stroke-width="1.3"/><path d="M252.86 61.32L258.64 68.22" stroke="#f2a900" stroke-width="1.3"/><path d="M250 63.32L253 68.52" stroke="#f2a900" stroke-width="1.3"/><path d="M246.84 64.79L249.92 73.25" stroke="#f2a900" stroke-width="1.3"/><path d="M243.47 65.7L245.42 76.72" stroke="#f2a900" stroke-width="1.3"/><path d="M240 66L240 78" stroke="#f2a900" stroke-width="1.3"/><path d="M236.53 65.7L234.58 76.72" stroke="#f2a900" stroke-width="1.3"/><path d="M233.16 64.79L230.08 73.25" stroke="#f2a900" stroke-width="1.3"/><path d="M230 63.32L227 68.52" stroke="#f2a900" stroke-width="1.3"/><path d="M227.14 61.32L221.36 68.22" stroke="#f2a900" stroke-width="1.3"/><path d="M224.68 58.86L216.1 66.05" stroke="#f2a900" stroke-width="1.3"/><path d="M222.68 56L212.29 62" stroke="#f2a900" stroke-width="1.3"/><path d="M221.21 52.84L210.69 56.67" stroke="#f2a900" stroke-width="1.3"/><path d="M220.3 49.47L211.44 51.04" stroke="#f2a900" stroke-width="1.3"/><path d="M220 46L214 46" stroke="#f2a900" stroke-width="1.3"/><path d="M220.3 42.53L211.44 40.96" stroke="#f2a900" stroke-width="1.3"/><path d="M221.21 39.16L210.69 35.33" stroke="#f2a900" stroke-width="1.3"/><path d="M222.68 36L212.29 30" stroke="#f2a900" stroke-width="1.3"/><path d="M224.68 33.14L216.1 25.95" stroke="#f2a900" stroke-width="1.3"/><path d="M227.14 30.68L221.36 23.78" stroke="#f2a900" stroke-width="1.3"/><path d="M230 28.68L227 23.48" stroke="#f2a900" stroke-width="1.3"/><path d="M233.16 27.21L230.08 18.75" stroke="#f2a900" stroke-width="1.3"/><path d="M236.53 26.3L234.58 15.28" stroke="#f2a900" stroke-width="1.3"/><path d="M240 26L240 14" stroke="#f2a900" stroke-width="1.3"/><path d="M243.47 26.3L245.42 15.28" stroke="#f2a900" stroke-width="1.3"/><path d="M246.84 27.21L249.92 18.75" stroke="#f2a900" stroke-width="1.3"/><path d="M250 28.68L253 23.48" stroke="#f2a900" stroke-width="1.3"/><path d="M252.86 30.68L258.64 23.78" stroke="#f2a900" stroke-width="1.3"/><path d="M255.32 33.14L263.9 25.95" stroke="#f2a900" stroke-width="1.3"/><path d="M257.32 36L267.71 30" stroke="#f2a900" stroke-width="1.3"/><path d="M258.79 39.16L269.31 35.33" stroke="#f2a900" stroke-width="1.3"/><path d="M259.7 42.53L268.56 40.96" stroke="#f2a900" stroke-width="1.3"/><circle cx="240" cy="46" r="3.5" fill="#fffaee"/><path d="M290 46H344M338 40 345 46 338 52" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="386" y="10" width="82" height="72" rx="8" fill="#fffaee" stroke="#141414" stroke-width="1.5"/><rect x="392" y="16" width="9" height="9" fill="#141414"/><rect x="402" y="16" width="9" height="9" fill="#141414"/><rect x="412" y="16" width="9" height="9" fill="#141414"/><rect x="422" y="16" width="9" height="9" fill="#141414"/><rect x="432" y="16" width="9" height="9" fill="#141414"/><rect x="442" y="16" width="9" height="9" fill="#141414"/><rect x="452" y="16" width="9" height="9" fill="#141414"/><rect x="392" y="26" width="9" height="9" fill="#141414"/><rect x="402" y="26" width="9" height="9" fill="#fffaee"/><rect x="412" y="26" width="9" height="9" fill="#fffaee"/><rect x="422" y="26" width="9" height="9" fill="#fffaee"/><rect x="432" y="26" width="9" height="9" fill="#d8d1c2"/><rect x="442" y="26" width="9" height="9" fill="#fffaee"/><rect x="452" y="26" width="9" height="9" fill="#141414"/><rect x="392" y="36" width="9" height="9" fill="#141414"/><rect x="402" y="36" width="9" height="9" fill="#fffaee"/><rect x="412" y="36" width="9" height="9" fill="#fffaee"/><rect x="422" y="36" width="9" height="9" fill="#d8d1c2"/><rect x="432" y="36" width="9" height="9" fill="#fffaee"/><rect x="442" y="36" width="9" height="9" fill="#fffaee"/><rect x="452" y="36" width="9" height="9" fill="#141414"/><rect x="392" y="46" width="9" height="9" fill="#141414"/><rect x="402" y="46" width="9" height="9" fill="#fffaee"/><rect x="412" y="46" width="9" height="9" fill="#141414"/><rect x="422" y="46" width="9" height="9" fill="#141414"/><rect x="432" y="46" width="9" height="9" fill="#fffaee"/><rect x="442" y="46" width="9" height="9" fill="#fffaee"/><rect x="452" y="46" width="9" height="9" fill="#141414"/><rect x="392" y="56" width="9" height="9" fill="#141414"/><rect x="402" y="56" width="9" height="9" fill="#d8d1c2"/><rect x="412" y="56" width="9" height="9" fill="#fffaee"/><rect x="422" y="56" width="9" height="9" fill="#fffaee"/><rect x="432" y="56" width="9" height="9" fill="#fffaee"/><rect x="442" y="56" width="9" height="9" fill="#fffaee"/><rect x="452" y="56" width="9" height="9" fill="#141414"/><rect x="392" y="66" width="9" height="9" fill="#141414"/><rect x="402" y="66" width="9" height="9" fill="#141414"/><rect x="412" y="66" width="9" height="9" fill="#141414"/><rect x="422" y="66" width="9" height="9" fill="#141414"/><rect x="432" y="66" width="9" height="9" fill="#141414"/><rect x="442" y="66" width="9" height="9" fill="#141414"/><rect x="452" y="66" width="9" height="9" fill="#141414"/><circle cx="428" cy="58" r="4" fill="#f2a900" stroke="#141414" stroke-width="1.2"/></svg>
+      <figcaption><span><b>Unitree 3D LiDAR</b>a cloud of points</span><span><b>cloud_to_scan</b>my Python node: raw PointCloud2 in, a 360° LaserScan out, nearest point per 1° slice</span><span><b>slam_toolbox</b>a new map every second</span></figcaption>
+    </figure>
+    <dl class="lu-spec"><div><dt>lunabot_bringup</dt><dd>one launch file starts all 4 parts, cutting bringup ~95%</dd></div><div><dt>odom → base_link</dt><dd>a fixed frame, so SLAM works from LiDAR scans alone, without wheel odometry</dd></div><div><dt>slam_toolbox</dt><dd>tuned to use every scan, even standing still, plus a second config to localize on a saved map</dd></div></dl>
   </div>
   <footer class="pn">35<span> / 50</span></footer>
 </section>
@@ -1314,19 +1391,24 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-voleats" data-pn="37" data-chap="Competitions">
   <header class="rh">Competitions</header>
-  <div class="in">
+  <div class="slam slam-rose" data-rot="8"><svg class="slam-art" viewBox="0 0 120 140" role="img" aria-label="2nd place in Software Development at VolHacks"><path d="M38 84 22 132l18-8 10 16 14-50z" fill="#f2a900" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"/><path d="M82 84l16 48-18-8-10 16-14-50z" fill="#f2a900" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="58" r="50" fill="#d8d1c2" stroke="#141414" stroke-width="3"/><circle cx="60" cy="58" r="40" fill="#fffaee" stroke="#141414" stroke-width="1.6" stroke-dasharray="3 3"/><text x="60" y="64" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="30" fill="#141414">2nd</text><text x="60" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="7.6" letter-spacing="1.1" fill="#141414">SOFTWARE DEV</text><text x="60" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="7.6" letter-spacing="1.4" fill="#8a5d00">VOLHACKS</text></svg></div>
+  <div class="in story">
     <p class="cat" style="--c:#e0531f">Hackathon</p>
     <h3>VolEats <a class="ext" href="https://github.com/pgovindu08/vol-eats" title="VolEats on GitHub" aria-label="VolEats on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
-    <p class="org">VolHacks · Nov 2026</p>
-    <p class="intro">A mobile-first web app that helps UT students hit their calorie and macro targets with what the dining halls are serving that day.</p>
-    <ul class="pts">
-      <li>Co-led a team to <b>2nd place in Software Development</b> at VolHacks.</li>
-      <li>Built a <b>web scraper for 600+ foods</b> that pulls each day's menus from the Rocky Top and Stokely dining halls, with nutrition, allergens and vegan or vegetarian flags.</li>
-      <li>Connected the menus to the app with <b>Next.js API routes</b>, and set up a <b>GitHub Action</b> that re-scrapes them every 2 hours.</li>
-      <li>Wrote the <b>macro-fitting plate builder</b>: a greedy search that picks dishes and serving sizes to fit what's left of a student's calories and macros for the day.</li>
-    </ul>
+    <p class="org">VolHacks · Nov 2026 · co-led the team to 2nd place in Software Development</p>
+    <p class="ve-lead">A mobile-first web app that helps UT students hit their calorie and macro targets with what the dining halls are serving that day.</p>
+    <h4 class="sub">The part I wrote: the plate builder</h4>
+    <figure class="ve-fig"><svg class="ve-plate" viewBox="0 0 480 150" role="img" aria-label="A plate of three dishes at 1.5, 1 and 0.5 servings; its calories, protein, carbs and fat fill up to, but not past, what the student has left for the day."><circle cx="78" cy="75" r="66" fill="#ffffff" stroke="#141414" stroke-width="2"/><circle cx="78" cy="75" r="53" fill="none" stroke="#d8d1c2" stroke-width="1.5"/><ellipse cx="58" cy="60" rx="23" ry="17" transform="rotate(-18 58 60)" fill="#f2b631" stroke="#141414" stroke-width="1.4"/><ellipse cx="102" cy="66" rx="16" ry="13" fill="#c97a1a" stroke="#141414" stroke-width="1.4"/><ellipse cx="80" cy="102" rx="20" ry="11" transform="rotate(8 80 102)" fill="#e9d9a8" stroke="#141414" stroke-width="1.4"/><rect x="43" y="53" width="30" height="14" rx="7" fill="#141414"/><text x="58" y="63.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#fffaee">×1.5</text><rect x="87" y="59" width="30" height="14" rx="7" fill="#141414"/><text x="102" y="69.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#fffaee">×1</text><rect x="65" y="95" width="30" height="14" rx="7" fill="#141414"/><text x="80" y="105.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#fffaee">×0.5</text><path d="M152 75H178M172 69 179 75 172 81" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="196" y="38" text-anchor="start" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#141414">Calories</text><rect x="262" y="30" width="208" height="11" rx="5.5" fill="#d8d1c2" opacity=".7"/><rect x="262" y="30" width="165.98" height="11" rx="5.5" fill="#f2a900"/><text x="196" y="66" text-anchor="start" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#141414">Protein</text><rect x="262" y="58" width="208" height="11" rx="5.5" fill="#d8d1c2" opacity=".7"/><rect x="262" y="58" width="177.84" height="11" rx="5.5" fill="#f2a900"/><text x="196" y="94" text-anchor="start" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#141414">Carbs</text><rect x="262" y="86" width="208" height="11" rx="5.5" fill="#d8d1c2" opacity=".7"/><rect x="262" y="86" width="158.08" height="11" rx="5.5" fill="#f2a900"/><text x="196" y="122" text-anchor="start" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#141414">Fat</text><rect x="262" y="114" width="208" height="11" rx="5.5" fill="#d8d1c2" opacity=".7"/><rect x="262" y="114" width="169.94" height="11" rx="5.5" fill="#f2a900"/><path d="M449 18V140" stroke="#141414" stroke-width="1.6" stroke-dasharray="3 3"/><text x="476" y="13" text-anchor="end" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#141414">what’s left today</text></svg><figcaption>A greedy search picks dishes and serving sizes so the plate fits what’s left of a student’s calories and macros for the day.</figcaption></figure>
+    <div class="ve-board">
+      <p class="ve-chalk">Today’s menus, scraped</p>
+      <ul>
+        <li><b>600+ foods</b><span>from the Rocky Top and Stokely dining halls</span></li>
+        <li><b>Tagged</b><span>nutrition, allergens, vegan or vegetarian</span></li>
+        <li><b>Every 2 hours</b><span>a GitHub Action re-scrapes them</span></li>
+        <li><b>Next.js API routes</b><span>hand them to the app</span></li>
+      </ul>
+    </div>
     <div class="chips2" aria-label="Tools on this project"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>GitHub Actions</span></div>
-    <div class="stats g3" style="margin-top:20px"><div><b>2nd</b><span>place in Software Development at VolHacks</span></div><div><b>600+</b><span>foods in the scraped menus</span></div><div><b>2</b><span>dining halls: Rocky Top and Stokely</span></div></div>
   </div>
   <footer class="pn">37<span> / 50</span></footer>
 </section>
@@ -1352,25 +1434,16 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-slrc" data-pn="39" data-chap="Competitions">
   <header class="rh">Competitions</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#e0531f">Competition</p>
     <h3>SLRC: line-following crane robot</h3>
     <p class="org">Hackathon · 2023</p>
-    <p class="intro">An <b>Arduino crane robot</b> that placed <b>8th out of 100+ teams</b>: it followed the course on its own, found the box and lifted it.</p>
+    <div class="sl-ticket"><p class="sl-place"><b>8th</b><span>out of 100+ teams</span></p><p class="sl-what">An <b>Arduino crane robot</b> that followed the course on its own, found the box and lifted it.</p></div>
     <h4 class="sub">How it found its way</h4>
-    <ul class="pts">
-      <li>Followed the white line with an <b>infrared (IR) sensor array</b>, calibrated to tell the line from the black mat.</li>
-      <li>Spotted <b>junctions and turns</b> from the IR pattern, and held course over the <b>dashed gaps</b>.</li>
-      <li>Found the box with an <b>ultrasonic sensor</b> and used its distance reading to stop in the right spot.</li>
-      <li><b>Nothing was hardcoded:</b> every turn, stop and lift came from live sensor readings, not preset timings.</li>
-    </ul>
-    <h4 class="sub">Electronics and wiring</h4>
-    <ul class="pts">
-      <li>Wired the <b>motor driver</b> and steered with PWM speed control.</li>
-      <li>Ran <b>power</b> from the battery to every part on one common ground.</li>
-      <li><b>Soldered</b> the connections so nothing shook loose mid-run, and checked them with a multimeter.</li>
-      <li>Designed the body and the crane in <b>Fusion 360</b>.</li>
-    </ul>
+    <ol class="sl-scenes"><li><svg class="sl-scene" viewBox="0 0 100 78" aria-hidden="true"><rect width="100" height="78" rx="9" fill="#141414"/><rect x="45" y="0" width="10" height="78" fill="#fffaee"/><rect x="22" y="7" width="56" height="10" rx="4" fill="#f2a900" stroke="#141414" stroke-width="1.2"/><circle cx="30" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><circle cx="40" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="50" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="60" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="70" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/></svg><b>Follow the line</b><span>an IR sensor array, calibrated to tell the white line from the black mat</span></li><li><svg class="sl-scene" viewBox="0 0 100 78" aria-hidden="true"><rect width="100" height="78" rx="9" fill="#141414"/><rect x="45" y="20" width="10" height="58" fill="#fffaee"/><rect x="8" y="8" width="84" height="10" fill="#fffaee"/><rect x="22" y="7" width="56" height="10" rx="4" fill="#f2a900" stroke="#141414" stroke-width="1.2"/><circle cx="30" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="40" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="50" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="60" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="70" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/></svg><b>Spot the turns</b><span>junctions and turns, read from the IR pattern</span></li><li><svg class="sl-scene" viewBox="0 0 100 78" aria-hidden="true"><rect width="100" height="78" rx="9" fill="#141414"/><path d="M50 20V78" stroke="#f2a900" stroke-width="2" stroke-dasharray="3 3"/><rect x="45" y="30" width="10" height="12" fill="#fffaee"/><rect x="45" y="52" width="10" height="12" fill="#fffaee"/><rect x="45" y="74" width="10" height="12" fill="#fffaee"/><rect x="22" y="7" width="56" height="10" rx="4" fill="#f2a900" stroke="#141414" stroke-width="1.2"/><circle cx="30" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><circle cx="40" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><circle cx="50" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><circle cx="60" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><circle cx="70" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/></svg><b>Cross the gaps</b><span>it holds course over the dashed gaps</span></li><li><svg class="sl-scene" viewBox="0 0 100 78" aria-hidden="true"><rect width="100" height="78" rx="9" fill="#141414"/><rect x="45" y="30" width="10" height="48" fill="#fffaee"/><rect x="34" y="40" width="32" height="26" rx="3" fill="#d8d1c2" stroke="#fffaee" stroke-width="1.5"/><path d="M34 47h32" stroke="#8a8478" stroke-width="1.2"/><rect x="22" y="7" width="56" height="10" rx="4" fill="#f2a900" stroke="#141414" stroke-width="1.2"/><circle cx="30" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><circle cx="40" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="50" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="60" cy="12" r="3" fill="#fffaee" stroke="#141414" stroke-width="1"/><circle cx="70" cy="12" r="3" fill="#5a554a" stroke="#141414" stroke-width="1"/><path d="M38 22a16 6 0 0 0 24 0M34 28a22 8 0 0 0 32 0" fill="none" stroke="#f2a900" stroke-width="1.6" stroke-linecap="round"/></svg><b>Find the box</b><span>an ultrasonic sensor’s distance reading stops it in the right spot</span></li></ol>
+    <p class="sl-rule"><b>Nothing was hardcoded:</b> every turn, stop and lift came from live sensor readings, not preset timings.</p>
+    <h4 class="sub">Electronics and build</h4>
+    <ul class="sl-elec"><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></i><p>Wired the <b>motor driver</b> and steered with PWM speed control.</p></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5.5 13.5H12l-1 8 7.5-11H12z"/></svg></i><p>Ran <b>power</b> from the battery to every part on one common ground.</p></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l7-7M10 10l4 4M13.5 4.5l6 6-3 3-6-6z"/><path d="M4.5 16.5l3 3"/></svg></i><p><b>Soldered</b> the connections so nothing shook loose mid-run, and checked them with a multimeter.</p></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/></svg></i><p>Designed the body and the crane in <b>Fusion 360</b>.</p></li></ul>
   </div>
   <footer class="pn">39<span> / 50</span></footer>
 </section>
@@ -1388,17 +1461,30 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-cirkit" data-pn="41" data-chap="Competitions">
   <header class="rh">Competitions</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#e0531f">Competition</p>
     <h3>Cirkit <a class="ext" href="https://github.com/Retroqd/Cirkit" title="Cirkit on GitHub" aria-label="Cirkit on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
-    <p class="org">Entry to Apple's Swift Student Challenge 2026 · iPad app</p>
-    <p class="intro">An iPad app for learning electronics in augmented reality: you place circuit parts on a real surface, wire them together and program a microcontroller with drag-and-drop blocks.</p>
-    <ul class="pts">
-      <li>Built an <b>AR circuit builder</b> with <b>ARKit and RealityKit</b>: batteries, bulbs, switches, wires, sensors and a microcontroller connect on their own when their ports come within <b>2 cm</b>.</li>
-      <li>Checked each circuit in real time with a <b>breadth-first search</b> from the battery to the microcontroller, so parts glow only when the path is complete.</li>
-      <li>Designed a <b>drag-and-drop block language</b> with port control, waits, loops, IF/ELSE and light and distance sensor blocks that run live on the circuit.</li>
-      <li>Wrote a <b>17-step tutorial</b>, two preset projects and a freeplay mode.</li>
-    </ul>
+    <p class="org">Entry to Apple’s Swift Student Challenge 2026 · iPad app</p>
+    <p class="ck-lead">An iPad app for learning electronics in augmented reality: you place circuit parts on a real surface, wire them together and program a microcontroller with drag-and-drop blocks.</p>
+    <div class="ck-two">
+      <figure><p class="ck-k">1 · Build it in AR</p><svg class="ck-circ" viewBox="0 0 240 172" role="img" aria-label="Drawing of an iPad showing a virtual table with a battery, a switch, a bulb and a microcontroller wired in a loop. The path is complete, so the wires and the bulb glow. Ports snap together within 2 centimeters."><rect x="1" y="1" width="238" height="170" rx="16" fill="#141414"/><circle cx="5.6" cy="86" r="1.5" fill="#3d3a34"/><rect x="10" y="10" width="220" height="152" rx="8" fill="#3a3732"/><rect x="22" y="30" width="196" height="122" rx="3" fill="#4b4740"/><path d="M22 38V30H30M210 30H218V38M218 144V152H210M30 152H22V144" fill="none" stroke="#f2a900" stroke-width="2.2"/><rect x="62" y="14" width="116" height="12" rx="6" fill="#141414"/><text x="120" y="22.8" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="800" fill="#f2a900">✓ Path complete</text><path d="M48 72V48H104M136 48H190V72M190 96V128H142M102 128H48V110" fill="none" stroke="#f2a900" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".25"/><path d="M48 72V48H104M136 48H190V72M190 96V128H142M102 128H48V110" fill="none" stroke="#f2a900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="72" width="28" height="38" rx="4" fill="#fffaee" stroke="#f2a900" stroke-width="2"/><text x="48" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#141414">+</text><text x="48" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#141414">−</text><circle cx="106" cy="48" r="3.6" fill="#fffaee"/><circle cx="134" cy="48" r="3.6" fill="#fffaee"/><path d="M106 48 134 44.5" stroke="#fffaee" stroke-width="3" stroke-linecap="round"/><circle cx="190" cy="84" r="21" fill="#f2a900" opacity=".22"/><circle cx="190" cy="84" r="12" fill="#fff3c4" stroke="#f2a900" stroke-width="2"/><path d="M184.5 86q2.75-6 5.5 0t5.5 0" fill="none" stroke="#141414" stroke-width="1.5"/><rect x="102" y="114" width="40" height="28" rx="4" fill="#26241f" stroke="#f2a900" stroke-width="2"/><path d="M110 114v-4.5M110 142v4.5" stroke="#fffaee" stroke-width="1.6"/><path d="M118 114v-4.5M118 142v4.5" stroke="#fffaee" stroke-width="1.6"/><path d="M126 114v-4.5M126 142v4.5" stroke="#fffaee" stroke-width="1.6"/><path d="M134 114v-4.5M134 142v4.5" stroke="#fffaee" stroke-width="1.6"/><text x="122" y="131" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" fill="#fffaee">MCU</text><circle cx="190" cy="66" r="9" fill="none" stroke="#fffaee" stroke-width="1.2" stroke-dasharray="2.4 2.4"/><text x="176" y="69.5" text-anchor="end" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#fffaee">ports snap within 2 cm</text></svg><figcaption>An <b>AR circuit builder</b> in <b>ARKit and RealityKit</b>. Parts snap together when their ports come within <b>2 cm</b>, and a <b>breadth-first search</b> from the battery to the microcontroller makes them glow only when the path is complete.</figcaption></figure>
+      <figure><p class="ck-k">2 · Program it</p>
+      <div class="ck-blocks" aria-hidden="true">
+        <div class="ck-b ck-loop"><span>repeat forever</span>
+          <div class="ck-in">
+            <div class="ck-b ck-if"><span>if <i>light sensor</i> reads dark</span>
+              <div class="ck-in"><div class="ck-b ck-port"><span>turn port 1 on</span></div></div>
+              <span class="ck-else">else</span>
+              <div class="ck-in"><div class="ck-b ck-port"><span>turn port 1 off</span></div></div>
+            </div>
+            <div class="ck-b ck-wait"><span>wait 0.5 s</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>A light-sensor program, sketched in the <b>drag-and-drop block language</b> I designed: port control, waits, loops, IF/ELSE, and light and distance sensor blocks that run live on the circuit.</figcaption></figure>
+    </div>
+    <p class="ck-k">3 · Learn it</p>
+    <ul class="ck-learn"><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></i>17-step tutorial</li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></i>2 preset projects</li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></i>Freeplay mode</li></ul>
     <div class="chips2" aria-label="Tools on this project"><span>Swift</span><span>SwiftUI</span><span>ARKit</span><span>RealityKit</span></div>
   </div>
   <footer class="pn">41<span> / 50</span></footer>
@@ -1926,6 +2012,7 @@ html.tl-open,html.tl-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pp-paper[data-shake],#pg-end .pp-sent,.pp-dots i,.pp-sent[data-result="sent"] .pp-tick{animation:none}.tback,.tlayer.on .tback{transition:none}}
 </style>
 <style id="laptop-ui">
+html.ready.spread #pg-dataset .story .sub,html.ready.spread #pg-dataset.pg .sub{margin:26px 0 12px}
 html.ready.spread .story .sub{margin:16px 0 8px}
 html.ready.spread .demopg .dmore{left:40%}
 html.ready.spread #pg-ut .orb{--orb-r:132px;margin:24px 0 auto}
@@ -2268,16 +2355,50 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .us-bar span{font-size:12.5px}
 .single .us-phone{font-size:15px}
 .single .ds-lead{font-size:15.5px}
-.single .ds-files{grid-template-columns:minmax(0,1fr)}
+.single .ds-nb{grid-template-columns:minmax(0,1fr)}
+.single .ds-nb .ds-files{order:3}
 .single .ds-f b{font-size:15.5px}
 .single .ds-f span{font-size:14px}
 .single .ds-cls{grid-template-columns:repeat(2,minmax(0,1fr))}
 .single .ds-cls span{font-size:14.5px}
 .single .ds-find b{font-size:15.5px}
 .single .ds-find span{font-size:14px}
+.single .lu-top{grid-template-columns:minmax(0,1fr)}
+.single .lu-rank span{font-size:13.5px}
+.single .lu-race>b{font-size:15px}
+.single .lu-bar span{font-size:12.5px}
+.single .lu-next{font-size:14.5px}
+.single .lu-fig figcaption{grid-template-columns:minmax(0,1fr);gap:6px;font-size:13.5px}
+.single .lu-fig figcaption span:nth-child(n){grid-column:1;text-align:left;padding:0}
+.single .lu-spec div{grid-template-columns:minmax(0,1fr);gap:2px}
+.single .lu-spec dd{font-size:14px}
+.single .ve-lead{font-size:15.5px;padding-right:60px}
+.single .ve-fig figcaption{font-size:14.5px}
+.single .ve-board ul{grid-template-columns:minmax(0,1fr)}
+.single .ve-board b{font-size:15px}
+.single .ve-board span{font-size:13.5px}
+.single #pg-voleats .slam{top:16px;right:16px;width:58px}
+.single .sl-ticket{gap:12px;padding:10px 12px}
+.single .sl-what{font-size:14.5px}
+.single .sl-scenes{grid-template-columns:minmax(0,1fr);gap:12px}
+.single .sl-scenes li{grid-template-columns:112px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center}
+.single .sl-scene{grid-row:1/span 2;margin:0}
+.single .sl-scenes b{font-size:15px;align-self:end}
+.single .sl-scenes span{font-size:13.5px;align-self:start}
+.single .sl-rule{font-size:14.5px}
+.single .sl-elec{grid-template-columns:minmax(0,1fr)}
+.single .sl-elec p{font-size:14.5px}
+.single .ck-lead{font-size:15.5px}
+.single .ck-two{grid-template-columns:minmax(0,1fr)}
+.single .ck-two figcaption{font-size:14.5px}
+.single .ck-blocks{aspect-ratio:auto}
+.single .ck-b{font-size:13.5px}
+.single .ck-else{font-size:12.5px}
+.single .ck-k{font-size:12.5px}
+.single .ck-learn{grid-template-columns:minmax(0,1fr)}
+.single .ck-learn li{font-size:15px}
 .single #pg-fg .slam{top:18px;right:16px;width:56px}
 .single #pg-ros2 .slam{top:16px;right:16px;width:58px}
-.single .lb-track{stroke-width:4}
 .single .sn-big{margin:10px 4px 26px 2px}
 .single .sn-big .sn-face{padding:12px 22px 20px 20px}
 .single .sn-t{font-size:33px}
@@ -2969,49 +3090,6 @@ safe('sticky',()=>{const notes=$$('.snote');if(!notes.length)return;
       if(moved)v=Math.max(-600,Math.min(600,v));else v=RM.matches?0:260;go()};
     flap.addEventListener('pointerup',end);flap.addEventListener('pointercancel',end);
     n.addEventListener('click',()=>{if(skip){skip=false;return}if(RM.matches)return;v=260;go()})}});
-
-/* SLRC: a small line-following track at the foot of the spread, running from page 39 across onto page 40, with a short
-   dashed stretch like the competition mat had. A little robot follows it round, weaving over the line as line followers
-   do. On a phone, where the two pages are apart, the loop sits at the foot of page 39. A new loop is drawn on each visit. */
-safe('linebot',()=>{const pA=$('#pg-slrc'),pB=$('#pg-slrc2');if(!pA)return;
-  const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e},f1=v=>v.toFixed(1);
-  const ROBOT='<rect class="lb-wh" x="-8" y="-13.5" width="11" height="4.6" rx="1.6"/><rect class="lb-wh" x="-8" y="8.9" width="11" height="4.6" rx="1.6"/>'+
-    '<path class="lb-crane" d="M-6 0H-19M-19 -3.4V3.4"/><rect class="lb-body" x="-12.5" y="-9.5" width="23.5" height="19" rx="4.5"/>'+
-    '<rect class="lb-board" x="-8.5" y="-5" width="10" height="10" rx="1.5"/><rect class="lb-ir" x="10.6" y="-8.5" width="4" height="17" rx="1.4"/>'+
-    [-6,-3,0,3,6].map(y=>'<circle class="lb-led" cx="12.6" cy="'+y+'" r=".95"/>').join('');
-  /* each page gets its own drawing of the same loop; page 40's is shifted left by a page width so the two line up */
-  const mk=pg=>{const svg=el('svg',{class:'lb-svg','aria-hidden':'true'});pg.append(svg);const g=el('g',{},svg);return {pg,svg,g,trk:el('path',{class:'lb-track'},g),bot:el('g',{class:'lb-bot'},g)}};
-  const parts=[mk(pA)].concat(pB?[mk(pB)]:[]);parts.forEach(p=>p.bot.innerHTML=ROBOT);
-  let len=0,raf=0,vis=new Set(),dist=0,last=0,key='',sc=1,ruler=parts[0].trk;
-  /* where the writing on a page ends, in the page's own pixels */
-  const foot=pg=>{const R=pg.getBoundingClientRect(),W=pg.offsetWidth,H=pg.offsetHeight,k=R.width/W;if(!W||!H||!k||Math.abs(R.height/H-k)>k*.02)return null;
-    let b=0;for(const e of $$('.in>*',pg)){const r=e.getBoundingClientRect();if(r.height)b=Math.max(b,(r.bottom-R.top)/k)}return {b,W,H}};
-  const plan=()=>{const spread=document.documentElement.classList.contains('spread')&&parts.length>1,a=foot(pA),b=parts.length>1?foot(pB):null;if(!a||(spread&&!b))return false;
-    const kk=(spread?'s':'p')+a.W+'x'+a.H+':'+Math.round(a.b)+(b?':'+b.W+'x'+b.H+':'+Math.round(b.b):'');if(kk===key)return true;
-    const room=f=>f?(f.H-14)-(f.b+16):-1,host=spread?0:(room(b)>room(a)?1:0),f=host?b:a;
-    const top=spread?Math.max(a.b,b.b)+16:f.b+16,bot=Math.min(f.H-14,top+74);
-    if(bot-top<34){parts.forEach(p=>{p.trk.removeAttribute('d');p.bot.style.display='none'});len=0;key=kk;return true}
-    const w=spread?Math.min(440,a.W*.74):Math.min(230,f.W*.66),x0=spread?a.W-w/2:(f.W-w)/2,x1=x0+w,cx=(x0+x1)/2,cy=(top+bot)/2,rx=w/2-10,ry=(bot-top)/2-8;
-    /* a lumpy, bean-like loop: points round an oval, each pulled in a little at random, one pulled in more */
-    const n=9,pinch=Math.floor(Math.random()*n),pts=[];
-    for(let i=0;i<n;i++){const t=(i+(Math.random()-.5)*.3)/n*Math.PI*2,q=i===pinch?.62:.82+Math.random()*.18;pts.push([cx+Math.cos(t)*rx*q,cy+Math.sin(t)*ry*(i===pinch?.45:q)])}
-    let d='M'+f1(pts[0][0])+' '+f1(pts[0][1]);
-    for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
-      d+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+' '+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+' '+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+' '+f1(p2[1])}
-    parts.forEach((p,i)=>{p.trk.setAttribute('d',d+'Z');p.bot.style.display='';p.g.setAttribute('transform',spread&&i?'translate('+(-a.W)+' 0)':'');p.svg.style.display=spread||i===host?'':'none'});
-    ruler=parts[host].trk;len=ruler.getTotalLength();
-    /* a short dashed stretch, as on the real mat; the robot holds its course over the gaps */
-    const s0=len*(.2+Math.random()*.5);parts.forEach(p=>p.trk.setAttribute('stroke-dasharray',f1(s0)+' 6 9 6 9 6 9 6 '+f1(len)));
-    sc=spread?.85:.72;key=kk;return true};
-  const place=()=>{if(!len)return;const a=ruler.getPointAtLength(dist%len),b=ruler.getPointAtLength((dist+5)%len);
-    let h=Math.atan2(b.y-a.y,b.x-a.x);const w=Math.sin(dist*.09)*1.2*sc;h+=Math.cos(dist*.09)*.1;
-    const tf='translate('+f1(a.x-Math.sin(h)*w)+' '+f1(a.y+Math.cos(h)*w)+') rotate('+(h*180/Math.PI).toFixed(1)+') scale('+sc+')';parts.forEach(p=>p.bot.setAttribute('transform',tf))};
-  const frame=now=>{raf=0;if(!plan()){if(vis.size)raf=requestAnimationFrame(frame);return}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;dist+=dt*40;place();
-    if(vis.size&&!RM.matches)raf=requestAnimationFrame(frame)};
-  parts.forEach(p=>p.pg.addEventListener('pagevis',e=>{if(e.detail){if(!vis.size)key='';vis.add(p.pg);last=0;if(!raf)raf=requestAnimationFrame(frame)}
-    else{vis.delete(p.pg);if(!vis.size){cancelAnimationFrame(raf);raf=0}}}));
-  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{key='';if(vis.size){if(!raf)raf=requestAnimationFrame(frame)}else if(plan())place()});parts.forEach(p=>ro.observe(p.pg))}
-  requestAnimationFrame(()=>{if(plan()){dist=len*.3;place()}})});
 
 /* VolEats: each time the spread opens, a few tomatoes are thrown at the pages and splat in empty spots, where they stay.
    The spots are worked out from where the text, pictures and cards actually sit, so nothing important is covered.
