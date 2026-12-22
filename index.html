@@ -391,12 +391,13 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.8 8 3l6.5 3.8M3 7v6.5M13 7v6.5M6 13.5v-3.8h4v3.8M1.5 13.8h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tickle College of Engineering</span></li>
       <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 6.6h12M5.5 1.8v2.6M10.5 1.8v2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fall 2025 – May 2029</span></li>
     </ul>
-    <h4 class="sub">Coursework so far</h4>
+    <h4 class="sub">Coursework</h4>
     <div class="skx">
       <div class="skg w" style="--c:#2f6fdb"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 5 2.5 9 6 13M12 5l3.5 4L12 13M10.3 3.5l-2.6 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h5>Computer science</h5></div><ul><li>Intro to Programming</li><li>Intro to Computer Science</li><li>Data Structures</li><li>Data Structures Lab</li></ul></div>
       <div class="skg" style="--c:#7a5af8"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M13.5 3.5h-8l4.6 5.5-4.6 5.5h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h5>Math</h5></div><ul><li>Calculus I</li><li>Calculus II</li><li>Calculus III</li><li>Linear Algebra I</li></ul></div>
       <div class="skg" style="--c:#e0531f"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="9" cy="9" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9" cy="9" rx="7" ry="2.6" transform="rotate(60 9 9)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9" cy="9" rx="7" ry="2.6" transform="rotate(120 9 9)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/></svg></i><h5>Physics</h5></div><ul><li>Physics for Engineers I</li><li>Physics for Engineers II</li><li>Electricity and Magnetism</li></ul></div>
       <div class="skg w" style="--c:#8a8780"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5H7A2 2 0 0 1 9 5.5v9.5a1.6 1.6 0 0 0-1.6-1.6H2.5zM15.5 3.5H11a2 2 0 0 0-2 2v9.5a1.6 1.6 0 0 1 1.6-1.6h4.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h5>Other</h5></div><ul><li>English Composition I</li><li>English Composition II</li><li>Intro to Theatre</li><li>Social Problems and Social Justice</li></ul></div>
+      <div class="skg" data-future="1"><div class="skh"><i><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.2V9l2.6 1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h5>Up next</h5></div><ul><li>Algorithms</li><li>Algorithms Lab</li><li>Computer Organization</li><li>Discrete Structures</li><li>Probability and Random Variables</li></ul></div>
     </div>
   </div>
   <footer class="pn">3<span> / 50</span></footer>
@@ -427,8 +428,6 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
       <li class="nx grad"><span class="tt">Spring 2029</span><b aria-hidden="true">–</b><span>graduating</span></li>
     </ol>
     <p class="lim load">A full load: 18 credit hours in each of the last two terms and 19 this term.</p>
-    <h4 class="sub">This semester · Spring 2027</h4>
-    <div class="chips2 nx"><span>Algorithms</span><span>Algorithms Lab</span><span>Computer Organization</span><span>Discrete Structures</span><span>Probability and Random Variables</span></div>
   </div>
   <footer class="pn">4<span> / 50</span></footer>
 </section>
@@ -1478,6 +1477,8 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .orb-b{position:absolute;left:0;top:0;will-change:transform}
 .orb-b span{display:block;padding:8px 13px;border-radius:12px;background:color-mix(in srgb,#f2a900 13%,#fffaee);border:1px solid color-mix(in srgb,#f2a900 62%,transparent);box-shadow:0 2px 0 color-mix(in srgb,#f2a900 32%,transparent),0 7px 14px -9px rgba(60,40,0,.55);font:600 13.5px/1 Inter,system-ui,sans-serif;color:#141414;white-space:nowrap}
 .orb-b i{font-style:normal}
+.orb.future .orb-b span{background:#fffaee;border-style:dashed;border-color:color-mix(in srgb,#f2a900 80%,#141414);box-shadow:none}
+#pg-ut .orb-pick{max-width:560px}
 #pg-ut .orb-b i{display:block}
 #pg-ut .orb-b span{text-align:center;line-height:1.18;font-size:12.5px;padding:7px 10px}
 .orb-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px;max-width:480px}
@@ -1597,7 +1598,7 @@ html.tl-open,html.tl-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pp-paper[data-shake],#pg-end .pp-sent,.pp-dots i,.pp-sent[data-result="sent"] .pp-tick{animation:none}.tback,.tlayer.on .tback{transition:none}}
 </style>
 <style id="laptop-ui">
-html.ready.spread #pg-ut .orb{--orb-r:116px;margin:0 0 auto}
+html.ready.spread #pg-ut .orb{--orb-r:116px;margin:30px 0 auto}
 html.ready.spread #pg-ut .orb-core{width:96px;height:96px;margin:-48px 0 0 -48px;gap:5px}
 html.ready.spread #pg-ut .orb-ico svg{width:24px;height:24px}
 html.ready.spread #pg-ut .orb-name{font-size:11.5px;max-width:78px}
@@ -1833,6 +1834,7 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .ent small{font-size:13.5px}.single .ent b{font-size:18px}.single .ent .d{font-size:15px;line-height:1.5}
 .single .rk small,.single .rk span{font-size:14.5px}
 .single .ladder li{font-size:13.5px;padding:6px 11px}
+.single #pg-ut .orb{margin-top:16px}
 .single #pg-ut .orb-core{width:74px;height:74px;margin:-37px 0 0 -37px;gap:3px}
 .single #pg-ut .orb-ico svg{width:18px;height:18px}
 .single #pg-ut .orb-name{font-size:9.5px;max-width:60px}
@@ -2344,7 +2346,7 @@ safe('demotheme',()=>{for(const f of $$('iframe')){const set=()=>{try{const d=f.
    picking an area keeps it until the page is turned. The ring turns by moving the badges, so they stay upright.
    With reduced motion nothing turns or pops; the areas change only when picked. The full list stays in the page for screen readers. */
 safe('orbit',()=>{const one=(pg,list)=>{
-  const groups=$$('.skg',list).map(g=>({name:$('h3,h5',g).textContent.trim(),icon:$('.skh i',g).innerHTML,items:$$('li',g).map(li=>li.textContent.trim())}));if(!groups.length)return;
+  const groups=$$('.skg',list).map(g=>({future:!!g.dataset.future,name:$('h3,h5',g).textContent.trim(),icon:$('.skh i',g).innerHTML,items:$$('li',g).map(li=>li.textContent.trim())}));if(!groups.length)return;
   /* the badges are arranged so that the widest never sit side by side: of every order around the ring, take the one
      whose widest pair of neighbours is narrowest */
   const arrange=els=>{const n=els.length,w=els.map(e=>e.firstChild.offsetWidth);if(n<4)return els;let best=null,bv=1e9;const a=[...Array(n).keys()];
@@ -2385,7 +2387,7 @@ safe('orbit',()=>{const one=(pg,list)=>{
   const pop=(el,inn,delay)=>RM.matches||!el.animate?null:el.animate(inn?[{transform:'scale(0)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}]:[{transform:'scale(1)',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:inn?520:200,delay,easing:inn?'cubic-bezier(.3,1.45,.5,1)':'ease-in',fill:'both'});
   const schedule=()=>{clearTimeout(timer);if(!visible||manual||RM.matches)return;timer=setTimeout(()=>{if(hover){schedule();return}show((cur+1)%groups.length)},6500)};
   let builtSingle=null;
-  const show=i=>{if(i===cur)return;cur=i;builtSingle=document.documentElement.classList.contains('single');const g=groups[i];btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  const show=i=>{if(i===cur)return;cur=i;builtSingle=document.documentElement.classList.contains('single');const g=groups[i];orb.classList.toggle('future',g.future);btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
     for(const li of items){const a=pop(li.firstChild,false,0);if(a)a.finished.then(()=>li.remove(),()=>li.remove());else li.remove()}
     ico.innerHTML=g.icon;nm.textContent=g.name;if(!RM.matches&&core.animate)core.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.3,1.5,.5,1)'});
     items=arrange(g.items.map(t=>{const li=document.createElement('li');li.className='orb-b';const sp=document.createElement('span');label(sp,t);li.append(sp);ul.append(li);return li}));
