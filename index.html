@@ -457,18 +457,9 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="cat">Research</p>
     <h3 class="simt">Velocity dipole simulation <span class="devb">In development</span></h3>
     <p class="wip"><b>Work in progress:</b> this simulation is still being developed. I'm checking each equation against the original paper, and the direction of the velocity push is my own reconstruction, so the results below may change.</p>
-    <figure class="simvids">
-      <figcaption>How the velocity dipole works: three forces (goal pull, standard push and velocity push) add up to decide where the robot walks. Each video shows the arrows on the robot, each push on its own, and how strong each force is over time. Simulation, shown at 2× speed.</figcaption>
-      <div class="v3">
-          <figure><video controls muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="11-second simulation at 2× speed: the obstacle moves at half the robot's speed. The velocity push stays weak and the standard push does most of the work."><source src="media/dipole_forces_slow.mp4#t=0.001" type="video/mp4"></video><figcaption><b>Slower obstacle:</b> the velocity push stays weak, so the standard push does most of the work.</figcaption></figure>
-          <figure><video controls muted loop playsinline preload="metadata" poster="media/dipole_forces_still.png" width="1920" height="1080" aria-label="11-second simulation at 2× speed: the obstacle moves at the robot's speed, and the velocity push steers the robot behind it."><source src="media/dipole_forces_equal.mp4" type="video/mp4"></video><figcaption><b>Same speed:</b> the velocity push steers the robot behind the obstacle.</figcaption></figure>
-          <figure><video controls muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="11-second simulation at 2× speed: the obstacle moves at twice the robot's speed. The velocity push is strongest and starts steering early."><source src="media/dipole_forces_fast.mp4#t=0.001" type="video/mp4"></video><figcaption><b>Faster obstacle:</b> the velocity push is strongest and starts steering early.</figcaption></figure>
-      </div>
-    </figure>
-    <div class="tryrow">
-      <p class="tryit"><b>Try it:</b> drag the obstacle and goal, change the speeds, and use “Show a force everywhere on the map” to see each push on its own.</p>
-      <a class="btn dfull" href="demos/velocity-dipole/index.html" target="_blank" rel="noopener" aria-label="Open the demo full screen, in a new tab">Open full screen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a>
-    </div>
+    <p class="simcap">How the velocity dipole works: three forces (goal pull, standard push and velocity push) add up to decide where the robot walks. Each video shows the arrows on the robot, each push on its own, and how strong each force is over time. Simulation, shown at 2× speed.</p>
+    <div class="folio" data-folder="simulation"></div>
+    <p class="tryit"><b>Try it:</b> drag the obstacle and goal, change the speeds, and use “Show a force everywhere on the map” to see each push on its own.</p>
   </div>
   <footer class="pn">11<span> / 50</span></footer>
 </section>
@@ -476,7 +467,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
 <section class="pg" id="pg-themis4" data-pn="12" data-chap="Work experience">
   <header class="rh">Velocity dipole simulation</header>
   <div class="in demopg">
-    <div class="dframe"><iframe class="demo" src="demos/velocity-dipole/index.html" title="Interactive velocity dipole demo: drag the robot, obstacle and goal, then press Play" loading="lazy"></iframe><i class="dbeam" aria-hidden="true"></i></div>
+    <div class="dframe"><a class="dover" href="demos/velocity-dipole/index.html" target="_blank" rel="noopener" aria-label="Open the demo full screen, in a new tab">Open full screen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><iframe class="demo" src="demos/velocity-dipole/index.html" title="Interactive velocity dipole demo: drag the robot, obstacle and goal, then press Play" loading="lazy"></iframe><i class="dbeam" aria-hidden="true"></i></div>
     <div class="early">
       <div class="eh">
         <h4 class="sub">Early check <small>click a chart to open it</small></h4>
@@ -1367,15 +1358,12 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .devb{display:inline-block;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid #e0ad2e;background:#fff3cf;color:#7a4f00;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;vertical-align:5px;white-space:nowrap}
 .wip{margin:12px 0 14px;padding:10px 13px;border:1px solid #efd58a;border-left:4px solid var(--arm);border-radius:4px 10px 10px 4px;background:#fff7dd;color:var(--ink);font-size:13.5px;line-height:1.45}
 @media (prefers-color-scheme:dark){.devb{border-color:#8a6a1d;background:#3a3020;color:#ffd977}.wip{border-color:#5a4a24;border-left-color:var(--arm);background:#2f2a1d}}
-.simvids{margin:0}
-.simvids>figcaption{margin:0 0 10px;font-size:13px}
-.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.v3 figure{margin:0;min-width:0}
-.v3 video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);background:#fff}
-.v3 figcaption{margin-top:6px;font-size:12.5px;line-height:1.4}
-.tryrow{display:flex;align-items:center;gap:14px;margin-top:14px}
-.tryit{margin:0;flex:1;font-size:14px;line-height:1.45}
-.tryrow .dfull{flex:none}
+.simcap{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
+.dover{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+.dover svg{width:13px;height:13px}
+@media (hover:hover){.dover:hover{background:var(--arm);border-color:var(--arm);color:#141414}}
+.dover:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.tryit{margin:10px 0 0;font-size:14px;line-height:1.45}
 .early{margin-top:8px}
 .early .eh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
 .early h4.sub{margin:0}
@@ -1389,6 +1377,7 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 .npimg img{flex:none;width:104px;height:auto;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);background:#fff}
 </style>
 <style id="laptop-ui">
+html.ready.spread .tryit::after{content:" →";font-weight:700}
 html.ready.spread .closebk{all:unset;box-sizing:border-box;position:absolute;left:calc(100% + 6px + var(--tr,0px));top:4px;display:flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px;border-radius:0 9px 9px 0;background:var(--bg2);border:1px solid var(--line);border-left:0;font:600 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;box-shadow:2px 3px 8px -5px rgba(0,0,0,.3);transition:opacity .3s,color .2s}
 html.ready.spread .closebk svg{width:11px;height:11px}
 @media (hover:hover){html.ready.spread .closebk:hover{color:var(--ink)}}
@@ -1459,11 +1448,11 @@ html.ready.spread .edge::after{display:none}
 </style>
 
 <style id="phone-ui">
+.single .dframe{text-align:right}
+.single .dover{position:static;margin:0 0 10px;box-shadow:none}
 .single .devb{vertical-align:6px}
 .single .wip,.single .tryit,.single .early p.body,.single .pstat{font-size:15px;line-height:1.5}
-.single .simvids>figcaption,.single .v3 figcaption{font-size:15px;line-height:1.5}
-.single .v3{grid-template-columns:minmax(0,1fr);gap:18px}
-.single .tryrow{flex-direction:column;align-items:flex-start;gap:12px}
+.single .simcap{font-size:15px;line-height:1.5}
 .single .early .eh{flex-wrap:wrap;row-gap:10px}
 .single .egal{width:100%}
 .single .egal .sheet{flex:1 1 0;min-width:0;height:auto}
@@ -1673,6 +1662,11 @@ html.ready.single #where{font-size:14px}
            (pictures otherwise open full width so small print can be read).
    ========================================================================= */
 const FOLDERS={
+  simulation:{title:"Simulation",sub:"Velocity dipole",line:"3 videos · 2× speed",foot:"THEMIS · UTK",mark:"Dipole",items:[
+    {video:"media/dipole_forces_slow.mp4",pic:"media/dipole_forces_slow-card.jpg",w:1920,h:1080,name:"Slower obstacle",note:"Weak velocity push",alt:"11-second simulation at 2× speed: the obstacle moves at half the robot's speed. The velocity push stays weak, so the standard push does most of the work."},
+    {video:"media/dipole_forces_equal.mp4",pic:"media/dipole_forces_still.png",w:1920,h:1080,name:"Same speed",note:"Robot passes behind",alt:"11-second simulation at 2× speed: the obstacle moves at the robot's speed, and the velocity push steers the robot behind the obstacle."},
+    {video:"media/dipole_forces_fast.mp4",pic:"media/dipole_forces_fast-card.jpg",w:1920,h:1080,name:"Faster obstacle",note:"Strongest, steers early",alt:"11-second simulation at 2× speed: the obstacle moves at twice the robot's speed. The velocity push is strongest and starts steering early."},
+  ]},
   firstGlobal:{title:"FIRST Global",sub:"Challenge 2024",line:"Team Sri Lanka · 6th of 193",foot:"Lead programmer",mark:"Athens",items:[
     {pic:"media/fg2024-team.jpg",w:1280,h:960,name:"Team Sri Lanka",tag:"Photo",note:"Medals around our robot",fill:true,open:"fit",alt:"Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens"},
     {pic:"media/fg2024-rankings.jpg",w:1036,h:1148,name:"Final rankings",tag:"Photo",note:"6th, ranking score 104.36",alt:"Final rankings table from the FIRST Global Challenge 2024: 1 Team Kazakhstan, 129.27; 2 Team United Arab Emirates, 121.64; 3 Team People's Republic of China, 118.18; 4 Team Greece, 112.73; 5 Team Romania, 112.45; 6 Team Sri Lanka, 104.36, highlighted; 7 Team Uzbekistan, 102.55."},
