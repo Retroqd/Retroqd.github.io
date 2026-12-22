@@ -440,6 +440,28 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .rg-l1{transform-box:fill-box;transform-origin:center}
 .rg-sp{transform-box:fill-box;transform-origin:center}
 .rg-tag{transform-box:fill-box;transform-origin:center}
+.th-first{position:relative;display:grid;gap:3px;margin:14px 0 4px;padding:15px 124px 16px 18px;border-radius:14px;background:#141414;color:#fffaee;box-shadow:5px 5px 0 #f2a900}
+.th-first small{font:700 11px/1.2 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f2a900}
+.th-first b{font:800 23px/1.15 var(--disp);letter-spacing:-.01em;color:#fffaee}
+.th-first span{font-size:14px;line-height:1.45;color:color-mix(in srgb,#fffaee 82%,#141414)}
+.th-first .slam{top:50%;right:14px;width:96px;margin-top:-48px}
+.th-steps{list-style:none;margin:2px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;text-align:center}
+.th-steps::before{content:"";position:absolute;left:16.6%;right:16.6%;top:12px;height:3px;border-radius:2px;background:linear-gradient(90deg,#f2a900 0 50%,var(--line) 50% 100%)}
+.th-steps li{position:relative;display:grid;justify-items:center;gap:1px;padding-top:32px}
+.th-steps i{position:absolute;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box}
+.th-steps .done i{background:#f2a900;color:#141414}
+.th-steps .done i svg{width:14px;height:14px}
+.th-steps .now i{background:var(--paper);border:3px solid #f2a900;box-shadow:0 0 0 5px color-mix(in srgb,#f2a900 28%,transparent)}
+.th-steps .now i::after{content:"";width:9px;height:9px;border-radius:50%;background:#f2a900}
+.th-steps .next i{background:var(--paper);border:2px dashed var(--mute)}
+.th-steps b{font:700 14px/1.25 var(--disp)}
+.th-steps span{font-size:12.5px;color:var(--mute)}
+.th-steps .now span{color:#8a5d00;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.th-steps .now i{animation:th-now 2.2s ease-in-out infinite}}
+@keyframes th-now{50%{box-shadow:0 0 0 9px color-mix(in srgb,#f2a900 10%,transparent)}}
+.th-wins{grid-template-columns:minmax(0,1fr)}
+.th-wins li{padding:10px 13px}
+.th-wins span{font-size:13px}
 .slam{position:absolute;z-index:4;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(60,40,0,.28));-webkit-tap-highlight-color:transparent}
 .slam-art{display:block;width:100%;height:auto;overflow:visible}
 .slam-fx{position:absolute;left:50%;top:40%;width:170%;height:auto;translate:-50% -50%;opacity:0;pointer-events:none;overflow:visible}
@@ -660,18 +682,22 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-themis" data-pn="7" data-chap="Work experience">
   <header class="rh">Work experience</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat">Research</p>
     <h3>THEMIS humanoid robot</h3>
     <p class="org">Undergraduate Research Assistant · Department of Applied Engineering · Advisor: Dr. Gene Rible · Sep 2026 – present</p>
-    <p class="intro">I'm part of the team that assembled THEMIS, <b>UT Knoxville's first humanoid robot</b>, and got it to basic walking. My own project teaches it to dodge things that move.</p>
-    <h4 class="sub">My project</h4>
-    <p class="pstat">Proposal accepted (Nov 2026) · Simulation in development · Robot testing next</p>
-    <ul class="pts">
-      <li>Bringing the <b>velocity dipole field</b> (Munasinghe et al., 2005), an obstacle avoidance method that uses the obstacle's speed and direction, to THEMIS.</li>
-      <li>On the real robot, THEMIS will track obstacles with its <b>ZED stereo cameras</b>.</li>
-      <li>The paper never gives the push's direction, so I <b>confirmed it with one of its authors</b> and rebuilt it from the paper's figures.</li>
-    </ul>
+    <div class="th-first"><div class="slam slam-seal" data-rot="-10"><svg class="slam-art" viewBox="0 0 120 120" role="img" aria-label="UT Knoxville’s first humanoid robot"><defs><path id="th-ring" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><circle cx="60" cy="60" r="56" fill="#f2a900" stroke="#141414" stroke-width="3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#141414" stroke-width="1.2" stroke-dasharray="2 3"/><text font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="10.4" fill="#141414"><textPath href="#th-ring" xlink:href="#th-ring" startOffset="2" textLength="248" lengthAdjust="spacing">UT KNOXVILLE · FIRST HUMANOID ROBOT ·</textPath></text><circle cx="60" cy="60" r="31" fill="#141414"/><text x="60" y="66" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="25" fill="#f2a900">1st</text><text x="60" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7" letter-spacing="1.4" fill="#fffaee">AT UTK</text><path d="M14 20l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2z M106 92l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fffaee" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+      <small>Team member</small>
+      <b>UT Knoxville’s first humanoid robot</b>
+      <span>I’m part of the team that assembled THEMIS and got it to basic walking.</span>
+    </div>
+    <h4 class="sub">My project: teaching it to dodge things that move</h4>
+    <ol class="th-steps" aria-label="Project progress">
+      <li class="done"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></i><b>Proposal accepted</b><span>Nov 2026</span></li>
+      <li class="now"><i></i><b>Simulation</b><span>in development now</span></li>
+      <li class="next"><i></i><b>Robot testing</b><span>next</span></li>
+    </ol>
+    <ul class="mt-wins th-wins"><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><ellipse cx="12" cy="7.2" rx="7" ry="3.4"/><ellipse cx="12" cy="16.8" rx="7" ry="3.4"/><path d="M22 12h-5.5M19 9.6 16.5 12l2.5 2.4"/></svg></i><p><b>Velocity dipole field</b><span>An obstacle-avoidance method (Munasinghe et al., 2005) that uses the obstacle’s speed and direction. I’m bringing it to THEMIS.</span></p></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="3"/><circle cx="7.5" cy="12" r="2.4"/><circle cx="16.5" cy="12" r="2.4"/></svg></i><p><b>ZED stereo cameras</b><span>On the real robot, THEMIS will track obstacles with its ZED stereo cameras.</span></p></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/><path d="M15 17.5l2 2 4-4.5" stroke-width="2.2"/></svg></i><p><b>Confirmed with an author</b><span>The paper never gives the push’s direction, so I confirmed it with one of its authors and rebuilt it from the paper’s figures.</span></p></li></ul>
   </div>
   <footer class="pn">7<span> / 50</span></footer>
 </section>
@@ -2086,6 +2112,13 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .rg-how{grid-template-columns:minmax(0,1fr)}
 .single .rg-how b{font-size:15.5px}
 .single .rg-how span{font-size:14.5px}
+.single .th-first{padding:14px 84px 15px 16px}
+.single .th-first b{font-size:21px}
+.single .th-first span{font-size:15px}
+.single .th-first .slam{top:14px;right:12px;width:62px;margin-top:0}
+.single .th-steps b{font-size:15px}
+.single .th-steps span{font-size:13.5px}
+.single .th-wins span{font-size:14.5px}
 .single #pg-fg .slam{top:18px;right:16px;width:56px}
 .single #pg-ros2 .slam{top:16px;right:16px;width:58px}
 .single .lb-track{stroke-width:4}
