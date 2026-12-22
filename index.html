@@ -394,9 +394,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <p class="org">Undergraduate Research Assistant · Department of Applied Engineering · Advisor: Dr. Gene Rible · Sep 2026 – present</p>
     <p class="intro">I'm part of the team that assembled THEMIS, <b>UT Knoxville's first humanoid robot</b>, and got it to basic walking. My own project teaches it to dodge things that move.</p>
     <h4 class="sub">My project</h4>
+    <p class="pstat">Proposal accepted (Nov 2026) · Simulation in development · Robot testing next</p>
     <ul class="pts">
       <li>Bringing the <b>velocity dipole field</b> (Munasinghe et al., 2005), an obstacle avoidance method that uses the obstacle's speed and direction, to THEMIS.</li>
-      <li><b>Dr. Rible accepted my proposal</b> in Nov 2026. The simulation and demo are done; next is the real robot, tracking obstacles with its <b>ZED stereo cameras</b>.</li>
+      <li>On the real robot, THEMIS will track obstacles with its <b>ZED stereo cameras</b>.</li>
       <li>The paper never gives the push's direction, so I <b>confirmed it with one of its authors</b> and rebuilt it from the paper's figures.</li>
     </ul>
   </div>
@@ -445,7 +446,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
     <h4 class="sub">Why the velocity dipole</h4>
     <p class="body">It keeps the speed and simplicity of a potential field but adds the obstacle's speed and direction. It starts steering early around fast obstacles, barely reacts to slow ones, and chooses to pass behind or in front, the way a person would.</p>
     <p class="body">It was published in 2005 and tested on small wheeled robots. <b>As far as I could find, it has not been tested on a humanoid robot.</b> My accepted proposal is to implement and test it on THEMIS.</p>
-    <button type="button" class="nextp" data-go="pg-themis3">Turn the page for the simulation data: <b>1.2%</b> collisions in <b>2,000 crossings</b>, vs 3.8% for the standard method <span aria-hidden="true">→</span></button>
+    <button type="button" class="nextp npimg" data-go="pg-themis3"><img src="media/dipole_forces_still.png" width="1920" height="1080" alt="" loading="lazy"><span>Turn the page for the simulation: how <b>three forces</b> decide where the robot walks, plus an <b>interactive demo</b> <span aria-hidden="true">→</span></span></button>
   </div>
   <footer class="pn">10<span> / 50</span></footer>
 </section>
@@ -454,12 +455,16 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
   <header class="rh">Work experience</header>
   <div class="in">
     <p class="cat">Research</p>
-    <h3>Velocity dipole simulation</h3>
-    <p class="org">Proof of concept for THEMIS · Python · Munasinghe et al. (2005)</p>
-    <p class="intro">A standard potential field only pushes the robot away. The velocity dipole also uses the obstacle's speed and direction, so in my simulation (not yet on a real robot) the robot passed behind fast obstacles and in front of slow ones, with about half the push.</p>
-    <h4 class="sub">How I tested it</h4>
-    <div class="stats g4"><div><b>2,000</b><span>crossings, the same for every method</span></div><div><b>0.3–2.5×</b><span>the robot's speed, random paths</span></div><div><b>8 cm</b><span>between centers is a collision</span></div><div><b>Every run</b><span>reached the goal, every method</span></div></div>
-    <div class="folio" data-folder="simulation"></div>
+    <h3 class="simt">Velocity dipole simulation <span class="devb">In development</span></h3>
+    <p class="wip"><b>Work in progress:</b> this simulation is still being developed. I'm checking each equation against the original paper, and the direction of the velocity push is my own reconstruction, so the results below may change.</p>
+    <figure class="simvid">
+      <video controls muted loop playsinline preload="metadata" poster="media/dipole_forces_still.png" width="1920" height="1080" aria-label="34-second simulation, shown at 2× speed: a robot crosses the path of an obstacle that is slower than, equal to and then faster than the robot. Arrows on the robot show the goal pull, the standard push, the velocity push and their total; side panels show each push on its own, and a chart shows how strong each force is over time."><source src="media/dipole_forces.mp4" type="video/mp4"></video>
+      <figcaption>How the velocity dipole works: three forces add up to decide where the robot walks. With a slow obstacle the velocity push stays small and the standard push does most of the work. With a fast obstacle the velocity push takes over and starts steering early. Simulation, shown at 2× speed.</figcaption>
+    </figure>
+    <div class="tryrow">
+      <p class="tryit"><b>Try it:</b> drag the obstacle and goal, change the speeds, and use “Show a force everywhere on the map” to see each push on its own.</p>
+      <a class="btn dfull" href="demos/velocity-dipole/index.html" target="_blank" rel="noopener" aria-label="Open the demo full screen, in a new tab">Open full screen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a>
+    </div>
   </div>
   <footer class="pn">11<span> / 50</span></footer>
 </section>
@@ -467,14 +472,17 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
 <section class="pg" id="pg-themis4" data-pn="12" data-chap="Work experience">
   <header class="rh">Velocity dipole simulation</header>
   <div class="in demopg">
-    <div class="dhead">
-      <div>
-        <p class="cat">Interactive demo</p>
-        <h3>Try it yourself</h3>
+    <div class="dframe"><iframe class="demo" src="demos/velocity-dipole/index.html" title="Interactive velocity dipole demo: drag the robot, obstacle and goal, then press Play" loading="lazy"></iframe><i class="dbeam" aria-hidden="true"></i></div>
+    <div class="early">
+      <div class="eh">
+        <h4 class="sub">Early check <small>click a chart to open it</small></h4>
+        <div class="egal">
+          <button class="sheet zoom" type="button" data-full data-src="media/sim_results_table.png" aria-label="Open the results table full size"><img src="media/sim_results_table.png" width="2800" height="2200" alt="Results from 2,000 random crossings, with obstacles at 0.3 to 2.5 times the robot's speed, the same cases for every method. Collisions: standard method at push 25, the paper's setting, 75 of 2,000 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.8 cm. Time to goal: 21.8, 19.5 and 19.7 s. By obstacle speed: no method collided with slow obstacles; at about equal speed only the standard method at push 9 did, 0.7%; with fast obstacles the standard method collided in 6.6% and 12.1% of runs, against 2.1% for the velocity dipole." loading="lazy"></button>
+          <button class="sheet zoom" type="button" data-full data-src="media/sim_gain_chart.png" aria-label="Open the push strength chart full size"><img src="media/sim_gain_chart.png" width="2000" height="1320" alt="Line chart of the closest approach to the obstacle against push strength from 0 to 40, for an equal-speed crossing. The velocity dipole line stays above the standard method line. It reaches a 16 cm safe pass at a push of about 9, while the standard method needs about 18. A shaded band shows the other ellipse shapes tried for the dipole." loading="lazy"></button>
+        </div>
       </div>
-      <a class="btn dfull" href="demos/velocity-dipole/index.html" target="_blank" rel="noopener" aria-label="Open full screen, in a new tab">Open full screen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a>
+      <p class="body">To test whether my simulation behaves like the published method, I compared it with the standard approach in 2,000 random crossings. So far the velocity dipole had fewer collisions (1.2% vs 3.8% to 7.0%) and needed about half the push strength to keep a safe gap. These numbers are preliminary and will be updated once the equations are fully checked.</p>
     </div>
-    <div class="dframe"><iframe class="demo" src="demos/velocity-dipole/index.html" title="Velocity dipole obstacle-avoidance demo" loading="lazy"></iframe><i class="dbeam" aria-hidden="true"></i></div>
   </div>
   <footer class="pn">12<span> / 50</span></footer>
 </section>
@@ -1350,6 +1358,29 @@ table.batab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4
 <style>
 .closebk,.cover-hint{display:none}
 </style>
+<style>
+/* simulation pages: "In development" badge, work-in-progress note, forces video, try-it line, early check */
+.devb{display:inline-block;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid #e0ad2e;background:#fff3cf;color:#7a4f00;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;vertical-align:5px;white-space:nowrap}
+.wip{margin:12px 0 14px;padding:10px 13px;border:1px solid #efd58a;border-left:4px solid var(--arm);border-radius:4px 10px 10px 4px;background:#fff7dd;color:var(--ink);font-size:13.5px;line-height:1.45}
+@media (prefers-color-scheme:dark){.devb{border-color:#8a6a1d;background:#3a3020;color:#ffd977}.wip{border-color:#5a4a24;border-left-color:var(--arm);background:#2f2a1d}}
+.simvid{margin:0}
+.simvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:#fff}
+.simvid figcaption{font-size:13px}
+.tryrow{display:flex;align-items:center;gap:14px;margin-top:14px}
+.tryit{margin:0;flex:1;font-size:14px;line-height:1.45}
+.tryrow .dfull{flex:none}
+.early{margin-top:8px}
+.early .eh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.early h4.sub{margin:0}
+.egal{display:flex;gap:8px;flex:none}
+.egal .sheet{position:relative;width:auto;height:62px;padding:4px}
+.egal .sheet img{display:block;height:100%;width:auto}
+.egal .sheet::after{content:"";position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#141414 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 1px 3px #0004}
+.early p.body{margin:0;font-size:13.5px;line-height:1.45}
+.pstat{margin:6px 0 6px;font-size:13.5px;color:var(--mute)}
+.pg .nextp.npimg{display:flex;align-items:center;gap:12px}
+.npimg img{flex:none;width:104px;height:auto;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);background:#fff}
+</style>
 <style id="laptop-ui">
 html.ready.spread .closebk{all:unset;box-sizing:border-box;position:absolute;left:calc(100% + 6px + var(--tr,0px));top:4px;display:flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px;border-radius:0 9px 9px 0;background:var(--bg2);border:1px solid var(--line);border-left:0;font:600 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;box-shadow:2px 3px 8px -5px rgba(0,0,0,.3);transition:opacity .3s,color .2s}
 html.ready.spread .closebk svg{width:11px;height:11px}
@@ -1421,6 +1452,15 @@ html.ready.spread .edge::after{display:none}
 </style>
 
 <style id="phone-ui">
+.single .devb{vertical-align:6px}
+.single .wip,.single .tryit,.single .early p.body,.single .pstat{font-size:15px;line-height:1.5}
+.single .simvid figcaption{font-size:15px}
+.single .tryrow{flex-direction:column;align-items:flex-start;gap:12px}
+.single .early .eh{flex-wrap:wrap;row-gap:10px}
+.single .egal{width:100%}
+.single .egal .sheet{flex:1 1 0;min-width:0;height:auto}
+.single .egal .sheet img{width:100%;height:auto}
+.single .npimg img{width:88px}
 .single .pg h4.sub small{display:block;margin:6px 0 0;line-height:1.3}
 .single .stats.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.single .stats.g4 b{font-size:26px}.single .stats.g4 span{font-size:14px}
 /* ===== PHONE UI: one page at a time (html.single): phones, tablets held upright and small windows.
@@ -1625,12 +1665,6 @@ html.ready.single #where{font-size:14px}
            (pictures otherwise open full width so small print can be read).
    ========================================================================= */
 const FOLDERS={
-  simulation:{title:"Results",sub:"Velocity dipole simulation",line:"Video · 3 charts",foot:"THEMIS · UTK",mark:"Dipole",items:[
-    {video:"media/dipole_simulation.mp4",pic:"media/dipole_simulation-poster.jpg",w:1400,h:980,name:"The crossings",tag:"Video · 12 s",note:"Standard on top, dipole below",fill:true,alt:"Animation of six simulated runs side by side, played at twice the real speed. Top row standard method, bottom row velocity dipole, both at push 9."},
-    {pic:"media/sim_six_panels.png",w:2312,h:1853,name:"Robot paths",tag:"Chart 01",note:"Same push, three speeds",alt:"Six panels comparing robot paths at the same push strength, 9, while one obstacle crosses at three speeds. Standard method, top row: with a slower obstacle the robot passes in front, closest 18 cm; at the same speed it passes in front, closest 12 cm; with a faster obstacle it passes behind, closest 9 cm. Velocity dipole, bottom row: in front of the slower obstacle, closest 18 cm; behind the same-speed obstacle, closest 16 cm; behind the faster obstacle, closest 23 cm. A note says the standard method at the paper's push of 25 gives 26, 18 and 15 cm."},
-    {pic:"media/sim_results_table.png",w:2800,h:2200,name:"2,000 crossings",tag:"Chart 02",note:"Collisions and gaps",alt:"Results from 2,000 random crossings, with obstacles at 0.3 to 2.5 times the robot's speed, the same cases for every method. Collisions: standard method at push 25, the paper's setting, 75 of 2,000 (3.8%); standard method at push 9, 140 (7.0%); velocity dipole at push 9, 24 (1.2%). Closest approach in the worst 5% of runs: 9.5, 6.8 and 12.3 cm. Average closest approach: 20.5, 15.4 and 19.8 cm. Time to goal: 21.8, 19.5 and 19.7 s. By obstacle speed: no method collided with slow obstacles; at about equal speed only the standard method at push 9 did, 0.7%; with fast obstacles the standard method collided in 6.6% and 12.1% of runs, against 2.1% for the velocity dipole."},
-    {pic:"media/sim_gain_chart.png",w:2000,h:1320,name:"Push strength",tag:"Chart 03",note:"Push for a safe pass",alt:"Line chart of the closest approach to the obstacle against push strength from 0 to 40, for an equal-speed crossing. The velocity dipole line stays above the standard method line. It reaches a 16 cm safe pass at a push of about 9, while the standard method needs about 18. A shaded band shows the other ellipse shapes tried for the dipole."},
-  ]},
   firstGlobal:{title:"FIRST Global",sub:"Challenge 2024",line:"Team Sri Lanka · 6th of 193",foot:"Lead programmer",mark:"Athens",items:[
     {pic:"media/fg2024-team.jpg",w:1280,h:960,name:"Team Sri Lanka",tag:"Photo",note:"Medals around our robot",fill:true,open:"fit",alt:"Five Team Sri Lanka students in green jerseys holding up their medals around the team's robot at the FIRST Global Challenge 2024 in Athens"},
     {pic:"media/fg2024-rankings.jpg",w:1036,h:1148,name:"Final rankings",tag:"Photo",note:"6th, ranking score 104.36",alt:"Final rankings table from the FIRST Global Challenge 2024: 1 Team Kazakhstan, 129.27; 2 Team United Arab Emirates, 121.64; 3 Team People's Republic of China, 118.18; 4 Team Greece, 112.73; 5 Team Romania, 112.45; 6 Team Sri Lanka, 104.36, highlighted; 7 Team Uzbekistan, 102.55."},
