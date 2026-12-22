@@ -466,6 +466,45 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .th-flow i svg{width:20px;height:20px}
 .th-flow b{font:700 14.5px/1.25 var(--disp)}
 .th-flow span{font-size:12.5px;line-height:1.42;color:var(--mute)}
+.da-hero{display:grid;grid-template-columns:auto minmax(0,1fr) 96px;align-items:center;gap:16px;margin:14px 0 4px;padding:12px 16px 12px 20px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:5px 5px 0 #f2a900}
+.da-num{font:800 58px/1 var(--disp);letter-spacing:-.03em}
+.da-hero p{margin:0;display:grid;gap:3px}
+.da-hero p b{font:700 18px/1.2 var(--disp)}
+.da-hero p span{font-size:13px;line-height:1.45;color:var(--mute)}
+.da-stack{width:96px;height:auto;display:block}
+.da-flow{margin-bottom:4px}
+.da-learn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
+.da-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:stretch;padding:10px 12px 11px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+.da-r>b{grid-column:1/-1;font:700 14.5px/1.25 var(--disp)}
+.da-r p{position:relative;margin:0;display:grid;align-content:start;gap:2px;padding:7px 9px;border-radius:9px;font-size:13px;line-height:1.35}
+.da-r small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.da-was{color:var(--mute);border:1.5px dashed var(--line)}
+.da-now{background:color-mix(in srgb,#f2a900 20%,var(--paper));font-weight:600}
+.da-now small{color:#8a5d00}
+.da-now::before{content:"";position:absolute;left:-14px;top:50%;width:7px;height:7px;margin-top:-4px;border-top:2.5px solid #141414;border-right:2.5px solid #141414;transform:rotate(45deg)}
+.da-team{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 10px;align-content:start;padding:10px 12px 11px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+.da-team i{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,#f2a900 24%,var(--paper));color:#8a5d00}
+.da-team i svg{width:20px;height:20px}
+.da-team b{font:700 14.5px/1.25 var(--disp)}
+.da-team span{font-size:12.5px;line-height:1.42;color:var(--mute)}
+.au-hero{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;margin:12px 0 12px}
+.au-radar{display:block;width:118px;height:118px}
+.au-hero p{margin:0;font-size:14px;line-height:1.5}
+.au-stats{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.au-stats li{display:grid;align-content:start;gap:2px;padding:9px 10px 10px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+.au-stats li:first-child{background:#f2a900;border-color:#f2a900}
+.au-stats li:first-child span{color:#141414}
+.au-stats b{font:800 23px/1.1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.au-stats span{font-size:12px;line-height:1.35;color:var(--mute)}
+.au-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.au-w{display:grid;align-content:start;gap:3px;padding:10px 12px 11px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
+.au-w.af{border-color:#f2a900;box-shadow:0 0 0 1px #f2a900;background:color-mix(in srgb,#f2a900 9%,var(--paper))}
+.au-w b{font:700 14px/1.25 var(--disp)}
+.au-w>span:last-child{font-size:12.5px;line-height:1.42;color:var(--mute)}
+.au-w.af>span:last-child{color:var(--ink)}
+.au-safe{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 12px;font-size:13.5px;line-height:1.45}
+.au-safe i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#141414;color:#f2a900}
+.au-safe i svg{width:18px;height:18px}
 .slam{position:absolute;z-index:4;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(60,40,0,.28));-webkit-tap-highlight-color:transparent}
 .slam-art{display:block;width:100%;height:auto;overflow:visible}
 .slam-fx{position:absolute;left:50%;top:40%;width:170%;height:auto;translate:-50% -50%;opacity:0;pointer-events:none;overflow:visible}
@@ -864,21 +903,25 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-data" data-pn="17" data-chap="Work experience">
   <header class="rh">Work experience</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#2f6fdb">Job</p>
     <h3>Data Analyst <span class="tag">My first job</span></h3>
     <p class="org">Tennessee Reading Research Center · Sep 2026 – present</p>
-    <p class="intro">My first job, and my first time using R: I learned it here from zero.</p>
-    <ul class="pts">
-      <li><b>Reduced manual data processing</b> by automating filtering and report generation in R, producing <b>20+</b> Excel summary files.</li>
-      <li>Merged research data tables with <b>joins in R</b> to get them ready for analysis.</li>
-      <li>Identified patterns in education research data by building <b>ggplot2 visualizations</b>, including bar charts.</li>
-    </ul>
+    <div class="da-hero">
+      <b class="da-num">20+</b>
+      <p><b>Excel summary files</b><span>from automating filtering and reports in R, so far less manual data processing</span></p>
+      <svg class="da-stack" viewBox="0 0 96 92" aria-hidden="true"><g transform="translate(30 4)"><rect width="58" height="70" rx="6" fill="#fffaee" stroke="#141414" stroke-width="1.6"/></g><g transform="translate(18 11)"><rect width="58" height="70" rx="6" fill="#fffaee" stroke="#141414" stroke-width="1.6"/></g><g transform="translate(6 18)"><rect width="58" height="70" rx="6" fill="#fffaee" stroke="#141414" stroke-width="1.6"/><rect x="0.8" y="0.8" width="56.4" height="13" rx="5" fill="#f2a900"/><path d="M0.8 14H57.2" stroke="#141414" stroke-width="1.2"/><path d="M7 24H51" stroke="#d8d1c2" stroke-width="1.2"/><path d="M7 33H51" stroke="#d8d1c2" stroke-width="1.2"/><path d="M7 42H51" stroke="#d8d1c2" stroke-width="1.2"/><path d="M7 51H51" stroke="#d8d1c2" stroke-width="1.2"/><path d="M7 60H51" stroke="#d8d1c2" stroke-width="1.2"/><path d="M22 18V64M37 18V64" stroke="#d8d1c2" stroke-width="1.2"/><text x="29" y="10.6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="8" fill="#141414">.xlsx</text></g></svg>
+    </div>
+    <h4 class="sub">What I do with the data</h4>
+    <ol class="th-flow da-flow"><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="8" height="6" rx="1.2"/><rect x="13.5" y="3.5" width="8" height="6" rx="1.2"/><path d="M6.5 9.5v2.5h11V9.5M12 12v3.5"/><rect x="5" y="15.5" width="14" height="5.5" rx="1.2"/><path d="M12 15.5v5.5"/></svg></i><b>Merge</b><span>Join research data tables in R, ready for analysis</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></i><b>Automate</b><span>Filter and build the reports in R, out to Excel</span></li><li><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6.5 20.5v-6M11 20.5V8.5M15.5 20.5v-9M20 20.5V5.5" stroke-width="2.6"/></svg></i><b>Find patterns</b><span>ggplot2 charts of education research data</span></li></ol>
     <h4 class="sub">What I learned</h4>
-    <dl class="learn">
-      <div><dt>Soft skills</dt><dd>Settling into a real work environment, taking tasks from my supervisor and turning work in for feedback.</dd></div>
-      <div><dt>R, from zero</dt><dd>I hadn't used R before this job. Now I use it for joins, filtering, reports and ggplot2 charts.</dd></div>
-    </dl>
+    <div class="da-learn">
+      <div class="da-r"><b>R, from zero</b>
+        <p class="da-was"><small>Before</small>Never used R</p>
+        <p class="da-now"><small>Now</small>Joins, filtering, reports and ggplot2 charts</p>
+      </div>
+      <div class="da-team"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.8 19.5a5.7 5.7 0 0 1 11.4 0M14 14.6a4.6 4.6 0 0 1 7.2 3.9"/></svg></i><b>Working on a team</b><span>Taking tasks from my supervisor and turning work in for feedback</span></div>
+    </div>
     <div class="chips2" aria-label="Tools on this job"><span>R</span><span>ggplot2</span><span>Excel</span><span>MySQL</span></div>
   </div>
   <footer class="pn">17<span> / 50</span></footer>
@@ -1007,18 +1050,20 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 
 <section class="pg" id="pg-audio" data-pn="25" data-chap="Projects">
   <header class="rh">Projects</header>
-  <div class="in">
+  <div class="in story">
     <p class="cat" style="--c:#1b9aaa">Project</p>
     <h3>Valorant Sound Radar</h3>
     <p class="org">Real-time directional audio visualizer · Jun – Jul 2026</p>
-    <p class="intro">Valorant shows no visual cue for footsteps, gunshots or jumps, which puts deaf and hard-of-hearing players at a real disadvantage. This turns the game's audio into a live display of where each sound came from.</p>
-    <ul class="pts">
-      <li>Reached <b>97.3% accuracy</b> on 5 sound classes by replacing FFT thresholds with a <b>small CNN</b> on mel spectrograms, trained on <b>1,120 clips</b> I recorded and labeled. It classifies a clip in about <b>2.74 ms</b>.</li>
-      <li>Shows direction at <b>60 fps</b>: left and right from the stereo balance, front and back from the game's 3D audio.</li>
-      <li><b>Safe with anti-cheat</b>: it runs on a separate laptop and never touches the game, its memory or the screen.</li>
-    </ul>
+    <div class="au-hero"><svg class="au-radar" viewBox="0 0 140 140" role="img" aria-label="A sketch of the radar: the player in the middle, footsteps behind on the left, a gunshot ahead on the right and a jump landing on the left."><circle cx="70" cy="70" r="64" fill="#141414"/><g fill="none" stroke="#f2a900" stroke-opacity=".35" stroke-width="1"><circle cx="70" cy="70" r="44"/><circle cx="70" cy="70" r="24"/><path d="M70 6V134M6 70H134"/></g><path d="M70 70 L70 6 A64 64 0 0 1 115.3 24.7Z" fill="#f2a900" opacity=".16"/><path d="M70 61l6 12h-12z" fill="#f2a900"/><circle cx="48" cy="100" r="9" fill="#f2a900" opacity=".22"/><circle cx="48" cy="100" r="4.6" fill="#f2a900"/><text x="48" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#fffaee">steps</text><circle cx="100" cy="42" r="9" fill="#d2541e" opacity=".22"/><circle cx="100" cy="42" r="4.6" fill="#d2541e"/><text x="100" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#fffaee">shot</text><circle cx="30" cy="64" r="9" fill="#fffaee" opacity=".22"/><circle cx="30" cy="64" r="4.6" fill="#fffaee"/><text x="30" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#fffaee">jump</text></svg>
+      <p><b>The problem:</b> Valorant shows no visual cue for footsteps, gunshots or jumps, which puts deaf and hard-of-hearing players at a real disadvantage.<br><b>My fix:</b> a live display of where each sound came from: left and right from the stereo balance, front and back from the game’s 3D audio.</p>
+    </div>
+    <ul class="au-stats"><li><b>97.3%</b><span>accuracy on 5 sound classes</span></li><li><b>2.74 ms</b><span>to classify a clip</span></li><li><b>60 fps</b><span>direction on screen</span></li><li><b>1,120</b><span>clips I recorded and labeled</span></li></ul>
     <h4 class="sub">Why a CNN</h4>
-    <p class="intro">Footsteps, jump landings and the Spectre's suppressed shot overlap in frequency and loudness. What sets them apart is their shape over time, which a CNN on mel spectrograms can learn and a single frequency snapshot can't.</p>
+    <div class="au-why">
+      <div class="au-w bf"><span class="mt-chip">Before</span><b>FFT thresholds</b><span>One frequency snapshot. Footsteps, jump landings and the Spectre’s suppressed shot overlap in frequency and loudness.</span></div>
+      <div class="au-w af"><span class="mt-chip">Now</span><b>A small CNN on mel spectrograms</b><span>Learns each sound’s shape over time, which is what sets them apart: 97.3% accuracy.</span></div>
+    </div>
+    <p class="au-safe"><i><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.2 8.4 7.5 9.9 4.3-1.5 7.5-5.3 7.5-9.9V5.6z"/><path d="M8.6 12.2l2.4 2.4 4.6-5"/></svg></i><span><b>Safe with anti-cheat:</b> it runs on a separate laptop and never touches the game, its memory or the screen.</span></p>
     <div class="lnk"><a class="btn" href="https://github.com/Retroqd/valorant-vs-audio">GitHub</a></div>
   </div>
   <footer class="pn">25<span> / 50</span></footer>
@@ -2127,6 +2172,26 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .th-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;margin:0 0 0 -4px;transform:rotate(135deg)}
 .single .th-flow b{font-size:16px}
 .single .th-flow span{font-size:14.5px}
+.single .da-hero{grid-template-columns:auto minmax(0,1fr);padding:12px 14px 12px 16px;gap:12px}
+.single .da-stack{display:none}
+.single .da-num{font-size:52px}
+.single .da-hero p b{font-size:18px}
+.single .da-hero p span{font-size:14.5px}
+.single .da-learn{grid-template-columns:minmax(0,1fr)}
+.single .da-r{grid-template-columns:auto minmax(0,1fr)}
+.single .da-r p{font-size:14.5px}
+.single .da-r>b,.single .da-team b{font-size:16px}
+.single .da-team span{font-size:14.5px}
+.single .au-hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}
+.single .au-radar{width:132px;height:132px}
+.single .au-hero p{font-size:15.5px;justify-self:stretch}
+.single .au-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.single .au-stats b{font-size:26px}
+.single .au-stats span{font-size:13.5px}
+.single .au-why{grid-template-columns:minmax(0,1fr)}
+.single .au-w b{font-size:16px}
+.single .au-w>span:last-child{font-size:14.5px}
+.single .au-safe{font-size:15px}
 .single #pg-fg .slam{top:18px;right:16px;width:56px}
 .single #pg-ros2 .slam{top:16px;right:16px;width:58px}
 .single .lb-track{stroke-width:4}
