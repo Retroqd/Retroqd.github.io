@@ -442,11 +442,10 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
 .rg-l1{transform-box:fill-box;transform-origin:center}
 .rg-sp{transform-box:fill-box;transform-origin:center}
 .rg-tag{transform-box:fill-box;transform-origin:center}
-.th-first{position:relative;display:grid;align-content:center;gap:3px;min-height:112px;box-sizing:border-box;margin:14px 0 4px;padding:15px 124px 16px 20px;border-radius:14px;background:#141414;color:#fffaee;box-shadow:5px 5px 0 #f2a900}
+.th-first{position:relative;display:grid;align-content:center;gap:3px;box-sizing:border-box;margin:14px 0 8px;padding:18px 22px 19px;border-radius:14px;background:#141414;color:#fffaee;box-shadow:5px 5px 0 #f2a900}
 .th-first small{font:700 11px/1.2 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f2a900}
-.th-first b{font:800 26px/1.15 var(--disp);letter-spacing:-.01em;color:#fffaee}
+.th-first b{font:800 26px/1.15 var(--disp);letter-spacing:-.01em;color:#fffaee;text-wrap:balance}
 .th-first span{font-size:14px;line-height:1.45;color:color-mix(in srgb,#fffaee 82%,#141414)}
-.th-first .slam{top:50%;right:14px;width:96px;margin-top:-48px}
 .th-steps{list-style:none;margin:2px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;text-align:center}
 .th-steps::before{content:"";position:absolute;left:16.6%;right:16.6%;top:12px;height:3px;border-radius:2px;background:linear-gradient(90deg,#f2a900 0 50%,var(--line) 50% 100%)}
 .th-steps li{position:relative;display:grid;justify-items:center;gap:1px;padding-top:32px}
@@ -872,7 +871,7 @@ html.ready .st-anim.once:not(.run) .rg-all{opacity:0}
     <p class="cat">Research</p>
     <h3>THEMIS humanoid robot</h3>
     <p class="org">Undergraduate Research Assistant · Department of Applied Engineering · Advisor: Dr. Gene Rible · Sep 2026 – present</p>
-    <div class="th-first"><div class="slam slam-seal" data-rot="-10"><svg class="slam-art" viewBox="0 0 120 120" role="img" aria-label="UT Knoxville’s first humanoid team"><defs><path id="th-ring" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><circle cx="60" cy="60" r="56" fill="#f2a900" stroke="#141414" stroke-width="3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#141414" stroke-width="1.2" stroke-dasharray="2 3"/><text font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="10.4" fill="#141414"><textPath href="#th-ring" xlink:href="#th-ring" startOffset="2" textLength="248" lengthAdjust="spacing">UT KNOXVILLE · FIRST HUMANOID TEAM ·</textPath></text><circle cx="60" cy="60" r="31" fill="#141414"/><text x="60" y="66" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="25" fill="#f2a900">1st</text><text x="60" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7" letter-spacing="1.4" fill="#fffaee">AT UTK</text><path d="M14 20l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2z M106 92l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fffaee" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+    <div class="th-first">
       <b>Part of UT Knoxville’s first humanoid team</b>
     </div>
     <h4 class="sub">My goal: teach THEMIS to dodge things that move</h4>
@@ -2016,7 +2015,31 @@ html.tl-open,html.tl-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pp-paper[data-shake],#pg-end .pp-sent,.pp-dots i,.pp-sent[data-result="sent"] .pp-tick{animation:none}.tback,.tlayer.on .tback{transition:none}}
 </style>
 <style id="laptop-ui">
+/* laptop: the covers are boards; page 1 and the last page sit inside them and keep the yellow edge while a cover turns */
+html.ready.spread .leaf.brd>.face{top:-9px;bottom:-9px;background:transparent}
+html.ready.spread .leaf.brd>.face.inr{right:-9px}
+html.ready.spread .leaf.brd>.face>.pg{position:absolute;top:9px;left:0;width:100%;height:calc(100% - 18px)}
+html.ready.spread .leaf.brd>.face.inr>.pg{width:calc(100% - 9px)}
+html.ready.spread .leaf.brd>.face.bk.inr>.pg{left:9px}
+html.ready.spread .leaf.brd>.face>.gut{top:9px;bottom:9px}
+html.ready.spread .leaf.brd.brdon>.face{background-color:var(--board);background-image:repeating-linear-gradient(45deg,#00000009 0 2px,transparent 2px 6px)}
+html.ready.spread .leaf.brd.brdon>.face.fr{border-radius:3px 12px 12px 3px}
+html.ready.spread .leaf.brd.brdon>.face.bk{border-radius:12px 3px 3px 12px}
+
+/* page 4: content starts at the top and the blocks get room to breathe */
+html.ready.spread #pg-ut2 .in{justify-content:flex-start;padding-top:4px}
+html.ready.spread #pg-ut2 .gpa{padding:22px 24px}
+html.ready.spread #pg-ut2 .tiles{margin-top:18px;gap:12px}
+html.ready.spread #pg-ut2 .tiles div{padding:14px 16px}
+html.ready.spread #pg-ut2 .sub{margin:52px 0 26px}
+html.ready.spread #pg-ut2 .sem li{gap:5px}
+html.ready.spread #pg-ut2 .sem.s2{margin-top:44px}
+html.ready.spread #pg-ut2 .lim.load{margin-top:44px}
+
 html.ready.spread #pg-dataset .story .sub,html.ready.spread #pg-dataset.pg .sub{margin:26px 0 12px}
+html.ready.spread #pg-themis .th-first{margin:20px 0 10px}
+html.ready.spread #pg-themis .sub{margin:30px 0 12px}
+
 html.ready.spread .story .sub{margin:16px 0 8px}
 html.ready.spread .demopg .dmore{left:40%}
 html.ready.spread #pg-ut .orb{--orb-r:132px;margin:24px 0 auto}
@@ -2305,10 +2328,9 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .rg-how{grid-template-columns:minmax(0,1fr)}
 .single .rg-how b{font-size:15.5px}
 .single .rg-how span{font-size:14.5px}
-.single .th-first{min-height:92px;padding:14px 84px 15px 16px}
+.single .th-first{padding:15px 16px 16px}
 .single .th-first b{font-size:22px}
 .single .th-first span{font-size:15px}
-.single .th-first .slam{top:14px;right:12px;width:62px;margin-top:0}
 .single .th-steps b{font-size:15px}
 .single .th-steps span{font-size:13.5px}
 .single .th-flow{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -3340,17 +3362,25 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const shadeF=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.24*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,'+(.09*dp).toFixed(3)+') '+(g[1]+26).toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+100).toFixed(1)+'px)';
   /* back=true: the page lies on the left and its outer corner is pulled to the right, so the same fold is worked out mirrored;
      the part still lying flat shows the left page, and the flap shows the other side of the paper */
-  const fold=(rx,ry,back)=>{const [x,y]=constrain(back?-rx:rx,ry),vx=W-x,vy=H-y,dist=Math.hypot(vx,vy);if(dist<.5)return null;
+  const fold=(rx,ry,back,S)=>{const [x,y]=constrain(back?-rx:rx,ry),vx=W-x,vy=H-y,dist=Math.hypot(vx,vy);if(dist<.5)return null;
     const nx=vx/dist,ny=vy/dist,kk=((W+x)/2)*nx+((H+y)/2)*ny,page=[[0,0],[W,0],[W,H],[0,H]],dp=Math.min(1,dist/90,Math.hypot(x+W,y-H)/90);
     const front=halfOf(page,nx,ny,kk,false),corner=halfOf(page,nx,ny,kk,true);
     const refl=q=>{const sd=q[0]*nx+q[1]*ny-kk;return[q[0]-2*sd*nx,q[1]-2*sd*ny]},flap=halfOf(halfOf(corner.map(refl),0,1,0,true),0,-1,-H,true).map(refl);
     const mir=q=>[W-q[0],q[1]],gP=gradAt(nx,ny,kk),gM=gradAt(-nx,ny,kk-nx*W);
-    if(!back)return{flat:polyCss(front),flatT:'',flap:polyCss(flap.map(mir)),
-      mat:'matrix('+(2*nx*nx-1)+','+(2*nx*ny)+','+(-2*nx*ny)+','+(1-2*ny*ny)+','+(W*(1-2*nx*nx)+2*kk*nx)+','+(-2*nx*ny*W+2*kk*ny)+')',under:shadeU(gP,dp),shade:shadeF(gM,dp)};
-    return{flat:polyCss(front.map(mir)),flatT:'translateX('+(-W)+'px)',flap:polyCss(flap),
-      mat:'matrix('+(2*nx*nx-1)+','+(-2*nx*ny)+','+(2*nx*ny)+','+(1-2*ny*ny)+','+(-2*kk*nx)+','+(2*kk*ny)+')',under:shadeU(gM,dp),shade:shadeF(gP,dp)}};
+    /* covers: the same fold line cuts the board-sized faces (9px of board above and below the page, and at the outer edge of the page side) */
+    const Sx=o=>{if(!S)return o;const M=9,Hb=H+2*M,rect=w=>[[0,-M],[w,-M],[w,H+M],[0,H+M]],fw=back?S.b:S.f,pw=back?S.f:S.b,
+        fl=halfOf(rect(fw),nx,ny,kk,false),fp=halfOf(halfOf(halfOf(rect(pw),nx,ny,kk,true).map(refl),0,1,-M,true),0,-1,-H-M,true).map(refl),
+        toF=q=>[q[0],q[1]+M],toB=q=>[S.b-q[0],q[1]+M],gB=(a,b,c,w)=>[Math.atan2(a,-b)*180/Math.PI,c-(w/2*a+Hb/2*b)+(w*Math.abs(a)+Hb*Math.abs(b))/2];
+      if(!back){const t=nx*S.b-ny*M-kk;return Object.assign(o,{flat:polyCss(fl.map(toF)),flatT:'',flap:polyCss(fp.map(toB)),
+        mat:'matrix('+(2*nx*nx-1)+','+(2*nx*ny)+','+(-2*nx*ny)+','+(1-2*ny*ny)+','+(S.b-2*nx*t)+','+(-2*ny*t)+')',shade:shadeF(gB(-nx,ny,kk-nx*S.b+ny*M,S.b),dp)})}
+      const t=-ny*M-kk;return Object.assign(o,{flat:polyCss(fl.map(toB)),flatT:'translateX('+(-S.b)+'px)',flap:polyCss(fp.map(toF)),
+        mat:'matrix('+(2*nx*nx-1)+','+(-2*nx*ny)+','+(2*nx*ny)+','+(1-2*ny*ny)+','+(2*nx*t)+','+(-2*ny*t)+')',shade:shadeF(gB(nx,ny,kk+ny*M,S.f),dp)})};
+    if(!back)return Sx({flat:polyCss(front),flatT:'',flap:polyCss(flap.map(mir)),
+      mat:'matrix('+(2*nx*nx-1)+','+(2*nx*ny)+','+(-2*nx*ny)+','+(1-2*ny*ny)+','+(W*(1-2*nx*nx)+2*kk*nx)+','+(-2*nx*ny*W+2*kk*ny)+')',under:shadeU(gP,dp),shade:shadeF(gM,dp)});
+    return Sx({flat:polyCss(front.map(mir)),flatT:'translateX('+(-W)+'px)',flap:polyCss(flap),
+      mat:'matrix('+(2*nx*nx-1)+','+(-2*nx*ny)+','+(2*nx*ny)+','+(1-2*ny*ny)+','+(-2*kk*nx)+','+(2*kk*ny)+')',under:shadeU(gM,dp),shade:shadeF(gP,dp)})};
   const cornerAt=u=>[W-2*W*u,H-H*.2*Math.sin(Math.PI*u)];
-  const unCurl=L=>{L.style.transformStyle='';for(const f of L.children){f.style.clipPath='';f.style.zIndex='';f.style.transform='';f.style.transformOrigin='';f.lastChild.style.background=''}};
+  const unCurl=L=>{L.classList.remove('brdon');L.style.transformStyle='';for(const f of L.children){f.style.clipPath='';f.style.zIndex='';f.style.transform='';f.style.transformOrigin='';f.lastChild.style.background=''}};
   const idx=id=>faces.findIndex(f=>f.id===id);
   const stateOf=fi=>mode==='spread'?Math.ceil(fi/2):fi;
   const maxS=()=>mode==='spread'?leaves.length:leaves.length-1;
@@ -3366,6 +3396,9 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
       const a=m==='spread'?faces[2*i]:faces[i],b=m==='spread'?faces[2*i+1]:null;
       if(a)fr.append(a);if(b)bk.append(b);else bk.classList.add('blank');
       L.append(deco(fr),deco(bk));lv.append(L);leaves.push(L);ang.push(0)}
+    /* the first and last leaves are the covers: their inside page is glued to the board */
+    if(m==='spread')[0,n-1].forEach(i=>{const L=leaves[i];if(!L)return;const [fr,bk]=L.children,cv=f=>!!(f.firstElementChild&&f.firstElementChild.classList.contains('cover'));
+      if(cv(fr)===cv(bk))return;const inr=cv(fr)?bk:fr;L.classList.add('brd');inr.classList.add('inr');L._S={f:W+(inr===fr?9:0),b:W+(inr===bk?9:0)}});
     cur=clamp(stateOf(keep),0,maxS());for(let i=0;i<n;i++)ang[i]=i<cur?-180:0;
     fit();render();settle()};
 
@@ -3391,8 +3424,8 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const render=()=>{if(mode==='spread'){const z=ang.length-1;book.style.setProperty('--o0',ang[0]<=-180&&!turning(0)?'1':'0');book.style.setProperty('--o1',ang[z]>=0&&!turning(z)?'1':'0')}else{book.style.setProperty('--o0','0');book.style.setProperty('--o1','1')}
     const ks=[...anims.keys(),...curlP.keys()],lo=Math.min(cur-1,...ks)-1,hi=Math.max(cur,...ks)+1;let lead=-1,leadT=-1,curling=false,under=null,underBg='';
     leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i>=lo&&i<=hi;L.style.visibility=on?'visible':'hidden';if(!on){if(L.style.transformStyle)unCurl(L);L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i;return}
-      const [fr,bk]=L.children,an=anims.get(i),cq=curlP.get(i),back=cq?!!cq[2]:!!(an&&an.to===0),cp=mode==='spread'&&!RM.matches?(cq||(u>0&&u<1?cornerAt(u):null)):null,F=cp&&fold(cp[0],cp[1],back);
-      if(F){curling=true;L.style.transform='none';L.style.transformStyle='flat';L.style.zIndex='auto';const fl=back?bk:fr,fp=back?fr:bk;
+      const [fr,bk]=L.children,an=anims.get(i),cq=curlP.get(i),back=cq?!!cq[2]:!!(an&&an.to===0),cp=mode==='spread'&&!RM.matches?(cq||(u>0&&u<1?cornerAt(u):null)):null,F=cp&&fold(cp[0],cp[1],back,L._S);
+      if(F){curling=true;if(L._S)L.classList.add('brdon');L.style.transform='none';L.style.transformStyle='flat';L.style.zIndex='auto';const fl=back?bk:fr,fp=back?fr:bk;
         fl.style.transform=F.flatT;fl.style.transformOrigin='0 0';fl.style.clipPath=F.flat;fl.style.zIndex=back?3000+i:3000-i;fl.lastChild.style.opacity='0';fl.lastChild.style.background='';
         fp.style.transform=F.mat;fp.style.transformOrigin='0 0';fp.style.clipPath=F.flap;fp.style.zIndex=back?4000-i:3000+i;fp.lastChild.style.background=F.shade;fp.lastChild.style.opacity='1';
         const j=back?i-1:i+1;if(!under&&leaves[j]&&!curlP.has(j)&&!(ang[j]<0&&ang[j]>-180)){under=leaves[j].children[back?1:0].lastChild;underBg=F.under}
