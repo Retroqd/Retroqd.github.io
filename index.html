@@ -42,6 +42,8 @@ a{color:inherit;text-underline-offset:3px}img,video{display:block;max-width:100%
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{var q=new URLSearchParams(location.search);if(q.has('me')){if(q.get('me')==='0')localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1')}}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5745dc2-a973-40d2-9217-a103959ce013" data-domains="retroqd.github.io"></script>
 </head>
 <body>
 
@@ -3516,6 +3518,22 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   desk.addEventListener('pointercancel',()=>{pid=null});
 });
 }
+</script>
+<script>
+/* visit stats: which spreads were read (after 2.5 s on them), time on the site, outside links opened */
+(()=>{const T=(n,d)=>{try{if(window.umami&&typeof umami.track==='function')umami.track(n,d)}catch(e){}};
+  const seen=new Set();let tm=0;
+  const name=()=>{const w=((document.getElementById('where')||{}).textContent||'').replace(/\s+/g,' ').trim();let h='';
+    for(const pg of document.querySelectorAll('.pg')){if(pg.inert)continue;const x=pg.querySelector('h3');if(x){h=x.textContent.replace(/\s+/g,' ').trim();break}}
+    return (w.replace(/ of \d+/,'')+(h&&!w.includes(h)?' · '+h:'')).slice(0,90)};
+  document.querySelectorAll('.pg').forEach(pg=>pg.addEventListener('pagevis',e=>{if(!e.detail)return;
+    clearTimeout(tm);tm=setTimeout(()=>{if(document.hidden)return;const n=name();if(!n||seen.has(n))return;seen.add(n);T('read',{page:n})},2000)}));
+  let shown=performance.now(),total=0,sent=0;
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){total+=performance.now()-shown;
+      if(sent<8&&total>3000){sent++;T('time on site',{seconds:Math.round(total/1000),spreads:seen.size})}}else shown=performance.now()});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a)return;
+    T('opened link',{link:(a.textContent.replace(/\s+/g,' ').trim()||a.hostname).slice(0,40),url:a.href.slice(0,120)})},true);
+})();
 </script>
 </body>
 </html>
