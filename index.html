@@ -87,7 +87,7 @@ html.ready #book{display:block}
 .face>.gut{position:absolute;top:0;bottom:0;z-index:2;width:46px;pointer-events:none}
 .face.fr>.gut{left:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
 .face.bk>.gut{right:0;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent)}
-.spine{display:none}
+.spine,.seam{display:none}
 .cast{position:absolute;top:0;bottom:0;z-index:5000;pointer-events:none;opacity:0}
 .edge{all:unset;position:absolute;top:0;bottom:0;width:50px;z-index:4000;cursor:pointer}
 .edge.p{left:0}.edge.n{right:0}
@@ -117,9 +117,9 @@ html.ready #pages{display:none}
 <main id="desk">
   <div id="book">
     <i class="board l" aria-hidden="true"></i><i class="board r" aria-hidden="true"></i>
-    <i class="stk l" aria-hidden="true"></i><i class="stk r" aria-hidden="true"></i>
+    <i class="stk l" aria-hidden="true"></i><i class="stk r" aria-hidden="true"></i><i class="seam" aria-hidden="true"></i>
     <div id="leaves"></div>
-    <i class="spine l" aria-hidden="true"></i><i class="spine r" aria-hidden="true"></i>
+    <i class="spine l" aria-hidden="true"></i><i class="spine r" aria-hidden="true"></i><i class="spine m" aria-hidden="true"></i>
     <i class="cast" aria-hidden="true"></i>
     <button class="edge p" type="button" tabindex="-1" aria-hidden="true"></button><button class="edge n" type="button" tabindex="-1" aria-hidden="true"></button>
     <nav class="tabs" aria-label="Section tabs">
@@ -2057,19 +2057,39 @@ html.ready.spread .cover-hint{display:flex;align-items:flex-start;gap:8px;positi
 html.ready.spread .cover-hint svg{flex:none;width:2.3em;height:1.4em;margin-top:.1em;transform:scaleY(-1)}
 html.ready.spread #book.closed0 .cover-hint{opacity:1;visibility:visible;transition:opacity .5s .3s,visibility 0s}
 @media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){html.ready.spread .cover-hint{display:none}}
-/* laptop: the shadow where the pages meet the spine is one fixed strip above the pages, so the middle keeps its dip while a page turns over it */
-html.ready.spread .spine{display:block;position:absolute;top:0;bottom:0;width:46px;z-index:3;pointer-events:none;transition:opacity .3s ease}
-html.ready.spread .spine.l{right:50%;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:var(--o0,1)}
-html.ready.spread .spine.r{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:var(--o1,1)}
+/* laptop: the shadow where the pages meet the spine is one fixed strip. It lies above the pages at rest and below a page that is turning (z-index 3500 and up), so it never prints a line on that page */
+html.ready.spread .spine{display:block;position:absolute;top:0;bottom:0;width:46px;z-index:3100;pointer-events:none}
+html.ready.spread .spine.l{right:50%;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:calc(var(--o0,1)*(1 - var(--o1,1)))}
+html.ready.spread .spine.m{left:calc(50% - 46px);width:92px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.05) 32.5%,rgba(0,0,0,.16) 50%,rgba(0,0,0,.05) 67.5%,transparent);opacity:calc(var(--o0,1)*var(--o1,1))}
+html.ready.spread .spine.r{left:50%;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.05) 35%,transparent);opacity:calc(var(--o1,1)*(1 - var(--o0,1)))}
 html.ready.spread .face>.gut{display:none}
-html.ready.spread .board,html.ready.spread .stk{transition:opacity .3s ease}
+html.ready.spread .face.ownsh>.gut{display:block}
+/* the shadow a turning page throws on the page below it */
+.pgsh{display:none}
+html.ready.spread .pgsh-on{display:block;position:absolute;top:0;bottom:0;left:-100%;right:0;overflow:hidden;pointer-events:none;--s:rgba(0,0,0,.32),rgba(0,0,0,.256) 4px,rgba(0,0,0,.209) 8px,rgba(0,0,0,.155) 16px,rgba(0,0,0,.114) 24px,rgba(0,0,0,.078) 32px,rgba(0,0,0,.05) 40px,rgba(0,0,0,.03) 48px,rgba(0,0,0,.016) 56px,transparent 72px}
+html.ready.spread .pgsh-cv{top:-9px;bottom:-9px;left:calc(-100% - 9px);right:-9px}
+.pgsh>i{position:absolute;background:linear-gradient(var(--s))}
+.pgsh>i:first-child{background:linear-gradient(270deg,var(--s)) 0 0/100% calc(100% - 72px) no-repeat,radial-gradient(circle at 100% 0,var(--s)) 0 100%/100% 72px no-repeat}
+.pgsh-r>i:first-child{background-image:linear-gradient(90deg,var(--s)),radial-gradient(circle at 0 0,var(--s))}
+/* paper behind the binding: between two pages at rest a strip lies under them (hidden while a cover turns); the inside page of a lifting cover reaches 1px over the binding instead */
+html.ready.spread .seam{display:block;position:absolute;top:0;bottom:0;left:calc(50% - 1px);width:2px;background:#fffaee;opacity:calc(var(--o0,1)*var(--o1,1))}
+html.ready.spread .leaf.brd.brdon>.face.bk.inr{box-shadow:10px 0 0 -9px var(--paper)}
+html.ready.spread .leaf.brd.brdon>.face.fr.inr{box-shadow:-10px 0 0 -9px var(--paper)}
+html.ready.spread .leaf.brd.brdon>.face.bk:not(.inr){box-shadow:1px 0 0 color-mix(in srgb,var(--board) 84%,#000)}
+html.ready.spread .leaf.brd.brdon>.face.fr:not(.inr){box-shadow:-1px 0 0 color-mix(in srgb,var(--board) 84%,#000)}
+/* the greyed-out Back or Next button would sit on top of a cover while it turns */
+html.ready.spread.lift .ctrl .btn:disabled{opacity:0;transition:opacity .15s}
+/* paper right up to the spine on the cover's inside page, so no hairline of the yellow board shows there while the cover turns */
+html.ready.spread .leaf.brd.brdon>.face.inr{background-image:linear-gradient(var(--paper),var(--paper)),repeating-linear-gradient(45deg,#00000009 0 2px,transparent 2px 6px);background-size:4px calc(100% - 18px),auto;background-position:0 9px,0 0;background-repeat:no-repeat,repeat}
+html.ready.spread .leaf.brd.brdon>.face.bk.inr{background-position:100% 9px,0 0}
+html.ready.spread.lift .board,html.ready.spread.lift .stk{transition:opacity .3s ease}
 /* ===== LAPTOP UI: the two-page book (html.spread). Only computers and tablets held sideways that can show two pages use it.
    Shared content styles are above; the phone layout is in #phone-ui below and never applies here. ===== */
 /* no top bar: the book gets the whole screen height */
 html.ready.spread nav.top{display:none}
 /* Back and Next: round buttons on the background, left and right of the book (positions come from the script) */
 html.ready.spread .ctrl{position:fixed;inset:0;display:block;padding:0;pointer-events:none;z-index:31}
-html.ready.spread .ctrl .btn{position:absolute;left:var(--lx,40px);top:var(--cy,50%);width:52px;height:52px;min-height:0;padding:0;justify-content:center;border-radius:50%;transform:translate(-50%,-50%);pointer-events:auto;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.22);transition:left .9s cubic-bezier(.45,.05,.25,1),background-color .15s,border-color .15s,color .15s}
+html.ready.spread .ctrl .btn{position:absolute;left:var(--lx,40px);top:var(--cy,50%);width:52px;height:52px;min-height:0;padding:0;justify-content:center;border-radius:50%;transform:translate(-50%,-50%);pointer-events:auto;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.22);transition:left .9s cubic-bezier(.45,.05,.25,1),background-color .15s,border-color .15s,color .15s,opacity .25s .65s}
 html.ready.spread #next{left:var(--rx,calc(100% - 40px))}
 html.ready.spread .ctrl .btn svg{width:20px;height:20px}
 html.ready.spread .ctrl .btn .tl{display:none}
@@ -2243,6 +2263,8 @@ html.ready.single #desk{padding:14px 0 16px}
 .single .board.r{top:-4px;bottom:-4px;left:-4px;width:calc(100% + 8px);border-radius:18px;box-shadow:0 14px 34px -16px rgba(0,0,0,.4)}
 .single .leaf>.face{border-radius:14px}
 .single .face>.gut{display:none}
+/* one page at a time: the blank back of a page that has swung past the left edge is not drawn, so no strip of it flickers in the margin */
+.single .face.blank{visibility:hidden}
 .single .pg{padding:26px 22px 30px}
 .single .pg>.pn{display:none}
 .single .rh{border:0;padding:0;margin:0 0 14px;font-size:13px}
@@ -3428,7 +3450,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const halfOf=(poly,nx,ny,kk,keep)=>{const side=q=>q[0]*nx+q[1]*ny-kk,inn=v=>keep?v>0:v<=0,out=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],sa=side(a),sb=side(b);if(inn(sa))out.push(a);if(inn(sa)!==inn(sb)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});return out};
   const polyCss=pts=>pts.length<3?'polygon(0px 0px,0px 0px,0px 0px)':'polygon('+pts.map(q=>q[0].toFixed(2)+'px '+q[1].toFixed(2)+'px').join(',')+')';
   const gradAt=(nx,ny,kk)=>[Math.atan2(nx,-ny)*180/Math.PI,kk-(W/2*nx+H/2*ny)+(W*Math.abs(nx)+H*Math.abs(ny))/2];
-  const shadeU=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.3*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+44).toFixed(1)+'px)';
+  const shadeU=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,0) '+(g[1]-9).toFixed(1)+'px,rgba(0,0,0,'+(.3*dp).toFixed(3)+') '+(g[1]-5).toFixed(1)+'px,rgba(0,0,0,'+(.3*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+44).toFixed(1)+'px)';
   const shadeF=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.24*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,'+(.09*dp).toFixed(3)+') '+(g[1]+26).toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+100).toFixed(1)+'px)';
   /* back=true: the page lies on the left and its outer corner is pulled to the right, so the same fold is worked out mirrored;
      the part still lying flat shows the left page, and the flap shows the other side of the paper */
@@ -3438,8 +3460,8 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     const refl=q=>{const sd=q[0]*nx+q[1]*ny-kk;return[q[0]-2*sd*nx,q[1]-2*sd*ny]},flap=halfOf(halfOf(corner.map(refl),0,1,0,true),0,-1,-H,true).map(refl);
     const mir=q=>[W-q[0],q[1]],gP=gradAt(nx,ny,kk),gM=gradAt(-nx,ny,kk-nx*W);
     /* covers: the same fold line cuts the board-sized faces (9px of board above and below the page, and at the outer edge of the page side) */
-    const Sx=o=>{if(!S)return o;const M=9,Hb=H+2*M,rect=w=>[[0,-M],[w,-M],[w,H+M],[0,H+M]],fw=back?S.b:S.f,pw=back?S.f:S.b,
-        fl=halfOf(rect(fw),nx,ny,kk,false),fp=halfOf(halfOf(halfOf(rect(pw),nx,ny,kk,true).map(refl),0,1,-M,true),0,-1,-H-M,true).map(refl),
+    const Sx=o=>{o.dp=dp;if(!S)return o;const M=9,Hb=H+2*M,rect=(w,o=0)=>[[o,-M],[w,-M],[w,H+M],[o,H+M]],fw=back?S.b:S.f,pw=back?S.f:S.b,
+        fl=halfOf(rect(fw,-1),nx,ny,kk,false),fp=halfOf(halfOf(halfOf(rect(pw),nx,ny,kk,true).map(refl),0,1,-M,true),0,-1,-H-M,true).map(refl),
         toF=q=>[q[0],q[1]+M],toB=q=>[S.b-q[0],q[1]+M],gB=(a,b,c,w)=>[Math.atan2(a,-b)*180/Math.PI,c-(w/2*a+Hb/2*b)+(w*Math.abs(a)+Hb*Math.abs(b))/2];
       if(!back){const t=nx*S.b-ny*M-kk;return Object.assign(o,{flat:polyCss(fl.map(toF)),flatT:'',flap:polyCss(fp.map(toB)),
         mat:'matrix('+(2*nx*nx-1)+','+(2*nx*ny)+','+(-2*nx*ny)+','+(1-2*ny*ny)+','+(S.b-2*nx*t)+','+(-2*ny*t)+')',shade:shadeF(gB(-nx,ny,kk-nx*S.b+ny*M,S.b),dp)})}
@@ -3450,13 +3472,14 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     return Sx({flat:polyCss(front.map(mir)),flatT:'translateX('+(-W)+'px)',flap:polyCss(flap),
       mat:'matrix('+(2*nx*nx-1)+','+(-2*nx*ny)+','+(2*nx*ny)+','+(1-2*ny*ny)+','+(-2*kk*nx)+','+(2*kk*ny)+')',under:shadeU(gM,dp),shade:shadeF(gP,dp)})};
   const cornerAt=u=>[W-2*W*u,H-H*.2*Math.sin(Math.PI*u)];
-  const unCurl=L=>{L.classList.remove('brdon');L.style.transformStyle='';for(const f of L.children){f.style.clipPath='';f.style.zIndex='';f.style.transform='';f.style.transformOrigin='';f.lastChild.style.background=''}};
+  const unCurl=L=>{L.classList.remove('brdon');L.style.transformStyle='';if(L.children[2])L.children[2].className='pgsh';for(const f of [L.children[0],L.children[1]]){f.classList.remove('ownsh');f.style.clipPath='';f.style.zIndex='';f.style.transform='';f.style.transformOrigin='';f.lastChild.style.background=''}};
   const idx=id=>faces.findIndex(f=>f.id===id);
   const stateOf=fi=>mode==='spread'?Math.ceil(fi/2):fi;
   const maxS=()=>mode==='spread'?leaves.length:leaves.length-1;
   const shown=s=>(mode==='spread'?[2*s-1,2*s]:[s]).filter(i=>i>=0&&i<faces.length);
   const deco=f=>{const s=document.createElement('i');s.className='sh';const g=document.createElement('i');g.className='gut';f.append(g,s);return f};
 
+  const spines=$$('.spine',book);
   const build=m=>{const keep=leaves.length?shown(cur)[0]:0;mode=m;
     root.classList.toggle('spread',m==='spread');root.classList.toggle('single',m==='single');
     lv.textContent='';leaves=[];ang=[];anims.clear();curlP.clear();curlA.clear();drag=null;finishing=false;
@@ -3465,7 +3488,8 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
       const fr=document.createElement('div');fr.className='face fr';const bk=document.createElement('div');bk.className='face bk';
       const a=m==='spread'?faces[2*i]:faces[i],b=m==='spread'?faces[2*i+1]:null;
       if(a)fr.append(a);if(b)bk.append(b);else bk.classList.add('blank');
-      L.append(deco(fr),deco(bk));lv.append(L);leaves.push(L);ang.push(0)}
+      L.append(deco(fr),deco(bk));if(m==='spread'){const sd=document.createElement('i');sd.className='pgsh';sd.setAttribute('aria-hidden','true');sd.append(document.createElement('i'),document.createElement('i'));L.append(sd)}lv.append(L);leaves.push(L);ang.push(0)}
+    lv.append(...spines,cast);
     /* the first and last leaves are the covers: their inside page is glued to the board */
     if(m==='spread')[0,n-1].forEach(i=>{const L=leaves[i];if(!L)return;const [fr,bk]=L.children,cv=f=>!!(f.firstElementChild&&f.firstElementChild.classList.contains('cover'));
       if(cv(fr)===cv(bk))return;const inr=cv(fr)?bk:fr;L.classList.add('brd');inr.classList.add('inr');L._S={f:W+(inr===fr?9:0),b:W+(inr===bk?9:0)}});
@@ -3491,13 +3515,20 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   /* draw every leaf at its current angle, with light and shadow that follow the turn */
   /* the cover boards and page stacks show only once a cover has landed: while the front or back cover is turning (or being dragged), the desk shows under it */
   const turning=i=>(ang[i]<0&&ang[i]>-180)||(!!drag&&drag.moved&&drag.i===i)||(finishing&&curlA.has(i));
-  const render=()=>{if(mode==='spread'){const z=ang.length-1;book.style.setProperty('--o0',ang[0]<=-180&&!turning(0)?'1':'0');book.style.setProperty('--o1',ang[z]>=0&&!turning(z)?'1':'0')}else{book.style.setProperty('--o0','0');book.style.setProperty('--o1','1')}
+  const render=()=>{/* dl, dr: is there a page lying on the left, on the right. While a cover turns, that side has no board, no page stack and no fixed spine shadow */
+    let dl=false,dr=true;if(mode==='spread'){const z=ang.length-1;dl=ang[0]<=-180&&!turning(0);dr=ang[z]>=0&&!turning(z);root.classList.toggle('lift',turning(0)||turning(z))}else root.classList.remove('lift');
+    book.style.setProperty('--o0',dl?'1':'0');book.style.setProperty('--o1',dr?'1':'0');
     const ks=[...anims.keys(),...curlP.keys()],lo=Math.min(cur-1,...ks)-1,hi=Math.max(cur,...ks)+1;let lead=-1,leadT=-1,curling=false,under=null,underBg='';
     leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i>=lo&&i<=hi;L.style.visibility=on?'visible':'hidden';if(!on){if(L.style.transformStyle)unCurl(L);L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i;return}
       const [fr,bk]=L.children,an=anims.get(i),cq=curlP.get(i),back=cq?!!cq[2]:!!(an&&an.to===0),cp=mode==='spread'&&!RM.matches?(cq||(u>0&&u<1?cornerAt(u):null)):null,F=cp&&fold(cp[0],cp[1],back,L._S);
       if(F){curling=true;if(L._S)L.classList.add('brdon');L.style.transform='none';L.style.transformStyle='flat';L.style.zIndex='auto';const fl=back?bk:fr,fp=back?fr:bk;
+        /* the page in the air brings its own shadow at the spine, which only comes into view as it lands; the part still lying down needs one only where the fixed strip is off */
+        fp.classList.add('ownsh');fl.classList.toggle('ownsh',back?!dl:!dr);
         fl.style.transform=F.flatT;fl.style.transformOrigin='0 0';fl.style.clipPath=F.flat;fl.style.zIndex=back?3000+i:3000-i;fl.lastChild.style.opacity='0';fl.lastChild.style.background='';
-        fp.style.transform=F.mat;fp.style.transformOrigin='0 0';fp.style.clipPath=F.flap;fp.style.zIndex=back?4000-i:3000+i;fp.lastChild.style.background=F.shade;fp.lastChild.style.opacity='1';
+        fp.style.transform=F.mat;fp.style.transformOrigin='0 0';fp.style.clipPath=F.flap;fp.style.zIndex=back?4000-2*i:3501+2*i;
+        /* x, y, w, h: a strip in the turning page's own coordinates; 72px is how far the shadow reaches */
+        const sd=L.children[2];if(sd){const S=L._S,M=S?9:0,w=S?(back?S.f:S.b):W,h=H+2*M,put=(el,x,y,ww,hh)=>{el.style.cssText='left:'+(x+W+M)+'px;top:'+y+'px;width:'+ww+'px;height:'+hh+'px;transform-origin:'+(-x)+'px '+(-y)+'px;transform:'+F.mat+';opacity:'+F.dp.toFixed(3)};
+          sd.className='pgsh pgsh-on'+(S?' pgsh-cv':'')+(back?' pgsh-r':'');sd.style.zIndex=back?3999-2*i:3500+2*i;put(sd.children[0],back?w:-72,0,72,h+72);put(sd.children[1],0,h,w,72)};fp.lastChild.style.background=F.shade;fp.lastChild.style.opacity='1';
         const j=back?i-1:i+1;if(!under&&leaves[j]&&!curlP.has(j)&&!(ang[j]<0&&ang[j]>-180)){under=leaves[j].children[back?1:0].lastChild;underBg=F.under}
         return}
       if(L.style.transformStyle)unCurl(L);
@@ -3506,9 +3537,10 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
       if(an&&an.t0>leadT&&u>0&&u<1){lead=i;leadT=an.t0}});
     if(under){under.style.background=underBg;under.style.opacity='1'}
     if(curling||lead<0||mode!=='spread'&&ang[lead]<-90){cast.style.opacity=0;return}
-    const a=ang[lead],u=-a/180,c=Math.cos(a*Math.PI/180),bw=book.clientWidth,spine=mode==='spread'?bw/2:0,pw=mode==='spread'?bw/2:bw,s=Math.sin(u*Math.PI);
-    if(u<.5){const x=spine+pw*c,w=Math.min(pw-pw*c,170);cast.style.left=x+'px';cast.style.width=Math.max(0,w)+'px';cast.style.background='linear-gradient(90deg,rgba(0,0,0,.34),transparent)'}
-    else{const x=spine+pw*c,w=Math.min(x,170);cast.style.left=(x-w)+'px';cast.style.width=Math.max(0,w)+'px';cast.style.background='linear-gradient(270deg,rgba(0,0,0,.34),transparent)'}
+    const a=ang[lead],u=-a/180,c=Math.cos(a*Math.PI/180),bw=book.clientWidth,spine=mode==='spread'?bw/2:0,pw=mode==='spread'?bw/2:bw,s=Math.sin(u*Math.PI),X=bw/2+(spine+pw*c-bw/2)*2600/(2600-pw*s); /* X: the page's free edge on screen, with the 2600px perspective */
+    cast.style.zIndex=u<.5?1999-lead:999+lead;
+    if(u<.5){const x=X-3,w=Math.min(spine+pw-x,170);cast.style.left=x+'px';cast.style.width=Math.max(0,w)+'px';cast.style.background='linear-gradient(90deg,rgba(0,0,0,.34),transparent)'}
+    else{const x=X+3,w=Math.min(x,170);cast.style.left=(x-w)+'px';cast.style.width=Math.max(0,w)+'px';cast.style.background='linear-gradient(270deg,rgba(0,0,0,.34),transparent)'}
     cast.style.opacity=(s*.9).toFixed(3)};
 
   const tick=now=>{raf=0;for(const [i,a] of anims){if(now<a.t0)continue;const p=a.d?clamp((now-a.t0)/a.d,0,1):1;ang[i]=a.from+(a.to-a.from)*ease(p);if(p>=1)anims.delete(i)}
@@ -3535,7 +3567,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
      $('.chips')?.addEventListener('scroll',edges,{passive:true});
 
   /* turn to a state: one leaf for a single step, a quick riffle for a jump */
-  const go=t=>{if(drag)return;if(finishing){if(performance.now()-finT<1500)return;flush()}if(curlP.size){curlA.clear();curlP.clear();render()}t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
+  const go=t=>{if(drag)return;if(finishing){if(performance.now()-finT<1500)return;flush()}if(curlP.size||curlA.size){curlA.clear();curlP.clear();render()}t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
     if(mode==='single'){book.classList.remove('bkflat');leaves.forEach(L=>L.classList.remove('lfflat'));const y=desk.getBoundingClientRect().top+scrollY;if(scrollY>y+1)scrollTo(0,y)}
     if(fwd)for(let i=cur;i<t;i++)list.push(i);else for(let i=cur-1;i>=t;i--)list.push(i);
     const many=list.length>1,d=RM.matches?0:many?Math.max(360,820-list.length*30):950,stag=many?Math.min(120,1100/list.length):0,now=performance.now();
@@ -3561,9 +3593,9 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   prev.addEventListener('click',()=>hand(-1));next.addEventListener('click',()=>hand(1));
   $('.edge.p',book).addEventListener('click',()=>{if(skipClick){skipClick=false;return}hand(-1)});$('.edge.n',book).addEventListener('click',()=>{if(skipClick){skipClick=false;return}hand(1)});
   /* laptop: drag a page over by its outer edge; the corner lifts a little when the mouse comes near; the cover peels once to show it */
-  const ctick=now=>{craf=0;for(const [i,a] of [...curlA]){const p=a.d?clamp((now-a.t0)/a.d,0,1):1,e=1-(1-p)**3;
-      curlP.set(i,[...constrain(a.from[0]+(a.to[0]-a.from[0])*e,a.from[1]+(a.to[1]-a.from[1])*e-(a.lift||0)*Math.sin(Math.PI*e)),a.back]);if(p>=1){curlA.delete(i);if(a.end)a.end()}}
-    render();if(curlA.size)craf=requestAnimationFrame(ctick)};
+  const ctick=now=>{craf=0;const ends=[];for(const [i,a] of [...curlA]){const p=a.d?clamp((now-a.t0)/a.d,0,1):1,e=1-(1-p)**3;
+      curlP.set(i,[...constrain(a.from[0]+(a.to[0]-a.from[0])*e,a.from[1]+(a.to[1]-a.from[1])*e-(a.lift||0)*Math.sin(Math.PI*e)),a.back]);if(p>=1){curlA.delete(i);if(a.end)ends.push(a.end)}}
+    render();for(const f of ends)f();if(curlA.size&&!craf)craf=requestAnimationFrame(ctick)};
   const curlTo=(i,to,d,end,lift,back)=>{const c=curlP.get(i),from=c?c.slice(0,2):(ang[i]<=-90?[-W,H]:[W,H]);curlA.set(i,{from,to,t0:performance.now(),d,end,lift,back:back===undefined?!!(c&&c[2]):back});if(!craf)craf=requestAnimationFrame(ctick)};
   const calm=()=>mode==='spread'&&!RM.matches&&!anims.size&&!drag&&!finishing;
   const peek=(i,on,fwd)=>{if(!calm()||i<0||i>=leaves.length)return;
@@ -3594,7 +3626,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;const i=fwd?cur:cur-1;if(fwd&&cur>=maxS())return;peek(i,true,fwd)});
     el.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||drag)return;const i=fwd?cur:cur-1;if(curlP.has(i))peek(i,false,fwd)})});
   addEventListener('keydown',()=>{touched=true},{once:true});
-  setTimeout(()=>{if(cur===0&&!touched&&calm()){peek(0,true,true);setTimeout(()=>peek(0,false,true),950)}},1700);
+  setTimeout(()=>{if(cur===0&&!touched&&calm()){peek(0,true,true);setTimeout(()=>{if(cur===0&&curlP.has(0))peek(0,false,true)},950)}},1700);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){stopTour();goId(b.dataset.go);if(b.dataset.go==='pg-cover')reset.hidden=true;return}
     if(cur===0&&e.target.closest('#pg-cover')&&!e.target.closest('button,a')){stopTour();go(1)}});
 
