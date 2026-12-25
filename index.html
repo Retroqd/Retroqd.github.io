@@ -84,7 +84,10 @@ html.ready #book{display:block}
 .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
 /* quick start: pages far from the open ones are not laid out until the browser is idle or they are needed */
 html:not(.ready) #pages>.pg:nth-child(n+3){content-visibility:auto;contain-intrinsic-size:auto 800px}
-.leaf.far>.face{content-visibility:hidden}
+.leaf.far>.face>.pg{content-visibility:hidden}
+.single .leaf.far>.face>.pg{height:100%;min-height:0}
+/* a page that flies past in a long jump is drawn as its small picture */
+.leaf.far>.face>.pg.fly{background:var(--fi) var(--fp)/var(--fs) no-repeat var(--paper)}
 /* no animation work on pages nobody sees */
 .pg[inert] .shine::after,.pg[inert] .dmore svg{animation-play-state:paused}
 .face{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -2704,6 +2707,7 @@ const PM=(()=>{
     for(const f of [...waiting])if(ready()){waiting.delete(f);f()}
     for(const f of frames)if(!f.on&&cost(f.pg)<=2){f.on=true;f.el.src=f.el.dataset.f}
     for(const [c,it] of now){if(busy>=3)break;if(it.st===0&&c>0&&(!saver()||c<=2))load(it,false)}
+    if(!busy)setTimeout(nextSheet,400);
     if(!busy&&!saver())for(const v of vids)if(cost(v.pg)<=(v.el.closest('.ffl-root')?0:2)&&v.el.preload==='none')v.el.preload='metadata'}
   /* videos: nothing is downloaded until their page is near; they start once the page's pictures are in, and an unfinished download stops when the page is left */
   const waiting=new Set(),frames=[],vids=[];
@@ -2727,6 +2731,13 @@ const PM=(()=>{
     im.dataset.want=n;im.src=preview(n);if(done[n]){im.style.background='#fff url("'+done[n]+'") 0 0/100% 100% no-repeat';im.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+p[0]+'" height="'+p[1]+'"/>')}
     const w=api.warm(src);if(w)w.then(u=>{if(im.dataset.want===n){im.src=u;im.style.background=''}},()=>{if(im.dataset.want===n)im.src=src})};
   api.poster=src=>{const n=name(src);return PIX[n]?done[n]||preview(n):src};
+  /* long jumps: when many pages fly past, each one is shown as a small picture of itself (nine on a sheet, made by tools/flipshots.py), which is far lighter to draw than the real page.
+     The sheets come last, when everything else is in. fly(page number) says where a page is on its sheet, or null while the sheet is not there yet */
+  const FLY={"l":["2782088e","c2e78a01","c0107d55","58adeee5","47aed257","3343df89","ed26e1da"],"p":["eb247048","fc40a9c8","cd5d7c1f","e56bbb5d","69cc5d67","4bc22e90","2167bc77"]},sheets={};
+  const nextSheet=()=>{if(saver()||busy||items.some(it=>it.st<2&&it.tries<3))return;const m=document.documentElement.classList.contains('spread')?'l':'p',vs=FLY[m]||[];
+    const i=vs.findIndex((_,k)=>!sheets[m+k]);if(i<0)return;const key=m+i,im=new Image();sheets[key]={im,ok:false};if('fetchPriority' in im)im.fetchPriority='low';
+    im.onload=()=>{sheets[key].ok=true;if(api.onfly)api.onfly();nextSheet()};im.onerror=()=>{sheets[key].bad=true;nextSheet()};im.src='media/fly-'+m+i+'.webp'+(PIXV?'?v='+vs[i]:'')};
+  api.fly=n=>{const m=document.documentElement.classList.contains('spread')?'l':'p',s=sheets[m+(n/9|0)];return s&&s.ok?{src:s.im.src,x:n%9%3,y:n%9/3|0}:null};
   api.start=list=>{pages=list;
     for(const el of document.querySelectorAll('[data-i]')){const n=el.dataset.i;if(!PIX[n])continue;const need=(el.dataset.n||'560,374').split(',').map(Number);
       if(el.tagName==='VIDEO')el.poster=preview(n);else el.src=preview(n);items.push({el,n,need,pg:pageOf(el),st:0,tries:0})}
@@ -3568,9 +3579,9 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const shadeF=(g,dp)=>'linear-gradient('+g[0].toFixed(2)+'deg,rgba(0,0,0,'+(.24*dp).toFixed(3)+') '+g[1].toFixed(1)+'px,rgba(0,0,0,'+(.09*dp).toFixed(3)+') '+(g[1]+26).toFixed(1)+'px,rgba(0,0,0,0) '+(g[1]+100).toFixed(1)+'px)';
   /* back=true: the page lies on the left and its outer corner is pulled to the right, so the same fold is worked out mirrored;
      the part still lying flat shows the left page, and the flap shows the other side of the paper */
-  const fold=(rx,ry,back,S)=>{const [x,y]=constrain(back?-rx:rx,ry),vx=W-x,vy=H-y,dist=Math.hypot(vx,vy);if(dist<.5)return null;
+  const fold=(rx,ry,back,S,cut)=>{const [x,y]=constrain(back?-rx:rx,ry),vx=W-x,vy=H-y,dist=Math.hypot(vx,vy);if(dist<.5)return null;
     const nx=vx/dist,ny=vy/dist,kk=((W+x)/2)*nx+((H+y)/2)*ny,page=[[0,0],[W,0],[W,H],[0,H]],dp=Math.min(1,dist/90,Math.hypot(x+W,y-H)/90);
-    const front=halfOf(page,nx,ny,kk,false),corner=halfOf(page,nx,ny,kk,true);
+    const front=cut?halfOf(halfOf(page,nx,ny,kk,false),cut[0],cut[1],cut[2]-2,true):halfOf(page,nx,ny,kk,false),corner=halfOf(page,nx,ny,kk,true);
     const refl=q=>{const sd=q[0]*nx+q[1]*ny-kk;return[q[0]-2*sd*nx,q[1]-2*sd*ny]},flap=halfOf(halfOf(corner.map(refl),0,1,0,true),0,-1,-H,true).map(refl);
     const mir=q=>[W-q[0],q[1]],gP=gradAt(nx,ny,kk),gM=gradAt(-nx,ny,kk-nx*W);
     /* covers: the same fold line cuts the board-sized faces (9px of board above and below the page, and at the outer edge of the page side) */
@@ -3611,7 +3622,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     fit();render();settle()};
 
   const calmly=window.requestIdleCallback?f=>requestIdleCallback(f):f=>setTimeout(f,60);
-  const thaw=()=>{if(anims.size||drag||finishing){setTimeout(thaw,300);return}let L=null,d=1e9;leaves.forEach((l,i)=>{const e=Math.abs(i-cur);if(e<d&&l.classList.contains('far')){d=e;L=l}});if(!L)return;L.classList.remove('far');setTimeout(()=>calmly(thaw),50)};
+  const thaw=()=>{if(anims.size||drag||finishing){setTimeout(thaw,300);return}let L=null,d=1e9;leaves.forEach((l,i)=>{const e=Math.abs(i-cur);if(e<d&&l.classList.contains('far')&&!l._warm){d=e;L=l}});if(!L)return;L.classList.remove('far');void L.offsetHeight;if(dress(L)&&!nearTo(leaves.indexOf(L),cur)&&!L.classList.contains('brd')){L.classList.add('far');L._warm=1}setTimeout(()=>calmly(thaw),50)};
   const fit=()=>{const r=desk.getBoundingClientRect();
      if(mode==='spread'){const kw=(r.width-92)/(2*W+155),kh=(r.height-32)/H;k=PM.k=Math.min(kw,kh,1.25);ox=-Math.max(0,(137*k+12)-(r.width-2*W*k)/2);book.style.width=2*W+'px';book.style.height=H+'px';book.style.margin=`${-H/2}px 0 0 ${-W}px`}
      else{const w=Math.min(r.width-(LS.matches?136:28),620);k=1;PM.k=w/374;ox=0;book.style.width=w+'px';book.style.height='';book.style.margin='';
@@ -3634,9 +3645,13 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
   const render=()=>{/* dl, dr: is there a page lying on the left, on the right. While a cover turns, that side has no board, no page stack and no fixed spine shadow */
     let dl=false,dr=true;if(mode==='spread'){const z=ang.length-1;dl=ang[0]<=-180&&!turning(0);dr=ang[z]>=0&&!turning(z);root.classList.toggle('lift',turning(0)||turning(z))}else root.classList.remove('lift');
     book.style.setProperty('--o0',dl?'1':'0');book.style.setProperty('--o1',dr?'1':'0');
-    const ks=[...anims.keys(),...curlP.keys()],lo=Math.min(cur-1,...ks)-1,hi=Math.max(cur,...ks)+1;let lead=-1,leadT=-1,curling=false,under=null,underBg='';
-    leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i>=lo&&i<=hi;if(on&&(Math.abs(i-cur+.5)<2||anims.size+curlP.size<4))L.classList.remove('far');L.style.visibility=on?'visible':'hidden';if(!on){if(L.style.transformStyle)unCurl(L);L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i;return}
-      const [fr,bk]=L.children,an=anims.get(i),cq=curlP.get(i),back=cq?!!cq[2]:!!(an&&an.to===0),cp=mode==='spread'&&!RM.matches?(cq||(u>0&&u<1?cornerAt(u):null)):null,F=cp&&fold(cp[0],cp[1],back,L._S);
+    let topL=-1,topR=leaves.length;for(let i=0;i<leaves.length;i++)if(!curlP.has(i)){if(ang[i]<=-180)topL=i;else if(ang[i]>=0&&i<topR)topR=i}
+    /* the fold line of the page that lies above page i, when both are in the air in the same direction */
+    const foldLine=u=>{const [x,y]=constrain(...cornerAt(u)),vx=W-x,vy=H-y,d=Math.hypot(vx,vy);return d<.5?null:[vx/d,vy/d,(vx*(x+W)+vy*(y+H))/(2*d)]};
+    const above=(i,back)=>{const j=back?i+1:i-1,o=anims.get(j);if(!o||curlP.has(j)||(o.to===0)!==back||!leaves[j]||leaves[j]._S||leaves[i]._S)return null;const v=-ang[j]/180;return v>0&&v<1?foldLine(back?1-v:v):null};
+    let lead=-1,leadT=-1,curling=false,under=null,underBg='';
+    leaves.forEach((L,i)=>{const a=ang[i],u=-a/180,on=i===topL||i===topR||curlP.has(i)||(a<0&&a>-180);if(on&&!fast&&L.classList.contains('far'))L.classList.remove('far');L.style.visibility=on?'visible':'hidden';if(!on){if(L.style.transformStyle)unCurl(L);L.style.transform=`rotateY(${a.toFixed(2)}deg)`;L.style.zIndex=a>-90?2000-i:1000+i;return}
+      const [fr,bk]=L.children,an=anims.get(i),cq=curlP.get(i),back=cq?!!cq[2]:!!(an&&an.to===0),cp=mode==='spread'&&!RM.matches?(cq||(u>0&&u<1?cornerAt(u):null)):null,F=cp&&fold(cp[0],cp[1],back,L._S,cq?null:above(i,back));
       if(F){curling=true;if(L._S)L.classList.add('brdon');L.style.transform='none';L.style.transformStyle='flat';L.style.zIndex='auto';const fl=back?bk:fr,fp=back?fr:bk;
         /* the page in the air brings its own shadow at the spine, which only comes into view as it lands; the part still lying down needs one only where the fixed strip is off */
         fp.classList.add('ownsh');fl.classList.toggle('ownsh',back?!dl:!dr);
@@ -3665,10 +3680,10 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
 
   /* after a turn: only the open pages can be used; clips on hidden pages stop */
   const where=$('#where'),prev=$('#prev'),next=$('#next'),tabs=$$('.tabs [data-go], .chips [data-go]');
-  const settle=()=>{const vis=new Set(shown(cur));
+  const settle=()=>{fast=false;leaves.forEach((L,i)=>{if(nearTo(i,cur))L.classList.remove('far')});lockRest();const vis=new Set(shown(cur));
     faces.forEach((f,i)=>{const v=vis.has(i);if(f.inert===v){f.inert=!v;f.dispatchEvent(new CustomEvent('pagevis',{detail:v}))}
       if(v)PM.show(f,!RM.matches);else PM.hide(f)});
-    leaves.forEach((L,i)=>{if(Math.abs(i-cur+.5)<2)L.classList.remove('far');const on=mode==='spread'?i===cur||i===cur-1:i===cur;if(on&&(Math.abs(i-cur+.5)<2||anims.size+curlP.size<4))L.classList.remove('far');L.style.visibility=on?'visible':'hidden';const f=mode==='single'&&i===cur;L.classList.toggle('lfopen',f);L.classList.toggle('lfflat',f)});
+    leaves.forEach((L,i)=>{if(Math.abs(i-cur+.5)<2)L.classList.remove('far');const on=mode==='spread'?i===cur||i===cur-1:i===cur;L.style.visibility=on?'visible':'hidden';const f=mode==='single'&&i===cur;L.classList.toggle('lfopen',f);L.classList.toggle('lfflat',f)});
     book.classList.toggle('bkflat',mode==='single');cast.style.opacity=0};
   const label=()=>{const v=shown(cur);if(v.length===1&&faces[v[0]].classList.contains('cover'))return v[0]===0?(mode==='single'&&COARSE.matches?'Front cover · swipe to turn':'Front cover'):'Back cover';
     const ns=v.map(i=>faces[i].dataset.pn).filter(Boolean),ch=[...new Set(v.map(i=>faces[i].dataset.chap).filter(Boolean))].join(' · ');
@@ -3683,10 +3698,22 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
      $('.chips')?.addEventListener('scroll',edges,{passive:true});
 
   /* turn to a state: one leaf for a single step, a quick riffle for a jump */
+  let fast=false;
+  const nearTo=(i,c)=>Math.abs(i-c+.5)<2;
+  const pagesOf=L=>[...L.children].slice(0,2).map(f=>f.firstElementChild).filter(p=>p&&p.classList.contains('pg'));
+  const dress=L=>{let all=true;for(const p of pagesOf(L)){const w=mode==='spread'?0:book.clientWidth;if(p._fly===mode+w)continue;const f=PM.fly(faces.indexOf(p));if(!f){all=false;p._fly='';p.classList.remove('fly');continue}
+      p._fly=mode+w;p.classList.add('fly');const st=p.style,h=w*694/330;st.setProperty('--fi','url("'+f.src+'")');st.setProperty('--fs',w?3*w+'px '+3*h+'px':'300% 300%');st.setProperty('--fp',w?-f.x*w+'px '+-f.y*h+'px':f.x*50+'% '+f.y*50+'%')}
+    return all};
+  const lock=i=>{const L=leaves[i];if(L.classList.contains('brd')||L.classList.contains('far'))return;if(dress(L))L.classList.add('far')};
+  /* after a jump, and when new sheets come in: lock the pages nobody can see, a few at a time while the browser is idle */
+  let lk=0;const lockRest=()=>{clearTimeout(lk);lk=setTimeout(()=>calmly(()=>{if(anims.size||drag||finishing){lockRest();return}let n=0;leaves.forEach((L,i)=>{if(nearTo(i,cur)||n>5)return;if(L.classList.contains('far')){dress(L);return}if(!L.classList.contains('brd')&&dress(L)){L.classList.add('far');n++}});if(n>5)lockRest()}),700)};
+  PM.onfly=lockRest;
   const go=t=>{if(drag)return;if(finishing){if(performance.now()-finT<1500)return;flush()}if(curlP.size||curlA.size){curlA.clear();curlP.clear();render()}t=clamp(t,0,maxS());if(t===cur)return;const fwd=t>cur,list=[];
     if(mode==='single'){book.classList.remove('bkflat');leaves.forEach(L=>L.classList.remove('lfflat'));const y=desk.getBoundingClientRect().top+scrollY;if(scrollY>y+1)scrollTo(0,y)}
     if(fwd)for(let i=cur;i<t;i++)list.push(i);else for(let i=cur-1;i>=t;i--)list.push(i);
     const many=list.length>1,d=RM.matches?0:many?Math.max(360,820-list.length*30):950,stag=many?Math.min(120,1100/list.length):0,now=performance.now();
+    fast=list.length>3&&!RM.matches;if(fast)for(const i of list)if(!nearTo(i,cur)&&!nearTo(i,t)){if(leaves[i].classList.contains('far'))dress(leaves[i]);else lock(i)}
+    leaves.forEach((L,i)=>{if(nearTo(i,cur)||nearTo(i,t))L.classList.remove('far')});
     list.forEach((i,j)=>anims.set(i,{from:ang[i],to:fwd?-180:0,t0:now+j*stag,d}));
     cur=t;place();busyTill=now+(list.length-1)*stag+d;ui();
     if(RM.matches){for(const i of list)ang[i]=fwd?-180:0;anims.clear();render();settle()}else run()};
