@@ -85,6 +85,13 @@ html.ready #book{display:block}
 /* quick start: pages far from the open ones are not laid out until the browser is idle or they are needed */
 html:not(.ready) #pages>.pg:nth-child(n+3){content-visibility:auto;contain-intrinsic-size:auto 800px}
 .leaf.far>.face>.pg{content-visibility:hidden}
+html.ready.spread .leaf:not(.far)>.face>.pg,html.ready.spread .leaf:not(.far)>.face>.sh,html.ready.spread #book:not(.jump) .pgsh>i{will-change:transform}
+/* the whole sheet is cut in one go, and its middle shadow runs 2px past the edge: otherwise a faint line showed in the middle just before a page landed */
+html.ready.spread .leaf:not(.far)>.face{will-change:transform}
+html.ready.spread .leaf:not(.far):not(.brd)>.face.fr>.gut{left:-2px;border-left:2px solid rgba(0,0,0,.16);background-clip:padding-box}
+html.ready.spread .leaf:not(.far):not(.brd)>.face.bk>.gut{right:-2px;border-right:2px solid rgba(0,0,0,.16);background-clip:padding-box}
+/* drawings on the open pages wait while a page is in the air, then go on from the same spot */
+.pg.hold *,.pg.hold *::before,.pg.hold *::after{animation-play-state:paused!important}
 .single .leaf.far>.face>.pg{height:100%;min-height:0}
 /* a page that flies past in a long jump is drawn as its small picture */
 .flyc{display:none;font-style:normal}
@@ -1483,19 +1490,20 @@ iframe.demo{display:block;width:100%;height:600px;border:0;border-radius:12px;bo
 /* more small effects from 21st.dev ideas: a light through step diagrams, a light around the demo frame, the semester line filling up */
 .flow li{--i:0}
 .dframe{position:relative;border-radius:12px}
-.dbeam{position:absolute;inset:-2px;border-radius:14px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--ba,0deg),transparent 0 74%,var(--arm) 86%,#fff3c4 91%,transparent 97%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-@property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
+.dbeam{position:absolute;inset:-2px;border-radius:14px;padding:2px;pointer-events:none;opacity:0;overflow:hidden;container-type:size;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.dbeam::before{content:"";position:absolute;left:50%;top:50%;width:150cqmax;height:150cqmax;margin:-75cqmax 0 0 -75cqmax;background:conic-gradient(transparent 0 74%,var(--arm) 86%,#fff3c4 91%,transparent 97%);will-change:transform}
 .sem.prog{isolation:isolate}
 .sem.prog::before{z-index:-2}
 .sem.prog::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--arm);border-radius:2px}
 @media (prefers-reduced-motion:no-preference){
   .flow.run li{animation-name:fbeam;animation-duration:calc(var(--n,4)*.6s + 1.2s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-delay:calc(var(--i)*.6s)}
   .flow.run li::after{animation-name:fchev;animation-duration:calc(var(--n,4)*.6s + 1.2s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-delay:calc(var(--i)*.6s + .3s)}
-  .dframe.run .dbeam{opacity:1;animation:dbeam 4.5s linear infinite}
+  .dframe.run .dbeam{opacity:1}
+  .dframe.run .dbeam::before{animation:dbeam 4.5s linear infinite}
 }
 @keyframes fbeam{0%,20%,100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}7%{border-color:var(--arm);box-shadow:0 0 0 3px color-mix(in srgb,var(--arm) 30%,transparent)}}
 @keyframes fchev{0%,16%,100%{border-color:var(--mute)}7%{border-color:var(--arm)}}
-@keyframes dbeam{from{--ba:0deg}to{--ba:360deg}}
+@keyframes dbeam{to{transform:rotate(360deg)}}
 @keyframes semx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes semy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 </style>
@@ -3899,7 +3907,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
 
   /* after a turn: only the open pages can be used; clips on hidden pages stop */
   const where=$('#where'),prev=$('#prev'),next=$('#next'),tabs=$$('.tabs [data-go], .chips [data-go]');
-  const settle=()=>{fast=false;wake=[];PM.hold(false);leaves.forEach((L,i)=>{if(nearTo(i,cur))L.classList.remove('far')});lockRest();const vis=new Set(shown(cur));
+  const settle=()=>{fast=false;book.classList.remove('jump');for(const f of $$('.pg.hold'))f.classList.remove('hold');wake=[];PM.hold(false);leaves.forEach((L,i)=>{if(nearTo(i,cur))L.classList.remove('far')});lockRest();const vis=new Set(shown(cur));
     faces.forEach((f,i)=>{const v=vis.has(i);if(f.inert===v){f.inert=!v;f.dispatchEvent(new CustomEvent('pagevis',{detail:v}))}
       if(v)PM.show(f,!RM.matches);else PM.hide(f)});
     leaves.forEach((L,i)=>{if(Math.abs(i-cur+.5)<2)L.classList.remove('far');const on=mode==='spread'?i===cur||i===cur-1:i===cur;L.style.visibility=on?'visible':'hidden';const f=mode==='single'&&i===cur;L.classList.toggle('lfopen',f);L.classList.toggle('lfflat',f)});
@@ -3940,7 +3948,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     if(fast)for(const i of list)if(!nearTo(i,cur)&&!nearTo(i,t))lock(leaves[i]);
     wake=[];wf=0;leaves.forEach((L,i)=>{if(!L.classList.contains('far')||!nearTo(i,cur)&&!nearTo(i,t))return;if(fast&&!nearTo(i,cur))wake.push(i);else unlock(L)});wake.sort((a,b)=>Math.abs(a-t+.5)-Math.abs(b-t+.5));
     list.forEach((i,j)=>anims.set(i,{from:ang[i],to:fwd?-180:0,t0:now+j*stag,d}));
-    cur=t;place();busyTill=now+(list.length-1)*stag+d;ui();
+    shown(cur).forEach(i=>faces[i].classList.add('hold'));book.classList.toggle('jump',many);cur=t;place();busyTill=now+(list.length-1)*stag+d;ui();
     if(RM.matches){for(const i of list)ang[i]=fwd?-180:0;anims.clear();render();settle()}else run()};
   const goId=id=>{const i=idx(id);if(i>=0)go(stateOf(i))};
 
@@ -3987,7 +3995,7 @@ safe('book',()=>{const desk=$('#desk'),book=$('#book'),lv=$('#leaves'),cast=$('.
     addEventListener('pointermove',move,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);addEventListener('blur',lost)};
   const move=e=>{if(!drag||e.pointerId!==drag.id)return;if(e.pointerType==='mouse'&&e.buttons===0){up(e);return}
     const p=ptIn(e),dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];if(!drag.moved&&Math.hypot(dx,dy)<6)return;
-    drag.moved=true;curlP.set(drag.i,[...constrain(drag.origin[0]+dx,drag.origin[1]+dy),!drag.fwd]);render()};
+    if(!drag.moved)shown(cur).forEach(i=>faces[i].classList.add('hold'));drag.moved=true;curlP.set(drag.i,[...constrain(drag.origin[0]+dx,drag.origin[1]+dy),!drag.fwd]);render()};
   const up=e=>{if(!drag||e.pointerId!==drag.id)return;unhook();const d=drag;drag=null;
     if(!d.moved){skipClick=false;curlP.delete(d.i);render();settle();return}
     skipClick=true;finishing=true;finT=performance.now();const c=curlP.get(d.i)||d.origin,done=d.fwd?c[0]<0:c[0]>0,to=d.fwd===done?[-W,H]:[W,H];
